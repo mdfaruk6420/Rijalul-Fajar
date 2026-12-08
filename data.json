@@ -121,6 +121,15 @@
       "student": true,
       "fb": "",
       "photo": ""
+    },
+    "umxep4uue": {
+      "mosque": "m3",
+      "student": true,
+      "name": "আব্দুল্লাহ",
+      "father": "কালাম",
+      "house": "পশ্চিমপাড়া",
+      "phone": "01871785740",
+      "fb": ""
     }
   },
   "att": {
@@ -262,5 +271,5 @@
   "set": {
     "start": "2026-12-08"
   },
-  "updatedAt": "2026-12-08T12:48:52.721Z"
+  "updatedAt": "2026-12-08T12:49:31.271Z"
 }
