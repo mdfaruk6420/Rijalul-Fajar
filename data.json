@@ -42,26 +42,6 @@
     }
   },
   "members": {
-    "u1": {
-      "mosque": "m1",
-      "name": "মোহাম্মদ সাকিবুল হাসান",
-      "father": "আব্দুর রহমান",
-      "house": "খলিফা বাড়ি",
-      "phone": "01812-220011",
-      "student": true,
-      "fb": "https://facebook.com",
-      "photo": ""
-    },
-    "u2": {
-      "mosque": "m1",
-      "name": "তানভীর আহমেদ",
-      "father": "মোঃ শাহজাহান",
-      "house": "মোল্লা বাড়ি",
-      "phone": "01812-220012",
-      "student": false,
-      "fb": "https://facebook.com",
-      "photo": ""
-    },
     "u3": {
       "mosque": "m2",
       "name": "মেহেদী হাসান",
@@ -174,36 +154,6 @@
     }
   },
   "att": {
-    "u1": {
-      "d": {
-        "1": "JJJJJ",
-        "2": "JJJJJ",
-        "3": "JJJJJ",
-        "4": "JJJJJ",
-        "5": "JJJJJ",
-        "6": "JJJJJ",
-        "7": "JJJJJ",
-        "8": "JJJJJ",
-        "9": "JJJJJ",
-        "10": "JJJJJ"
-      },
-      "note": "নিয়মিত প্রথম কাতারে"
-    },
-    "u2": {
-      "d": {
-        "1": "AJJJA",
-        "2": "JJJJA",
-        "3": "AJJJA",
-        "4": "JJJJA",
-        "5": "AJJJA",
-        "6": "JJJJA",
-        "7": "AJJJA",
-        "8": "JJJJA",
-        "9": "AJJJA",
-        "10": "JJJJA"
-      },
-      "note": ""
-    },
     "u3": {
       "d": {
         "1": "-----",
@@ -318,5 +268,5 @@
   "set": {
     "start": "2026-12-08"
   },
-  "updatedAt": "2026-12-08T13:23:12.582Z"
+  "updatedAt": "2026-12-08T13:26:21.543Z"
 }
