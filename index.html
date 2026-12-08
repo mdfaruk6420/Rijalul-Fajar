@@ -40,7 +40,7 @@ footer{text-align:center;padding:18px;color:var(--mu);font-size:14px}
 </header>
 <nav id="nav"></nav>
 <main id="app"><div class="card">লোড হচ্ছে…</div></main>
-<footer>সৌজন্যে: চৈনপুরবাসী</footer>
+<footer><a href="#login" style="color:var(--pr);font-weight:600">🔐 অ্যাডমিন লগইন</a><br>সৌজন্যে: চৈনপুরবাসী</footer>
 <script>
 const BN='০১২৩৪৫৬৭৮৯',bn=n=>String(n).replace(/\d/g,d=>BN[d]);
 const PR=['ফজর','যোহর','আসর','মাগরিব','এশা'];
@@ -60,7 +60,7 @@ function stats(id){const a=S.att[id]||{},dd=a.d||{};let j=0,al=0,f=0,fj=0,tot=0,
  return{j,al,tot,f,fj,best,pct:Math.round(tot/200*100),fpct:Math.round(fj/40*100)}}
 const mem=m=>Object.entries(S.members).filter(([,v])=>v.mosque==m).map(([id,v])=>({id,...v}));
 const av=(m,c='')=>m.photo?`<img class="av ${c}" src="${esc(m.photo)}" alt="">`:`<div class="av ${c}">${esc((m.name||'?')[0])}</div>`;
-function nav(r){const L=[['home','হোম'],...mids.map(m=>[m,M(m).name]),['awards','পুরস্কার'],['report-all','রিপোর্ট']];if(admin)L.push(['admin','অ্যাডমিন']);
+function nav(r){const L=[['home','হোম'],...mids.map(m=>[m,M(m).name]),['awards','পুরস্কার'],['report-all','রিপোর্ট']];if(admin)L.push(['admin','অ্যাডমিন']);L.push(admin?['logout','লগআউট']:['login','লগইন']);
  document.getElementById('nav').innerHTML=L.map(([h,t])=>`<a href="#${h}" class="${r==h?'on':''}">${esc(t)}</a>`).join('')}
 function home(){const all=Object.keys(S.members).length;let t=0;Object.keys(S.members).forEach(i=>t+=stats(i).j);
  return`<div class="card"><h2>স্বাগতম</h2><p class="mu">৮টি মসজিদে ৪০ দিন জামাতের সাথে নামাজ আদায়ের কর্মসূচি (পাঁচ ওয়াক্তের হিসাবসহ)।</p><div class="grid"><div class="stat"><b>${bn(all)}</b>মোট সদস্য</div><div class="stat"><b>৮</b>মসজিদ</div><div class="stat"><b>${bn(t)}</b>মোট জামাতে ওয়াক্ত</div></div></div>${box(Object.keys(S.members))}
@@ -93,7 +93,7 @@ function report(r){const scope=r=='report-all'?null:r.slice(7);
 function adminPg(){return`<div class="card"><h2>অ্যাডমিন প্যানেল</h2><p class="mu">কর্মসূচির শুরুর তারিখ: <input type="date" id="sd" value="${esc(S.set.start||'')}" onchange="saveSet()"></p><p>মোট সদস্য: ${bn(Object.keys(S.members).length)}</p><a class="btn" href="#report-all">সব রিপোর্ট দেখুন</a></div>
  <div class="card"><h3>ডেটা ব্যাকআপ (JSON)</h3><button onclick="bk()">ডাউনলোড</button></div>`}
 function render(){const r=(location.hash||'#home').slice(1);nav(r);let h;
- if(r=='home')h=home();else if(mids.includes(r))h=mosque(r);else if(r.startsWith('u-'))h=profile(r.slice(2));else if(r=='awards')h=awards();else if(r.startsWith('report'))h=report(r);else if(r=='admin'&&admin)h=adminPg();else h=home();
+ if(r=='home')h=home();else if(mids.includes(r))h=mosque(r);else if(r.startsWith('u-'))h=profile(r.slice(2));else if(r=='awards')h=awards();else if(r.startsWith('report'))h=report(r);else if(r=='login')h=loginPg();else if(r=='logout'){window.doLogout&&doLogout();h=home()}else if(r=='admin'&&admin)h=adminPg();else h=home();
  const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&document.getElementById('app').contains(a))return;
  document.getElementById('app').innerHTML=h}
 const w=(c,id,d)=>!admin?alert('শুধু অ্যাডমিন পরিবর্তন করতে পারবেন'):db.collection(c).doc(id).set(d).then(()=>toast('✓ সার্ভারে সংরক্ষিত হয়েছে')).catch(e=>toast('✗ সংরক্ষণ হয়নি, আবার চেষ্টা করুন'));
@@ -117,10 +117,24 @@ async function bk(){const d=JSON.stringify(S,null,1);if(downloads)downloads.save
 document.addEventListener('focusout',()=>setTimeout(render,250));
 window.addEventListener('hashchange',()=>{document.activeElement?.blur();render();scrollTo(0,0)});
 render();
-(async()=>{try{
- db=await claude.use('db');const user=await claude.use('user');assets=await claude.use('assets');downloads=await claude.use('downloads');
- admin=user?await user.canEdit():false;
- if(db){const sub=(c,k)=>db.collection(c).onSnapshot(s=>{S[k]={};s.docs.forEach(d=>S[k][d.id]=d.data());if(k=='set')S.set=S.set.main||{};render()});
-  sub('mosques','mosques');sub('members','members');sub('att','att');sub('awards','awards');sub('set','set')}
- render()}catch(e){render()}})();
-</script></body></html>
+window.setAdmin=a=>{admin=a;render()};
+window.startApp=()=>{db=window.db;assets={upload:async f=>({url:await shrink(f)})};downloads={save:({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=filename;a.click()}};
+ const sub=(c,k)=>db.collection(c).onSnapshot(s=>{S[k]={};s.docs.forEach(d=>S[k][d.id]=d.data());if(k=='set')S.set=S.set.main||{};render()});
+ sub('mosques','mosques');sub('members','members');sub('att','att');sub('awards','awards');sub('set','set');render()};
+function shrink(f){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const s=Math.min(1,240/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.75))};i.onerror=no;i.src=URL.createObjectURL(f)})}
+function loginPg(){return`<div class="card"><h2>অ্যাডমিন লগইন</h2><input id="le" type="email" placeholder="ইমেইল"><input id="lp" type="password" placeholder="পাসওয়ার্ড"><button onclick="fbLogin(le.value,lp.value).then(()=>location.hash='#admin').catch(()=>alert('ইমেইল বা পাসওয়ার্ড ভুল'))">লগইন</button></div>`}
+</script><script type="module">
+// ===== এখানে আপনার Firebase তথ্য বসান =====
+const CONFIG={apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT.firebaseapp.com",projectId:"YOUR_PROJECT",appId:"YOUR_APP_ID"};
+const ADMINS=["admin@example.com"]; // অ্যাডমিনের ইমেইল (Firebase Authentication-এ একই ইমেইল থাকতে হবে)
+// ==========================================
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,collection,doc,setDoc,deleteDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+const app=initializeApp(CONFIG),fs=getFirestore(app),au=getAuth(app);
+window.db={collection:c=>({doc:id=>({set:d=>setDoc(doc(fs,c,id),d),delete:()=>deleteDoc(doc(fs,c,id))}),onSnapshot:f=>onSnapshot(collection(fs,c),f)})};
+window.fbLogin=(e,p)=>signInWithEmailAndPassword(au,e,p);window.doLogout=()=>signOut(au);
+window.startApp();
+onAuthStateChanged(au,u=>window.setAdmin(!!u&&ADMINS.includes(u.email)));
+</script>
+</body></html>
