@@ -118,6 +118,10 @@ td.l{text-align:left;white-space:nowrap}
 .rep-table th{background:#0b1f66 !important;color:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .rep-table th,.rep-table td{border:1px solid #333 !important;color:#000}
 
+.sync-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;background:#22c55e}
+.sync-dot.warn{background:#f59e0b}
+.sync-dot.err{background:#ef4444}
+
 footer{text-align:center;padding:22px 14px;color:var(--mu);font-size:14px;border-top:1px solid var(--bd);margin-top:20px;background:var(--card)}
 .credit{font-size:16px;font-weight:700;color:var(--pr);margin-top:6px}
 
@@ -134,8 +138,9 @@ footer{text-align:center;padding:22px 14px;color:var(--mu);font-size:14px;border
 
 <header>
   <div class="top-bar noprint">
-    <span class="badge-pill">চৈনপুর · ৮টি মসজিদ · ৪০ দিন</span>
+    <span class="badge-pill" id="syncBadge"><span class="sync-dot" id="syncDot"></span>চৈনপুর · ৮টি মসজিদ · ৪০ দিন</span>
     <div class="row" style="gap:6px">
+      <button class="btn sm g" onclick="syncNow()" title="সার্ভার থেকে সর্বশেষ ডেটা আনুন">🔄 রিফ্রেশ</button>
       <button class="btn sm g" onclick="downloadSourceCode()" title="সম্পূর্ণ HTML কোড ডাউনলোড করুন">⬇️ কোড ডাউনলোড</button>
       <button class="btn sm gold" id="topAuthBtn" onclick="go(admin?'admin':'login')">🔐 অ্যাডমিন লগইন</button>
     </div>
@@ -166,63 +171,129 @@ footer{text-align:center;padding:22px 14px;color:var(--mu);font-size:14px;border
 </footer>
 
 <script>
+// =========================================================================
+// GitHub Live Sync কনফিগারেশন (অ্যাডমিন প্যানেল থেকেও সেট ও ডাউনলোড করা যাবে)
+// =========================================================================
+const DEFAULT_GH_CFG = {
+  owner: "",          // যেমন: "faruksarkar" (ফাঁকা রাখলে GitHub Pages URL থেকে অটো নেবে)
+  repo: "",           // যেমন: "rijalul-fajr" (ফাঁকা রাখলে URL থেকে অটো নেবে)
+  branch: "main",
+  file: "data.json",
+  token: "",          // সরাসরি GitHub Personal Access Token (Contents: Read & Write) অথবা এনক্রিপ্টেড কোড
+  encToken: "",       // পিন দিয়ে এনক্রিপ্ট করা টোকেন (ঐচ্ছিক)
+  adminPinHash: ""    // পরিবর্তিত পাসওয়ার্ডের SHA-256 হ্যাশ (ফাঁকা থাকলে ডিফল্ট 123456)
+};
+
 const BN = '০১২৩৪৫৬৭৮৯';
 const bn = n => String(n).replace(/\d/g, d => BN[d]);
 const PR = ['ফজর', 'যোহর', 'আসর', 'মাগরিব', 'এশা'];
 const mids = ['m1','m2','m3','m4','m5','m6','m7','m8'];
 const days40 = Array.from({length: 40}, (_, i) => i + 1);
-const STORAGE_KEY = 'rijalul_fajr_v3_data';
-const ADMIN_PIN = '123456';
+const STORAGE_KEY = 'rijalul_fajr_v4_data';
+const GH_CFG_KEY = 'rijalul_fajr_gh_cfg_v1';
+const ADMIN_SESSION_KEY = 'rijalul_fajr_admin_ok';
+const DEFAULT_PIN = '123456';
 
 let route = 'home';
-let admin = false;
-let repPeriod = '40d'; // daily | weekly | monthly | 40d | yearly
-let repScope = 'all';  // all | m1..m8 | member | blank
+let admin = sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
+let repPeriod = '40d';
+let repScope = 'all';
 let repMemberId = '';
 let repDay = 1;
 let repWeek = 1;
 let repMonth = 1;
 
+let ghSha = null;
+let ghDirty = false;
+let ghSaveTimer = null;
+let lastRemoteRaw = '';
+
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
   '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
 }[c]));
 
+function loadGhCfg() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(GH_CFG_KEY) || '{}');
+    return {
+      owner: saved.owner || DEFAULT_GH_CFG.owner || '',
+      repo: saved.repo || DEFAULT_GH_CFG.repo || '',
+      branch: saved.branch || DEFAULT_GH_CFG.branch || 'main',
+      file: saved.file || DEFAULT_GH_CFG.file || 'data.json',
+      token: saved.token || DEFAULT_GH_CFG.token || '',
+      encToken: saved.encToken || DEFAULT_GH_CFG.encToken || '',
+      adminPinHash: saved.adminPinHash || DEFAULT_GH_CFG.adminPinHash || ''
+    };
+  } catch (e) {
+    return { ...DEFAULT_GH_CFG };
+  }
+}
+
+let GH = loadGhCfg();
+
+function saveGhCfg(nextCfg) {
+  GH = { ...GH, ...nextCfg };
+  localStorage.setItem(GH_CFG_KEY, JSON.stringify(GH));
+}
+
+function getRepoTarget() {
+  const pathParts = location.pathname.split('/').filter(Boolean);
+  const hostParts = location.hostname.split('.');
+  const autoOwner = hostParts[1] === 'github' ? hostParts[0] : '';
+  const autoRepo = autoOwner ? (pathParts[0] || (autoOwner + '.github.io')) : '';
+  return {
+    owner: (GH.owner || autoOwner).trim(),
+    repo: (GH.repo || autoRepo).trim(),
+    branch: (GH.branch || 'main').trim(),
+    file: (GH.file || 'data.json').trim()
+  };
+}
+
 function defaultData() {
   const mosques = {
-    m1: { name: 'চৈনপুর কেন্দ্রীয় জামে মসজিদ', imam: 'মাওলানা আব্দুল্লাহ আল মামুন', phone: '01711-100001' },
-    m2: { name: 'চৈনপুর পূর্বপাড়া জামে মসজিদ', imam: 'হাফেজ মাওলানা ইউসুফ আলী', phone: '01711-100002' },
-    m3: { name: 'চৈনপুর পশ্চিমপাড়া জামে মসজিদ', imam: 'মাওলানা রফিকুল ইসলাম', phone: '01711-100003' },
-    m4: { name: 'চৈনপুর উত্তরপাড়া জামে মসজিদ', imam: 'মুফতি মাহমুদুল হাসান', phone: '01711-100004' },
-    m5: { name: 'চৈনপুর দক্ষিণপাড়া জামে মসজিদ', imam: 'মাওলানা সাইফুল ইসলাম', phone: '01711-100005' },
-    m6: { name: 'খলিফা বাড়ি জামে মসজিদ', imam: 'হাফেজ মাওলানা তারেক আজিজ', phone: '01711-100006' },
-    m7: { name: 'চৈনপুর বাজার জামে মসজিদ', imam: 'মাওলানা নূরুল আমিন', phone: '01711-100007' },
-    m8: { name: 'চৈনপুর নতুনপাড়া জামে মসজিদ', imam: 'মাওলানা জাকারিয়া হোসাইন', phone: '01711-100008' }
+    m1: { name: 'চৈনপুর পূর্বপাড়া জামে মসজিদ', imam: 'ক্বারী আব্দুল হাকিম', phone: '' },
+    m2: { name: 'চৈনপুর কেন্দ্রীয় বড় জামে মসজিদ', imam: 'হযরত মাওলানা মুফতী শামসুল হক আরেফী', phone: '01861688497' },
+    m3: { name: 'চৈনপুর পশ্চিমপাড়া জামে মসজিদ', imam: 'মাওলানা ক্বারী জয়নাল আবেদীন সাহেব', phone: '01743449041' },
+    m4: { name: 'চৈনপুর উত্তরপাড়া জামে মসজিদ', imam: 'মুফতি মুহাম্মদ আব্দুর রাজ্জাক মাহমুদী', phone: '01818918488' },
+    m5: { name: 'চৈনপুর দক্ষিণপাড়া জামে মসজিদ', imam: 'হাফেজ মো: তোফাজ্জল হোসেন', phone: '01309294595' },
+    m6: { name: 'চৈনপুর ভূইয়াবাড়ি জামে মসজিদ', imam: '', phone: '' },
+    m7: { name: 'চৈনপুর খিলপাড়া (আদর্শগ্রাম) জামে মসজিদ', imam: 'হাফেজ মাওলানা অলি উল্লাহ', phone: '' },
+    m8: { name: 'চৈনপুর রহমানিয়া খানকাহ্ শরীফ', imam: 'ডা. আনোয়ার হোসেন', phone: '' }
   };
+
   const sampleNames = [
     ['u1','m1','মোহাম্মদ সাকিবুল হাসান','আব্দুর রহমান','খলিফা বাড়ি','01812-220011',true,'https://facebook.com'],
     ['u2','m1','তানভীর আহমেদ','মোঃ শাহজাহান','মোল্লা বাড়ি','01812-220012',false,'https://facebook.com'],
     ['u3','m2','মেহেদী হাসান','আবুল কালাম','পূর্বপাড়া ভূঁইয়া বাড়ি','01812-220013',true,''],
     ['u4','m3','আরিফুল ইসলাম','নজরুল ইসলাম','পশ্চিমপাড়া সরকার বাড়ি','01812-220014',false,''],
-    ['u5','m4','নাইমুল ইসলাম','দেওয়ান আলী','উত্তরপাড়া কাজী বাড়ি','01812-220015',true,''],
-    ['u6','m5','জাহিদুল ইসলাম','মোঃ হানিফ','দক্ষিণপাড়া মিয়া বাড়ি','01812-220016',true,''],
-    ['u7','m6','ফাহিম শাহরিয়ার','মোঃ ফারুক সরকার','খলিফা বাড়ি','01812-220017',true,'https://facebook.com'],
-    ['u8','m7','রাশেদুল করিম','আব্দুল মতিন','বাজার সংলগ্ন বাড়ি','01812-220018',false,''],
-    ['u9','m8','সাজ্জাদ হোসেন','মোঃ ইব্রাহিম','নতুনপাড়া প্রধান বাড়ি','01812-220019',true,'']
+    ['u5','m3','মাহমুদুল হাসান','আব্দুল কাদের','পশ্চিমপাড়া','01812-220020',true,''],
+    ['u6','m3','সাইফুল ইসলাম','মোঃ হানিফ','পশ্চিমপাড়া','01812-220021',false,''],
+    ['u7','m3','নাজমুল হুদা','আব্দুল মতিন','পশ্চিমপাড়া','01812-220022',true,''],
+    ['u8','m4','নাইমুল ইসলাম','দেওয়ান আলী','উত্তরপাড়া কাজী বাড়ি','01812-220015',true,''],
+    ['u9','m5','জাহিদুল ইসলাম','মোঃ হানিফ','দক্ষিণপাড়া মিয়া বাড়ি','01812-220016',true,''],
+    ['u10','m6','ফাহিম শাহরিয়ার','মোঃ ফারুক সরকার','খলিফা বাড়ি','01812-220017',true,'https://facebook.com'],
+    ['u11','m7','রাশেদুল করিম','আব্দুল মতিন','খিলপাড়া','01812-220018',false,''],
+    ['u12','m8','সাজ্জাদ হোসেন','মোঃ ইব্রাহিম','রহমানিয়া পাড়া','01812-220019',true,'']
   ];
+
   const members = {};
   const att = {};
   sampleNames.forEach(([id, mosque, name, father, house, phone, student, fb], idx) => {
     members[id] = { mosque, name, father, house, phone, student, fb, photo: '' };
     const d = {};
-    for (let day = 1; day <= 12; day++) {
-      d[day] = (day + idx) % 6 === 0 ? 'AJJJA' : (day + idx) % 9 === 0 ? 'MJJAA' : 'JJJJJ';
+    for (let day = 1; day <= 10; day++) {
+      if (idx % 3 === 0) d[day] = 'JJJJJ';
+      else if (idx % 3 === 1) d[day] = day % 2 === 0 ? 'JJJJA' : 'AJJJA';
+      else d[day] = day % 3 === 0 ? 'MJJAA' : '-----';
     }
     att[id] = { d, note: idx === 0 ? 'নিয়মিত প্রথম কাতারে' : '' };
   });
+
   const awards = {
     w1: { member: 'u1', title: 'সেরা ফজর জামাত আদায়কারী (১ম সপ্তাহ)', date: '2026-12-01', note: 'টানা জামাতে উপস্থিতি' },
-    w2: { member: 'u7', title: 'উদীয়মান তরুণ মুসল্লি সম্মাননা', date: '2026-12-05', note: 'পাঁচ ওয়াক্ত জামাতে অগ্রগামী' }
+    w2: { member: 'u10', title: 'উদীয়মান তরুণ মুসল্লি সম্মাননা', date: '2026-12-05', note: 'পাঁচ ওয়াক্ত জামাতে অগ্রগামী' }
   };
+
   return {
     mosques,
     members,
@@ -245,14 +316,138 @@ function loadState() {
   return defaultData();
 }
 
+function setSyncStatus(state, text) {
+  const badge = document.getElementById('syncBadge');
+  if (!badge) return;
+  const cls = state === 'ok' ? '' : state === 'warn' ? 'warn' : 'err';
+  badge.innerHTML = `<span class="sync-dot ${cls}"></span>${esc(text)}`;
+}
+
+// UTF-8 নিরাপদ Base64 এনকোডার
+function utf8ToB64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 8192) {
+    bin += String.fromCharCode(...bytes.subarray(i, i + 8192));
+  }
+  return btoa(bin);
+}
+
+// GitHub-এ ডেটা অটো-পুশ করার ফাংশন (সবার কাছে অটো আপডেটের জন্য)
+async function pushToGitHub(retry = true) {
+  const target = getRepoTarget();
+  const token = (GH.token || '').trim();
+  if (!target.owner || !target.repo || !token) {
+    setSyncStatus('warn', 'লোকাল সেভ · GitHub লাইভ সিঙ্ক সেট করা নেই');
+    return;
+  }
+  const api = `https://api.github.com/repos/${target.owner}/${target.repo}/contents/${target.file}`;
+  const headers = {
+    'Authorization': 'Bearer ' + token,
+    'Accept': 'application/vnd.github+json',
+    'Content-Type': 'application/json'
+  };
+  try {
+    setSyncStatus('warn', 'GitHub-এ অটো আপডেট হচ্ছে...');
+    if (!ghSha) {
+      const getRes = await fetch(`${api}?ref=${encodeURIComponent(target.branch)}&t=${Date.now()}`, { headers, cache: 'no-store' });
+      if (getRes.ok) {
+        const meta = await getRes.json();
+        ghSha = meta.sha || null;
+      }
+    }
+    const payload = JSON.stringify({ ...S, updatedAt: new Date().toISOString() }, null, 2);
+    const body = {
+      message: 'Auto update Rijalul Fajr data',
+      branch: target.branch,
+      content: utf8ToB64(payload)
+    };
+    if (ghSha) body.sha = ghSha;
+
+    const putRes = await fetch(api, { method: 'PUT', headers, body: JSON.stringify(body) });
+    if ((putRes.status === 409 || putRes.status === 422) && retry) {
+      ghSha = null;
+      return pushToGitHub(false);
+    }
+    if (!putRes.ok) throw new Error('HTTP ' + putRes.status);
+    const out = await putRes.json();
+    ghSha = out.content?.sha || ghSha;
+    ghDirty = false;
+    lastRemoteRaw = payload;
+    setSyncStatus('ok', 'লাইভ সিঙ্ক সক্রিয় · সবার জন্য আপডেট হয়েছে');
+    toast('✓ সবার জন্য লাইভ ওয়েবসাইটে আপডেট হয়েছে');
+  } catch (err) {
+    setSyncStatus('err', 'GitHub সিঙ্ক ত্রুটি (টোকেন/রিপো যাচাই করুন)');
+    toast('✗ GitHub-এ আপডেট যায়নি: ' + err.message);
+  }
+}
+
+// GitHub থেকে সর্বশেষ ডেটা অটো-ফেচ করার ফাংশন (ভিজিটর ও অ্যাপের জন্য)
+async function pullFromGitHub(manual = false) {
+  if (ghDirty) return;
+  const target = getRepoTarget();
+  if (!target.owner || !target.repo) return;
+
+  const ts = Date.now();
+  const token = (GH.token || '').trim();
+  try {
+    let text = '';
+    if (token) {
+      const api = `https://api.github.com/repos/${target.owner}/${target.repo}/contents/${target.file}?ref=${encodeURIComponent(target.branch)}&t=${ts}`;
+      const res = await fetch(api, {
+        headers: {
+          'Authorization': 'Bearer ' + token,
+          'Accept': 'application/vnd.github.raw+json'
+        },
+        cache: 'no-store'
+      });
+      if (!res.ok) return;
+      text = await res.text();
+    } else {
+      const rawUrl = `https://raw.githubusercontent.com/${target.owner}/${target.repo}/${target.branch}/${target.file}?t=${ts}`;
+      const res = await fetch(rawUrl, { cache: 'no-store' });
+      if (!res.ok) return;
+      text = await res.text();
+    }
+
+    if (!text || text === lastRemoteRaw) {
+      if (manual) toast('✓ সর্বশেষ তথ্যই লোড করা আছে');
+      setSyncStatus('ok', 'চৈনপুর · লাইভ সিঙ্ক চালু');
+      return;
+    }
+
+    const parsed = JSON.parse(text);
+    if (parsed && parsed.mosques && parsed.members) {
+      lastRemoteRaw = text;
+      S = { ...defaultData(), ...parsed };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(S));
+      setSyncStatus('ok', 'লাইভ ডেটা আপডেট হয়েছে');
+      render();
+      if (manual) toast('✓ সর্বশেষ ডেটা আপডেট হয়েছে');
+    }
+  } catch (e) {
+    if (manual) toast('✗ সার্ভার থেকে ডেটা আনা যায়নি');
+  }
+}
+
+function syncNow() {
+  pullFromGitHub(true);
+}
+
 function saveState(msg) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(S));
     if (msg) toast(msg);
   } catch (e) {
-    toast('✗ সংরক্ষণে সমস্যা হয়েছে');
+    toast('✗ লোকাল সংরক্ষণে সমস্যা হয়েছে');
   }
   render();
+
+  if (admin) {
+    ghDirty = true;
+    clearTimeout(ghSaveTimer);
+    ghSaveTimer = setTimeout(() => { pushToGitHub(true); }, 600);
+  }
 }
 
 function toast(t) {
@@ -266,19 +461,37 @@ function toast(t) {
   e.textContent = t;
   e.style.display = 'block';
   clearTimeout(e._t);
-  e._t = setTimeout(() => { e.style.display = 'none'; }, 2300);
+  e._t = setTimeout(() => { e.style.display = 'none'; }, 2400);
 }
 
+// বর্তমান সব ডেটা ও GitHub কনফিগসহ সম্পূর্ণ HTML কোড ডাউনলোড
 function downloadSourceCode() {
-  const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const cloneDoc = document.documentElement.cloneNode(true);
+  // ডাউনলোড করা ফাইলে বর্তমান ডেটা ও GitHub কনফিগারেশন স্থায়ীভাবে এম্বেড করে দেওয়া হচ্ছে
+  const scripts = cloneDoc.querySelectorAll('script');
+  if (scripts.length) {
+    let code = scripts[scripts.length - 1].textContent;
+    const embeddedCfg = JSON.stringify({
+      owner: GH.owner,
+      repo: GH.repo,
+      branch: GH.branch,
+      file: GH.file,
+      token: GH.token,
+      encToken: GH.encToken,
+      adminPinHash: GH.adminPinHash
+    }, null, 2);
+    code = code.replace(/const DEFAULT_GH_CFG = \{[\s\S]*?\};/, 'const DEFAULT_GH_CFG = ' + embeddedCfg + ';');
+    scripts[scripts.length - 1].textContent = code;
+  }
+  const html = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
   const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'rijalul-fajr.html';
+  a.download = 'index.html';
   document.body.appendChild(a);
   a.click();
   a.remove();
-  toast('✓ সম্পূর্ণ HTML কোড ডাউনলোড হচ্ছে');
+  toast('✓ বর্তমান ডেটা ও সেটিংসসহ index.html ডাউনলোড হচ্ছে');
 }
 
 const M = id => ({ name: 'মসজিদ ' + bn(id.slice(1)), imam: '', phone: '', ...(S.mosques[id] || {}) });
@@ -574,6 +787,7 @@ function viewMosque(m) {
         </div>
         <div class="row">
           <button class="btn sm" onclick="go('u-${u.id}')">প্রোফাইল ও ৫ ওয়াক্ত</button>
+          ${admin ? `<button class="btn sm d" onclick="delMember('${u.id}')">মুছুন</button>` : ''}
         </div>
       </div>`;
     }).join('') || '<p class="mu">এই মসজিদে এখনো কোনো সদস্য যোগ করা হয়নি।</p>'}
@@ -631,7 +845,6 @@ function viewProfile(id) {
     </div>
   </div>
 
-  <!-- প্রথমেই সংক্ষিপ্ত ড্যাশবোর্ড -->
   <div class="card">
     <h3>📊 সংক্ষিপ্ত ড্যাশবোর্ড</h3>
     <div class="grid">
@@ -654,7 +867,6 @@ function viewProfile(id) {
     </div>` : ''}
   </div>
 
-  <!-- শেষে দৈনিকের বিস্তারিত -->
   <div class="card">
     <h3>📅 দৈনিক ৫ ওয়াক্ত সালাতের বিস্তারিত বিবরণ (১–৪০ দিন)</h3>
     ${admin ? '<p class="mu noprint">প্রতিটি ওয়াক্তের ঘর থেকে <b>জামাতে</b>, <b>একা</b> অথবা <b>অনুপস্থিত</b> নির্বাচন করুন:</p>' : ''}
@@ -935,37 +1147,94 @@ function viewReport() {
   ${contentHtml}`;
 }
 
+async function sha256Hex(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
 function viewLogin() {
   return `
   <div class="card" style="max-width:440px;margin:20px auto;text-align:center">
     <h2>🔐 অ্যাডমিন লগইন</h2>
-    <p class="mu">তথ্য যোগ, সম্পাদনা ও নামাজের হাজিরা আপডেট করতে পিন দিন।<br>(ডিফল্ট পিন: <b>123456</b>)</p>
-    <input id="pinIn" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" style="text-align:center;font-size:24px;letter-spacing:8px;max-width:220px" onkeydown="if(event.key==='Enter')doLogin()">
+    <p class="mu">তথ্য যোগ, সম্পাদনা ও সবার জন্য লাইভ আপডেট করতে অ্যাডমিন পাসওয়ার্ড দিন।</p>
+    <input id="pinIn" type="password" autocomplete="current-password" placeholder="অ্যাডমিন পাসওয়ার্ড দিন" style="text-align:center;font-size:18px;max-width:260px" onkeydown="if(event.key==='Enter')doLogin()">
     <div class="row" style="justify-content:center;margin-top:10px">
       <button class="btn" onclick="doLogin()">লগইন করুন</button>
-      <button class="btn gold" onclick="admin=true;go('admin');toast('✓ অ্যাডমিন মোড চালু হয়েছে')">সরাসরি অ্যাডমিন প্রবেশ</button>
     </div>
   </div>`;
 }
 
-function doLogin() {
-  const val = (document.getElementById('pinIn')?.value || '').replace(/[০-৯]/g, d => BN.indexOf(d));
-  if (val === ADMIN_PIN) {
+async function doLogin() {
+  const raw = (document.getElementById('pinIn')?.value || '').trim().replace(/[০-৯]/g, d => BN.indexOf(d));
+  if (!raw) return toast('✗ পাসওয়ার্ড লিখুন');
+  let valid = false;
+  if (GH.adminPinHash) {
+    const h = await sha256Hex(raw);
+    valid = (h === GH.adminPinHash);
+  } else {
+    valid = (raw === DEFAULT_PIN);
+  }
+  if (valid) {
     admin = true;
+    sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
     go('admin');
     toast('✓ অ্যাডমিন লগইন সফল হয়েছে');
   } else {
-    toast('✗ ভুল পিন! 123456 ব্যবহার করুন');
+    toast('✗ ভুল পাসওয়ার্ড! আবার চেষ্টা করুন');
+  }
+}
+
+async function changeAdminPassword() {
+  if (!admin) return;
+  const oldPass = (document.getElementById('oldPass')?.value || '').trim().replace(/[০-৯]/g, d => BN.indexOf(d));
+  const newPass = (document.getElementById('newPass')?.value || '').trim().replace(/[০-৯]/g, d => BN.indexOf(d));
+  const confirmPass = (document.getElementById('confirmPass')?.value || '').trim().replace(/[০-৯]/g, d => BN.indexOf(d));
+
+  if (!newPass || newPass.length < 4) return toast('✗ নতুন পাসওয়ার্ড কমপক্ষে ৪ অক্ষরের হতে হবে');
+  if (newPass !== confirmPass) return toast('✗ নতুন পাসওয়ার্ড দুটির মিল নেই');
+
+  let oldOk = false;
+  if (GH.adminPinHash) {
+    oldOk = (await sha256Hex(oldPass)) === GH.adminPinHash;
+  } else {
+    oldOk = (oldPass === DEFAULT_PIN);
+  }
+  if (!oldOk) return toast('✗ বর্তমান পাসওয়ার্ড সঠিক নয়');
+
+  const newHash = await sha256Hex(newPass);
+  saveGhCfg({ adminPinHash: newHash });
+  toast('✓ অ্যাডমিন পাসওয়ার্ড পরিবর্তিত হয়েছে! স্থায়ী করতে HTML কোড ডাউনলোড করে আপলোড করুন।');
+  render();
+}
+
+function saveGitHubSettings() {
+  if (!admin) return;
+  const owner = document.getElementById('ghOwner').value.trim();
+  const repo = document.getElementById('ghRepo').value.trim();
+  const branch = document.getElementById('ghBranch').value.trim() || 'main';
+  const file = document.getElementById('ghFile').value.trim() || 'data.json';
+  const token = document.getElementById('ghToken').value.trim();
+
+  saveGhCfg({ owner, repo, branch, file, token });
+  ghSha = null;
+  toast('✓ GitHub লাইভ আপডেট সেটিংস সংরক্ষিত হয়েছে');
+  if (token) {
+    pushToGitHub(true);
+  } else {
+    pullFromGitHub(true);
   }
 }
 
 function viewAdmin() {
   if (!admin) return viewLogin();
+  const target = getRepoTarget();
+  const isConnected = Boolean(target.owner && target.repo && GH.token);
+
   return `
   <div class="card">
     <div class="row" style="justify-content:space-between">
       <h2>⚙️ অ্যাডমিন কন্ট্রোল প্যানেল</h2>
-      <button class="btn sm d" onclick="admin=false;go('home');toast('লগআউট সম্পন্ন')">লগআউট</button>
+      <button class="btn sm d" onclick="admin=false;sessionStorage.removeItem(ADMIN_SESSION_KEY);go('home');toast('লগআউট সম্পন্ন')">লগআউট</button>
     </div>
     <div class="grid-m" style="margin-top:10px">
       <div>
@@ -973,6 +1242,63 @@ function viewAdmin() {
         <input type="date" id="sd" value="${esc(S.set.start || '')}" onchange="S.set.start=this.value;saveState('✓ তারিখ সংরক্ষিত')">
       </div>
       <div class="stat"><b>${bn(Object.keys(S.members).length)} জন</b>মোট নিবন্ধিত সদস্য</div>
+      <div class="stat"><b style="color:${isConnected ? 'var(--ok)' : 'var(--al)'}">${isConnected ? 'সক্রিয় ✓' : 'অপেক্ষমাণ'}</b>GitHub লাইভ অটো-আপডেট</div>
+    </div>
+  </div>
+
+  <!-- GitHub Live Auto-Update সেটিংস -->
+  <div class="card">
+    <h3>🌐 GitHub Live Update সেটআপ (সবার কাছে অটো আপডেটের জন্য)</h3>
+    <p class="mu">এখানে আপনার GitHub রিপোজিটরি ও টোকেন বসালে অ্যাডমিন প্যানেল থেকে যেকোনো তথ্য যোগ বা মুছলে <b>সবার মোবাইল/ওয়েবসাইটে অটো আপডেট</b> হয়ে যাবে।</p>
+    <div class="grid-m">
+      <div>
+        <label class="mu">GitHub ইউজারনেম (Owner):</label>
+        <input id="ghOwner" value="${esc(GH.owner || target.owner)}" placeholder="যেমন: faruksarkar">
+      </div>
+      <div>
+        <label class="mu">রিপোজিটরির নাম (Repository):</label>
+        <input id="ghRepo" value="${esc(GH.repo || target.repo)}" placeholder="যেমন: rijalul-fajr">
+      </div>
+      <div>
+        <label class="mu">ব্রাঞ্চ (Branch):</label>
+        <input id="ghBranch" value="${esc(GH.branch || 'main')}" placeholder="main">
+      </div>
+      <div>
+        <label class="mu">ডেটা ফাইলের নাম:</label>
+        <input id="ghFile" value="${esc(GH.file || 'data.json')}" placeholder="data.json">
+      </div>
+    </div>
+    <div style="margin-top:6px">
+      <label class="mu">GitHub Personal Access Token (Fine-grained / Classic — Contents: Read &amp; Write):</label>
+      <input id="ghToken" type="password" value="${esc(GH.token)}" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx অথবা github_pat_xxxx">
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" onclick="saveGitHubSettings()">💾 সেভ করুন ও লাইভ সিঙ্ক চালু করুন</button>
+      <button class="btn g" onclick="pushToGitHub(true)">☁️ এখনই সার্ভারে ডেটা পাঠান</button>
+      <button class="btn gold" onclick="downloadSourceCode()">⬇️ সেটিংসসহ index.html ডাউনলোড</button>
+    </div>
+    <p class="mu" style="margin-top:8px">💡 <b>টিপস:</b> সেটিংস সেভ করার পর <b>"সেটিংসসহ index.html ডাউনলোড"</b> বাটনে ক্লিক করে ফাইলটি আপনার GitHub রিপোজিটরিতে আপলোড করলে নতুন ভিজিটর ও অ্যাপ ব্যবহারকারীরাও সরাসরি লাইভ আপডেট দেখতে পাবেন।</p>
+  </div>
+
+  <!-- অ্যাডমিন পাসওয়ার্ড পরিবর্তন -->
+  <div class="card">
+    <h3>🔑 অ্যাডমিন পাসওয়ার্ড পরিবর্তন</h3>
+    <div class="grid-m">
+      <div>
+        <label class="mu">বর্তমান পাসওয়ার্ড:</label>
+        <input id="oldPass" type="password" placeholder="বর্তমান পাসওয়ার্ড">
+      </div>
+      <div>
+        <label class="mu">নতুন পাসওয়ার্ড:</label>
+        <input id="newPass" type="password" placeholder="নতুন পাসওয়ার্ড">
+      </div>
+      <div>
+        <label class="mu">নতুন পাসওয়ার্ড নিশ্চিত করুন:</label>
+        <input id="confirmPass" type="password" placeholder="আবার নতুন পাসওয়ার্ড দিন">
+      </div>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn" onclick="changeAdminPassword()">🔒 পাসওয়ার্ড আপডেট করুন</button>
     </div>
   </div>
 
@@ -982,7 +1308,6 @@ function viewAdmin() {
       <button class="btn" onclick="repScope='all';go('report')">🏘️ সকল মসজিদ ও সকল সদস্য রিপোর্ট</button>
       <button class="btn g" onclick="repScope='member';go('report')">👤 প্রত্যেক সদস্যের আলাদা রিপোর্ট</button>
       <button class="btn g" onclick="repScope='blank';go('report')">📝 ব্ল্যাঙ্ক রিপোর্ট PDF</button>
-      <button class="btn gold" onclick="downloadSourceCode()">⬇️ সম্পূর্ণ HTML কোড ডাউনলোড</button>
     </div>
   </div>
 
@@ -991,7 +1316,6 @@ function viewAdmin() {
     <div class="row">
       <button class="btn" onclick="exportJson()">ব্যাকআপ ডাউনলোড (JSON)</button>
       <button class="btn g" onclick="importJson()">ব্যাকআপ রিস্টোর করুন</button>
-      <button class="btn d" onclick="if(confirm('সব ডেটা রিসেট করে নমুনা ডেটায় ফিরবেন?')){S=defaultData();saveState('✓ নমুনা ডেটা লোড হয়েছে')}">নমুনা ডেটা রিসেট</button>
     </div>
   </div>`;
 }
@@ -1057,7 +1381,7 @@ function delMember(id) {
     const m = S.members[id]?.mosque || 'home';
     delete S.members[id];
     delete S.att[id];
-    go(m);
+    if (route.startsWith('u-')) route = m;
     saveState('✓ সদস্য মুছে ফেলা হয়েছে');
   }
 }
@@ -1146,6 +1470,8 @@ function render() {
 }
 
 render();
+pullFromGitHub(false);
+setInterval(() => pullFromGitHub(false), 30000);
 </script>
 </body>
 </html>
