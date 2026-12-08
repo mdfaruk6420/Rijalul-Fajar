@@ -42,16 +42,6 @@
     }
   },
   "members": {
-    "u10": {
-      "mosque": "m6",
-      "name": "ফাহিম শাহরিয়ার",
-      "father": "মোঃ ফারুক সরকার",
-      "house": "খলিফা বাড়ি",
-      "phone": "01812-220017",
-      "student": true,
-      "fb": "https://facebook.com",
-      "photo": ""
-    },
     "u11": {
       "mosque": "m7",
       "name": "রাশেদুল করিম",
@@ -134,21 +124,6 @@
     }
   },
   "att": {
-    "u10": {
-      "d": {
-        "1": "JJJJJ",
-        "2": "JJJJJ",
-        "3": "JJJJJ",
-        "4": "JJJJJ",
-        "5": "JJJJJ",
-        "6": "JJJJJ",
-        "7": "JJJJJ",
-        "8": "JJJJJ",
-        "9": "JJJJJ",
-        "10": "JJJJJ"
-      },
-      "note": ""
-    },
     "u11": {
       "d": {
         "1": "AJJJA",
@@ -203,5 +178,5 @@
   "set": {
     "start": "2026-12-08"
   },
-  "updatedAt": "2026-12-08T13:32:34.278Z"
+  "updatedAt": "2026-12-08T13:32:43.540Z"
 }
