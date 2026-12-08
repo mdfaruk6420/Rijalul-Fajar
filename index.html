@@ -1,140 +1,1151 @@
 <!DOCTYPE html>
-<html lang="bn"><head><meta charset="utf-8">
-<title>রিজালুল ফজর</title>
-<meta name="claude:search" content="রিজালুল ফজর: ৮টি মসজিদের ৪০ দিনের ফজর ও পাঁচ ওয়াক্ত নামাজ ট্র্যাকিং ওয়েবসাইট। সদস্য প্রোফাইল, জামাত বা একক হিসাব, অ্যাডমিন প্যানেল, রিপোর্ট ও পুরস্কার। রয়্যাল ব্লু প্রিমিয়াম ডিজাইন।">
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>রিজালুল ফজর — ৪০ দিনের সালাত ট্র্যাকার</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f6fd;--card:#fff;--tx:#0e1b3d;--mu:#5b6a8f;--pr:#1a3fa8;--pr2:#0b1f66;--gold:#d4a73a;--ok:#1f9d63;--no:#d64545;--bd:#dbe3f5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070d24;--card:#101a40;--tx:#e8eeff;--mu:#9fb0dd;--pr:#5b86ff;--bd:#223066}}
-:root[data-theme="dark"]{--bg:#070d24;--card:#101a40;--tx:#e8eeff;--mu:#9fb0dd;--pr:#5b86ff;--bd:#223066}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:'Hind Siliguri',sans-serif;line-height:1.5}
-header{background:linear-gradient(135deg,var(--pr2),var(--pr));color:#fff;padding:18px 14px;text-align:center}
-.logo{font-family:'Reem Kufi','Amiri',serif;font-size:44px;color:var(--gold);line-height:1.3;text-shadow:0 2px 8px #0006}
-header small{opacity:.85;display:block}
-nav{display:flex;gap:6px;overflow-x:auto;padding:10px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5}
-nav a{white-space:nowrap;padding:7px 12px;border-radius:20px;background:var(--bg);color:var(--tx);text-decoration:none;font-size:14px;border:1px solid var(--bd)}
-nav a.on{background:var(--pr);color:#fff;border-color:var(--pr)}
-main{max-width:900px;margin:auto;padding:14px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
-h2,h3{margin:.2em 0 .5em}.mu{color:var(--mu);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.stat{text-align:center;border-radius:12px;padding:10px;background:var(--bg);border:1px solid var(--bd)}.stat b{display:block;font-size:24px;color:var(--pr)}
-button,.btn{background:var(--pr);color:#fff;border:0;border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
-button.g{background:var(--bg);color:var(--tx);border:1px solid var(--bd)}button.d{background:var(--no)}
-input,select,textarea{font:inherit;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);width:100%;margin:3px 0}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.av{width:56px;height:56px;border-radius:50%;background:var(--pr);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;object-fit:cover;flex:none}
-.av.big{width:92px;height:92px;font-size:36px}
-.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid var(--bd);padding:5px 7px;text-align:center}th{background:var(--pr);color:#fff}td.l{text-align:left}
-.s{display:inline-block;min-width:26px;border-radius:6px;padding:2px 4px;font-size:12px;cursor:pointer;background:var(--bg);border:1px solid var(--bd)}
-.s.J{background:var(--ok);color:#fff}.s.A{background:var(--gold);color:#222}.s.M{background:var(--no);color:#fff}
-.bar{height:10px;border-radius:6px;background:var(--bd);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pr),var(--gold))}
-footer{text-align:center;padding:18px;color:var(--mu);font-size:14px}
-.hide{display:none}
-@media print{nav,.noprint,footer button{display:none!important}body{background:#fff;color:#000}.card{break-inside:avoid}}
-</style></head><body>
+:root{
+  --bg:#eef3fc;
+  --card:#ffffff;
+  --tx:#0b1736;
+  --mu:#55658a;
+  --pr:#183ea6;
+  --pr2:#08194d;
+  --pr3:#2754d1;
+  --gold:#d4a73a;
+  --gold2:#f5d57a;
+  --ok:#169c5c;
+  --al:#d48c0a;
+  --no:#d63e3e;
+  --bd:#d5e0f7;
+  --soft:#f6f9ff;
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#060c21;--card:#0e183b;--tx:#e8eeff;--mu:#9bb0e0;--pr:#4e7dff;--pr2:#050b1f;--pr3:#6c94ff;--bd:#1f2e63;--soft:#121f4a;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Hind Siliguri',sans-serif;line-height:1.5}
+header{
+  background:radial-gradient(circle at top right,#2651c7 0%,var(--pr) 42%,var(--pr2) 100%);
+  color:#fff;padding:20px 14px 18px;text-align:center;position:relative;border-bottom:3px solid var(--gold)
+}
+.top-bar{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto 6px;gap:8px;flex-wrap:wrap}
+.badge-pill{background:rgba(255,255,255,.12);border:1px solid rgba(212,167,58,.5);color:var(--gold2);padding:3px 11px;border-radius:999px;font-size:12px;font-weight:600}
+.logo-wrap{display:inline-flex;flex-direction:column;align-items:center}
+.logo{font-family:'Reem Kufi',serif;font-size:46px;color:var(--gold);line-height:1.2;text-shadow:0 3px 12px rgba(0,0,0,.45);letter-spacing:1px}
+header h1{margin:2px 0 0;font-size:24px;font-weight:700;letter-spacing:.3px}
+header small{opacity:.9;display:block;font-size:14px;color:#dbe6ff}
+
+nav{
+  display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:var(--card);
+  border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(8,25,77,.06)
+}
+nav button{
+  white-space:nowrap;padding:7px 13px;border-radius:20px;background:var(--soft);color:var(--tx);
+  font:inherit;font-size:14px;font-weight:600;border:1px solid var(--bd);cursor:pointer;transition:.15s
+}
+nav button:hover{border-color:var(--pr);color:var(--pr)}
+nav button.on{background:linear-gradient(135deg,var(--pr2),var(--pr));color:#fff;border-color:var(--pr)}
+nav button.adm-btn{border-color:var(--gold);color:#8a6408;background:#fff9e6}
+nav button.adm-btn.on{background:var(--gold);color:#111}
+
+main{max-width:1120px;margin:auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 4px 16px rgba(11,23,54,.04)}
+.hero-mosque{
+  background:linear-gradient(135deg,var(--pr2),var(--pr));color:#fff;border:1px solid rgba(212,167,58,.45)
+}
+.hero-mosque .mu{color:#dbe6ff}
+h2,h3,h4{margin:.15em 0 .5em}
+.mu{color:var(--mu);font-size:13.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.grid-m{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.stat{text-align:center;border-radius:12px;padding:12px 10px;background:var(--soft);border:1px solid var(--bd)}
+.stat b{display:block;font-size:24px;color:var(--pr);line-height:1.2}
+.btn{
+  background:var(--pr);color:#fff;border:0;border-radius:10px;padding:8px 14px;font:inherit;
+  font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:.15s
+}
+.btn:hover{filter:brightness(1.07)}
+.btn.g{background:var(--soft);color:var(--tx);border:1px solid var(--bd)}
+.btn.gold{background:linear-gradient(135deg,#c99724,var(--gold));color:#161205}
+.btn.d{background:var(--no);color:#fff}
+.btn.sm{padding:5px 10px;font-size:12.5px;border-radius:8px}
+
+input,select,textarea{
+  font:inherit;padding:8px 10px;border:1px solid var(--bd);border-radius:9px;
+  background:var(--soft);color:var(--tx);width:100%;margin:4px 0
+}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.av{
+  width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--pr2),var(--pr));
+  color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:700;
+  object-fit:cover;flex:none;border:2px solid var(--gold)
+}
+.av.big{width:88px;height:88px;font-size:34px}
+.wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:12.5px;background:var(--card)}
+th,td{border:1px solid var(--bd);padding:5px 6px;text-align:center}
+th{background:var(--pr2);color:#fff;font-weight:600;white-space:nowrap}
+td.l{text-align:left;white-space:nowrap}
+.reg-table th,.reg-table td{padding:4px 3px;font-size:11.5px;min-width:22px}
+.reg-table td.name-col{min-width:130px;text-align:left;padding:4px 7px;font-weight:600}
+.reg-table td.note-col{min-width:110px;text-align:left;padding:4px 7px}
+.tick-j{color:var(--ok);font-weight:700;font-size:13px}
+.tick-a{color:var(--al);font-weight:700;font-size:12px}
+.tick-m{color:var(--no);font-weight:700;font-size:12px}
+
+.s{display:inline-block;min-width:26px;border-radius:6px;padding:3px 6px;font-size:12px;font-weight:600;background:var(--soft);border:1px solid var(--bd)}
+.s.J{background:var(--ok);color:#fff;border-color:var(--ok)}
+.s.A{background:var(--gold);color:#1d1604;border-color:var(--gold)}
+.s.M{background:var(--no);color:#fff;border-color:var(--no)}
+
+.bar{height:11px;border-radius:8px;background:var(--bd);overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pr),var(--gold))}
+
+.m-card{
+  border:1px solid var(--bd);border-radius:14px;padding:14px;background:var(--soft);
+  cursor:pointer;transition:.15s;display:flex;flex-direction:column;justify-content:space-between
+}
+.m-card:hover{border-color:var(--pr);transform:translateY(-2px);box-shadow:0 6px 16px rgba(24,62,166,.1)}
+
+.rep-box{border:1.5px solid #222;padding:14px;border-radius:8px;background:#fff;color:#000;margin-bottom:14px}
+.rep-head{text-align:center;border-bottom:2px solid #0b1f66;padding-bottom:8px;margin-bottom:10px}
+.rep-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;background:#f2f5fc;padding:8px 10px;border:1px solid #c5d2ef;border-radius:6px;margin-bottom:10px;font-size:13px}
+.rep-table th{background:#0b1f66 !important;color:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rep-table th,.rep-table td{border:1px solid #333 !important;color:#000}
+
+footer{text-align:center;padding:22px 14px;color:var(--mu);font-size:14px;border-top:1px solid var(--bd);margin-top:20px;background:var(--card)}
+.credit{font-size:16px;font-weight:700;color:var(--pr);margin-top:6px}
+
+@media print{
+  nav,.noprint,footer .noprint-link{display:none!important}
+  header{background:#0b1f66!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:10px}
+  body{background:#fff;color:#000}
+  main{max-width:100%;padding:0}
+  .card,.rep-box{box-shadow:none;border:1px solid #333;break-inside:avoid;margin-bottom:10px}
+}
+</style>
+</head>
+<body>
+
 <header>
-<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="#d4a73a" stroke-width="2.5"/><path d="M40 12a20 20 0 1 0 0 40 16 16 0 1 1 0-40z" fill="#d4a73a"/><circle cx="44" cy="22" r="2.5" fill="#fff"/></svg>
-<div class="logo">رجال الفجر</div><b>রিজালুল ফজর</b><small>ফজরের জামাতে ৪০ দিনের অঙ্গীকার</small>
+  <div class="top-bar noprint">
+    <span class="badge-pill">চৈনপুর · ৮টি মসজিদ · ৪০ দিন</span>
+    <div class="row" style="gap:6px">
+      <button class="btn sm g" onclick="downloadSourceCode()" title="সম্পূর্ণ HTML কোড ডাউনলোড করুন">⬇️ কোড ডাউনলোড</button>
+      <button class="btn sm gold" id="topAuthBtn" onclick="go(admin?'admin':'login')">🔐 অ্যাডমিন লগইন</button>
+    </div>
+  </div>
+  <div class="logo-wrap">
+    <svg width="62" height="62" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="29" fill="none" stroke="#d4a73a" stroke-width="2.4"/>
+      <circle cx="32" cy="32" r="25" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+      <path d="M40 13a19 19 0 1 0 0 38 15.2 15.2 0 1 1 0-38z" fill="#d4a73a"/>
+      <polygon points="44,20 45.3,23.2 48.8,23.4 46.1,25.6 47,29 44,27.1 41,29 41.9,25.6 39.2,23.4 42.7,23.2" fill="#fff"/>
+    </svg>
+    <div class="logo">رِجَالُ الْفَجْر</div>
+    <h1>রিজালুল ফজর</h1>
+    <small>ফজরের জামাতে ৪০ দিনের অঙ্গীকার ও পাঁচ ওয়াক্ত সালাত ট্র্যাকার</small>
+  </div>
 </header>
-<nav id="nav"></nav>
-<main id="app"><div class="card">লোড হচ্ছে…</div></main>
-<footer><a href="#login" style="color:var(--pr);font-weight:600">🔐 অ্যাডমিন লগইন</a><br>সৌজন্যে: চৈনপুরবাসী</footer>
+
+<nav id="nav" class="noprint"></nav>
+<main id="app"></main>
+
+<footer>
+  <div class="noprint-link" style="margin-bottom:6px">
+    <button class="btn sm g" onclick="go(admin?'admin':'login')">🔐 অ্যাডমিন প্যানেল</button>
+    <button class="btn sm g" onclick="go('report')">📄 রিপোর্ট ও PDF</button>
+    <button class="btn sm g" onclick="downloadSourceCode()">⬇️ HTML কোড ডাউনলোড</button>
+  </div>
+  <div class="credit">সৌজন্যে: চৈনপুরবাসী</div>
+</footer>
+
 <script>
-const BN='০১২৩৪৫৬৭৮৯',bn=n=>String(n).replace(/\d/g,d=>BN[d]);
-const PR=['ফজর','যোহর','আসর','মাগরিব','এশা'];
-const S={mosques:{},members:{},att:{},awards:{},set:{}};
-let db=null,admin=false,assets=null,downloads=null,ready=false;
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const mids=[1,2,3,4,5,6,7,8].map(i=>'m'+i);
-const M=id=>({name:'মসজিদ '+bn(id.slice(1)),imam:'',phone:'',...(S.mosques[id]||{})});
-const days=[...Array(40)].map((_,i)=>i+1);
-const todayD=()=>{if(!S.set.start)return 1;const n=Math.floor((new Date(new Date().toDateString())-new Date(S.set.start+'T00:00:00'))/864e5)+1;return Math.min(40,Math.max(1,n))};
-function box(ids){const d=todayD();const P=PR.map((p,k)=>{let y=0,a=0;ids.forEach(i=>{const c=get(i,d)[k];if(c=='J')y++;else if(c=='A')a++});return[p,y,a,ids.length-y-a]});const ty=P.reduce((a,x)=>a+x[1],0),ta=P.reduce((a,x)=>a+x[2],0),tn=P.reduce((a,x)=>a+x[3],0);
-return`<div class="card"><h3>আজকের হিসাব (দিন ${bn(d)})</h3>${S.set.start?'':'<p class="mu">শুরুর তারিখ সেট করা নেই, দিন ১ ধরা হয়েছে।</p>'}<div class="grid"><div class="stat"><b style="color:var(--ok)">${bn(ty)} জন</b>জামাতে আদায়</div><div class="stat"><b style="color:var(--gold)">${bn(ta)} জন</b>একা আদায়</div><div class="stat"><b style="color:var(--no)">${bn(tn)} জন</b>অনুপস্থিত</div></div><div class="wrap" style="margin-top:10px"><table><tr><th>ওয়াক্ত</th><th>জামাতে</th><th>একা</th><th>অনুপস্থিত</th></tr>${P.map(x=>`<tr><td>${x[0]}</td><td style="color:var(--ok);font-weight:700">${bn(x[1])} জন</td><td style="color:#b8860b;font-weight:700">${bn(x[2])} জন</td><td style="color:var(--no);font-weight:700">${bn(x[3])} জন</td></tr>`).join('')}</table></div></div>`}
-const get=(mid,d)=>((S.att[mid]||{}).d||{})[d]||'-----';
-function stats(id){const a=S.att[id]||{},dd=a.d||{};let j=0,al=0,f=0,fj=0,tot=0,streak=0,best=0;
- days.forEach(d=>{const s=dd[d]||'-----';let fd=false;[...s].forEach((c,k)=>{if(c=='J'){j++;tot++}else if(c=='A'){al++;tot++}if(k==0&&c=='J')fj++;if(k==0&&c!='-'){f++;fd=true}});
-  if(s[0]=='J'){streak++;best=Math.max(best,streak)}else streak=0});
- return{j,al,tot,f,fj,best,pct:Math.round(tot/200*100),fpct:Math.round(fj/40*100)}}
-const mem=m=>Object.entries(S.members).filter(([,v])=>v.mosque==m).map(([id,v])=>({id,...v}));
-const av=(m,c='')=>m.photo?`<img class="av ${c}" src="${esc(m.photo)}" alt="">`:`<div class="av ${c}">${esc((m.name||'?')[0])}</div>`;
-function nav(r){const L=[['home','হোম'],...mids.map(m=>[m,M(m).name]),['awards','পুরস্কার'],['report-all','রিপোর্ট']];if(admin)L.push(['admin','অ্যাডমিন']);L.push(admin?['logout','লগআউট']:['login','লগইন']);
- document.getElementById('nav').innerHTML=L.map(([h,t])=>`<a href="#${h}" class="${r==h?'on':''}">${esc(t)}</a>`).join('')}
-function home(){const all=Object.keys(S.members).length;let t=0;Object.keys(S.members).forEach(i=>t+=stats(i).j);
- return`<div class="card"><h2>স্বাগতম</h2><p class="mu">৮টি মসজিদে ৪০ দিন জামাতের সাথে নামাজ আদায়ের কর্মসূচি (পাঁচ ওয়াক্তের হিসাবসহ)।</p><div class="grid"><div class="stat"><b>${bn(all)}</b>মোট সদস্য</div><div class="stat"><b>৮</b>মসজিদ</div><div class="stat"><b>${bn(t)}</b>মোট জামাতে ওয়াক্ত</div></div></div>${box(Object.keys(S.members))}
- <div class="grid">${mids.map(m=>`<a class="card" style="text-decoration:none;color:inherit" href="#${m}"><h3>${esc(M(m).name)}</h3><div class="mu">সদস্য: ${bn(mem(m).length)}<br>ইমাম: ${esc(M(m).imam||'—')}</div></a>`).join('')}</div>${!db?'<div class="card">ডেটা সংরক্ষণ করতে সাইন-ইন করা দরকার।</div>':''}`}
-function mosque(m){const x=M(m),ms=mem(m);
- return`<div class="card" style="background:linear-gradient(135deg,var(--pr2),var(--pr));color:#fff"><h2>${esc(x.name)}</h2><div class="row">${av({name:x.imam||'ই',photo:x.imamPhoto})}<div>ইমাম: ${esc(x.imam||'—')}<br>মোবাইল: ${esc(x.phone||'—')}<br>সদস্য সংখ্যা: ${bn(ms.length)}</div></div></div>${box(ms.map(u=>u.id))}
- ${admin?`<div class="card noprint"><b>মসজিদের তথ্য</b><input id="mn" onchange="saveM('${m}')" value="${esc(x.name)}" placeholder="মসজিদের নাম"><input id="mi" onchange="saveM('${m}')" value="${esc(x.imam)}" placeholder="ইমাম সাহেবের নাম"><input id="mp" onchange="saveM('${m}')" value="${esc(x.phone)}" placeholder="মোবাইল নম্বর"><button onclick="saveM('${m}')">সংরক্ষণ</button> <button class="g" onclick="addMember('${m}')">+ নতুন সদস্য</button> <button class="g" onclick="upPhoto('m','${m}')">ইমামের ছবি</button></div>`:''}
- <div class="card"><h3>সদস্য তালিকা</h3>${ms.map(u=>`<div class="row" style="padding:8px 0;border-top:1px solid var(--bd)">${av(u)}<div style="flex:1"><b>${esc(u.name)}</b><div class="mu">${esc(u.phone||'')} · ${u.student?'ছাত্র':'ছাত্র নয়'}</div></div><a class="btn" href="#u-${u.id}">প্রোফাইল</a></div>`).join('')||'<p class="mu">এখনো কোনো সদস্য নেই।</p>'}</div>
- <div class="card"><h3>উপস্থিতি তালিকা (ফজর, ৪০ দিন)</h3>${attTable(ms)}</div>`}
-function attTable(ms){return`<div class="wrap"><table><tr><th>ক্রমিক</th><th>নাম</th>${days.map(d=>`<th>${bn(d)}</th>`).join('')}<th>উপস্থিত</th><th>অনুপস্থিত</th><th>মন্তব্য</th></tr>${ms.map((u,i)=>{const s=stats(u.id),dd=(S.att[u.id]||{}).d||{};
- return`<tr><td>${bn(i+1)}</td><td class="l">${esc(u.name)}</td>${days.map(d=>{const c=(dd[d]||'-----')[0];return`<td>${c=='J'?'✓':c=='A'?'△':c=='M'?'✗':''}</td>`}).join('')}<td>${bn(s.f)}</td><td>${bn(40-s.f)}</td><td>${esc((S.att[u.id]||{}).note||'')}</td></tr>`}).join('')}</table></div><p class="mu">✓ জামাতে আদায় · △ একা আদায় · ✗ অনুপস্থিত</p>`}
-function profile(id){const u=S.members[id];if(!u)return'<div class="card">সদস্য পাওয়া যায়নি।</div>';const s=stats(id),a=S.att[id]||{},dd=a.d||{};
- const cell=(d,k)=>{const c=get(id,d)[k];if(admin)return`<select class="s ${c=='-'?'':c}" style="width:auto;padding:3px" onchange="setP('${id}',${d},${k},this.value)">${[['-','—'],['J','জামাতে'],['A','একা'],['M','অনুপস্থিত']].map(o=>`<option value="${o[0]}" ${o[0]==c?'selected':''}>${o[1]}</option>`).join('')}</select>`;return`<span class="s ${c=='-'?'':c}">${c=='J'?'জামাতে':c=='A'?'একা':c=='M'?'অনুপস্থিত':'·'}</span>`};
- return`<div class="card"><div class="row">${av(u,'big')}<div><h2>${esc(u.name)}</h2><div class="mu">${esc(S.mosques[u.mosque]?.name||M(u.mosque).name)}</div></div></div></div>
- <div class="card"><h3>সংক্ষিপ্ত ড্যাশবোর্ড</h3><div class="grid"><div class="stat"><b>${bn(s.fj)}/৪০</b>ফজর জামাত</div><div class="stat"><b>${bn(s.j)}</b>জামাতে মোট ওয়াক্ত</div><div class="stat"><b>${bn(s.al)}</b>একা আদায়</div><div class="stat"><b>${bn(s.best)}</b>সর্বোচ্চ টানা ফজর</div></div>
- <p>ফজর জামাত অগ্রগতি ${bn(s.fpct)}%</p><div class="bar"><i style="width:${s.fpct}%"></i></div><p>মোট নামাজ ${bn(s.tot)}/২০০ (${bn(s.pct)}%)</p><div class="bar"><i style="width:${s.pct}%"></i></div></div>
- <div class="card"><h3>ব্যক্তিগত তথ্য</h3><p>পিতা: ${esc(u.father||'—')}<br>বাড়ির নাম: ${esc(u.house||'—')}<br>মোবাইল: ${u.phone?`<a href="tel:${esc(u.phone)}">${esc(u.phone)}</a>`:'—'}<br>${u.student?'ছাত্র':'ছাত্র নয়'}<br>ফেসবুক: ${/^https:\/\//.test(u.fb||'')?`<a href="${esc(u.fb)}" target="_blank" rel="noopener">প্রোফাইল</a>`:'—'}</p>
- ${admin?`<div class="noprint"><button class="g" onclick="editMember('${id}')">সম্পাদনা</button> <button class="g" onclick="upPhoto('u','${id}')">ছবি যোগ/পরিবর্তন</button> <button class="d" onclick="delMember('${id}')">মুছুন</button></div>`:''}</div>
- <div class="card"><h3>দৈনিক বিবরণ</h3>${admin?'<p class="mu noprint">প্রতিটি ঘর থেকে বেছে নিন: জামাতে আদায় / একা আদায় / অনুপস্থিত</p>':''}<div class="wrap"><table><tr><th>দিন</th>${PR.map(p=>`<th>${p}</th>`).join('')}</tr>${days.map(d=>`<tr><td>${bn(d)}</td>${PR.map((_,k)=>`<td>${cell(d,k)}</td>`).join('')}</tr>`).join('')}</table></div>
- ${admin?`<textarea id="nt" onchange="saveNote('${id}')" placeholder="মন্তব্য">${esc(a.note||'')}</textarea><button onclick="saveNote('${id}')">মন্তব্য সংরক্ষণ</button>`:a.note?`<p>মন্তব্য: ${esc(a.note)}</p>`:''}</div>`}
-function awards(){const top=Object.entries(S.members).map(([id,u])=>({id,u,...stats(id)})).sort((a,b)=>b.fj-a.fj||b.tot-a.tot).slice(0,5);
- const list=Object.entries(S.awards);
- return`<div class="card"><h2>🏆 শীর্ষ পারফরম্যান্স</h2>${top.map((t,i)=>`<div class="row" style="padding:6px 0">${bn(i+1)}. ${av(t.u)}<a href="#u-${t.id}" style="flex:1;color:inherit"><b>${esc(t.u.name)}</b></a>ফজর জামাত ${bn(t.fj)}/৪০</div>`).join('')||'<p class="mu">তথ্য নেই।</p>'}</div>
- <div class="card"><h2>পুরস্কার ও অর্জন</h2>${list.map(([id,a])=>`<div style="padding:8px 0;border-top:1px solid var(--bd)">🏅 <b>${esc(a.title)}</b> — ${esc(S.members[a.member]?.name||'')}<div class="mu">${esc(a.date||'')} ${esc(a.note||'')}</div>${admin?`<button class="g noprint" onclick="delAward('${id}')">মুছুন</button>`:''}</div>`).join('')||'<p class="mu">এখনো কোনো পুরস্কার দেওয়া হয়নি।</p>'}
- ${admin?`<div class="noprint"><h3>নতুন পুরস্কার</h3><select id="am">${Object.entries(S.members).map(([id,u])=>`<option value="${id}">${esc(u.name)}</option>`).join('')}</select><input id="at" placeholder="পুরস্কারের নাম"><input id="ad" type="date"><input id="an" placeholder="নোট"><button onclick="addAward()">যোগ করুন</button></div>`:''}</div>`}
-function report(r){const scope=r=='report-all'?null:r.slice(7);
- const ms=scope?[scope]:mids;
- return`<div class="card noprint"><h2>রিপোর্ট</h2><div class="row"><a class="btn g" href="#report-all">সব মসজিদ</a>${mids.map(m=>`<a class="btn g" href="#report-${m}">${esc(M(m).name)}</a>`).join('')}</div><p class="mu">PDF করতে উপরের Export → PDF ব্যবহার করুন। একজন সদস্যের রিপোর্টের জন্য তার প্রোফাইল খুলে Export → PDF দিন।</p></div>
- ${ms.map(m=>`<div class="card"><h3>${esc(M(m).name)} — ইমাম: ${esc(M(m).imam||'—')} ${esc(M(m).phone||'')}</h3>${attTable(mem(m))}</div>`).join('')}`}
-function adminPg(){return`<div class="card"><h2>অ্যাডমিন প্যানেল</h2><p class="mu">কর্মসূচির শুরুর তারিখ: <input type="date" id="sd" value="${esc(S.set.start||'')}" onchange="saveSet()"></p><p>মোট সদস্য: ${bn(Object.keys(S.members).length)}</p><a class="btn" href="#report-all">সব রিপোর্ট দেখুন</a></div>
- <div class="card"><h3>ডেটা ব্যাকআপ (JSON)</h3><button onclick="bk()">ডাউনলোড</button></div>`}
-function render(){const r=(location.hash||'#home').slice(1);nav(r);let h;
- if(r=='home')h=home();else if(mids.includes(r))h=mosque(r);else if(r.startsWith('u-'))h=profile(r.slice(2));else if(r=='awards')h=awards();else if(r.startsWith('report'))h=report(r);else if(r=='login')h=loginPg();else if(r=='logout'){window.doLogout&&doLogout();h=home()}else if(r=='admin'&&admin)h=adminPg();else h=home();
- const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&document.getElementById('app').contains(a))return;
- document.getElementById('app').innerHTML=h}
-const w=(c,id,d)=>!admin?alert('শুধু অ্যাডমিন পরিবর্তন করতে পারবেন'):db.collection(c).doc(id).set(d).then(()=>toast('✓ সার্ভারে সংরক্ষিত হয়েছে')).catch(e=>toast('✗ সংরক্ষণ হয়নি, আবার চেষ্টা করুন'));
-function toast(t){let e=document.getElementById('ts');if(!e){e=document.createElement('div');e.id='ts';e.style.cssText='position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--pr2);color:#fff;padding:9px 16px;border-radius:20px;z-index:20;font-size:14px;box-shadow:0 4px 14px #0005';document.body.appendChild(e)}e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2200)}
-const saveM=m=>w('mosques',m,{...(S.mosques[m]||{}),name:mn.value,imam:mi.value,phone:mp.value});
-const saveNote=id=>w('att',id,{...(S.att[id]||{d:{}}),note:nt.value});
-const saveSet=()=>w('set','main',{start:sd.value});
-function setP(id,d,k,v){if(!admin)return;document.activeElement&&document.activeElement.blur();const a=S.att[id]||{d:{}},dd={...a.d},s=[...(dd[d]||'-----')];s[k]=v;dd[d]=s.join('');w('att',id,{...a,d:dd})}
-function addMember(m){editMember(null,m)}
-function editMember(id,m){if(!admin)return;const u=id?S.members[id]:{mosque:m};const f=(l,k)=>prompt(l,u[k]||'');
- const name=f('নাম','name');if(name===null)return;const n={...u,name,father:f('পিতার নাম','father')||'',house:f('বাড়ির নাম','house')||'',phone:f('মোবাইল','phone')||'',fb:f('ফেসবুক লিংক (https://…)','fb')||''};
- n.student=confirm('ছাত্র? (OK = হ্যাঁ)');
- const pick=assets?confirm('ছবি আপলোড করবেন?'):false;
- const save=p=>{if(p)n.photo=p;const nid=id||'x'+Date.now().toString(36);w('members',nid,n)};
- if(pick){const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=async()=>{try{const r=await assets.upload(i.files[0]);save(r.url)}catch(e){save()}};i.click()}else save()}
-function upPhoto(k,id){if(!admin||!assets){alert('ছবি আপলোডের অনুমতি নেই');return}const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=async()=>{try{const r=await assets.upload(i.files[0]);if(k=='m')w('mosques',id,{...M(id),imamPhoto:r.url});else w('members',id,{...S.members[id],photo:r.url})}catch(e){alert('আপলোড হয়নি')}};i.click()}
-function delMember(id){if(!admin)return;if(confirm('মুছে ফেলবেন?')){db.collection('members').doc(id).delete();db.collection('att').doc(id).delete();location.hash='#home'}}
-function addAward(){const id='w'+Date.now().toString(36);w('awards',id,{member:am.value,title:at.value,date:ad.value,note:an.value})}
-function delAward(id){if(!admin)return;db.collection('awards').doc(id).delete()}
-async function bk(){const d=JSON.stringify(S,null,1);if(downloads)downloads.save({filename:'rijalul-fajr-backup.json',data:d})}
-document.addEventListener('focusout',()=>setTimeout(render,250));
-window.addEventListener('hashchange',()=>{document.activeElement?.blur();render();scrollTo(0,0)});
+const BN = '০১২৩৪৫৬৭৮৯';
+const bn = n => String(n).replace(/\d/g, d => BN[d]);
+const PR = ['ফজর', 'যোহর', 'আসর', 'মাগরিব', 'এশা'];
+const mids = ['m1','m2','m3','m4','m5','m6','m7','m8'];
+const days40 = Array.from({length: 40}, (_, i) => i + 1);
+const STORAGE_KEY = 'rijalul_fajr_v3_data';
+const ADMIN_PIN = '123456';
+
+let route = 'home';
+let admin = false;
+let repPeriod = '40d'; // daily | weekly | monthly | 40d | yearly
+let repScope = 'all';  // all | m1..m8 | member | blank
+let repMemberId = '';
+let repDay = 1;
+let repWeek = 1;
+let repMonth = 1;
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+
+function defaultData() {
+  const mosques = {
+    m1: { name: 'চৈনপুর কেন্দ্রীয় জামে মসজিদ', imam: 'মাওলানা আব্দুল্লাহ আল মামুন', phone: '01711-100001' },
+    m2: { name: 'চৈনপুর পূর্বপাড়া জামে মসজিদ', imam: 'হাফেজ মাওলানা ইউসুফ আলী', phone: '01711-100002' },
+    m3: { name: 'চৈনপুর পশ্চিমপাড়া জামে মসজিদ', imam: 'মাওলানা রফিকুল ইসলাম', phone: '01711-100003' },
+    m4: { name: 'চৈনপুর উত্তরপাড়া জামে মসজিদ', imam: 'মুফতি মাহমুদুল হাসান', phone: '01711-100004' },
+    m5: { name: 'চৈনপুর দক্ষিণপাড়া জামে মসজিদ', imam: 'মাওলানা সাইফুল ইসলাম', phone: '01711-100005' },
+    m6: { name: 'খলিফা বাড়ি জামে মসজিদ', imam: 'হাফেজ মাওলানা তারেক আজিজ', phone: '01711-100006' },
+    m7: { name: 'চৈনপুর বাজার জামে মসজিদ', imam: 'মাওলানা নূরুল আমিন', phone: '01711-100007' },
+    m8: { name: 'চৈনপুর নতুনপাড়া জামে মসজিদ', imam: 'মাওলানা জাকারিয়া হোসাইন', phone: '01711-100008' }
+  };
+  const sampleNames = [
+    ['u1','m1','মোহাম্মদ সাকিবুল হাসান','আব্দুর রহমান','খলিফা বাড়ি','01812-220011',true,'https://facebook.com'],
+    ['u2','m1','তানভীর আহমেদ','মোঃ শাহজাহান','মোল্লা বাড়ি','01812-220012',false,'https://facebook.com'],
+    ['u3','m2','মেহেদী হাসান','আবুল কালাম','পূর্বপাড়া ভূঁইয়া বাড়ি','01812-220013',true,''],
+    ['u4','m3','আরিফুল ইসলাম','নজরুল ইসলাম','পশ্চিমপাড়া সরকার বাড়ি','01812-220014',false,''],
+    ['u5','m4','নাইমুল ইসলাম','দেওয়ান আলী','উত্তরপাড়া কাজী বাড়ি','01812-220015',true,''],
+    ['u6','m5','জাহিদুল ইসলাম','মোঃ হানিফ','দক্ষিণপাড়া মিয়া বাড়ি','01812-220016',true,''],
+    ['u7','m6','ফাহিম শাহরিয়ার','মোঃ ফারুক সরকার','খলিফা বাড়ি','01812-220017',true,'https://facebook.com'],
+    ['u8','m7','রাশেদুল করিম','আব্দুল মতিন','বাজার সংলগ্ন বাড়ি','01812-220018',false,''],
+    ['u9','m8','সাজ্জাদ হোসেন','মোঃ ইব্রাহিম','নতুনপাড়া প্রধান বাড়ি','01812-220019',true,'']
+  ];
+  const members = {};
+  const att = {};
+  sampleNames.forEach(([id, mosque, name, father, house, phone, student, fb], idx) => {
+    members[id] = { mosque, name, father, house, phone, student, fb, photo: '' };
+    const d = {};
+    for (let day = 1; day <= 12; day++) {
+      d[day] = (day + idx) % 6 === 0 ? 'AJJJA' : (day + idx) % 9 === 0 ? 'MJJAA' : 'JJJJJ';
+    }
+    att[id] = { d, note: idx === 0 ? 'নিয়মিত প্রথম কাতারে' : '' };
+  });
+  const awards = {
+    w1: { member: 'u1', title: 'সেরা ফজর জামাত আদায়কারী (১ম সপ্তাহ)', date: '2026-12-01', note: 'টানা জামাতে উপস্থিতি' },
+    w2: { member: 'u7', title: 'উদীয়মান তরুণ মুসল্লি সম্মাননা', date: '2026-12-05', note: 'পাঁচ ওয়াক্ত জামাতে অগ্রগামী' }
+  };
+  return {
+    mosques,
+    members,
+    att,
+    awards,
+    set: { start: new Date().toISOString().slice(0, 10) }
+  };
+}
+
+let S = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return { ...defaultData(), ...parsed };
+    }
+  } catch (e) {}
+  return defaultData();
+}
+
+function saveState(msg) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(S));
+    if (msg) toast(msg);
+  } catch (e) {
+    toast('✗ সংরক্ষণে সমস্যা হয়েছে');
+  }
+  render();
+}
+
+function toast(t) {
+  let e = document.getElementById('ts');
+  if (!e) {
+    e = document.createElement('div');
+    e.id = 'ts';
+    e.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#08194d;color:#fff;border:1px solid #d4a73a;padding:9px 18px;border-radius:999px;z-index:99;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.35)';
+    document.body.appendChild(e);
+  }
+  e.textContent = t;
+  e.style.display = 'block';
+  clearTimeout(e._t);
+  e._t = setTimeout(() => { e.style.display = 'none'; }, 2300);
+}
+
+function downloadSourceCode() {
+  const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'rijalul-fajr.html';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  toast('✓ সম্পূর্ণ HTML কোড ডাউনলোড হচ্ছে');
+}
+
+const M = id => ({ name: 'মসজিদ ' + bn(id.slice(1)), imam: '', phone: '', ...(S.mosques[id] || {}) });
+const memByMosque = m => Object.entries(S.members).filter(([, v]) => v.mosque === m).map(([id, v]) => ({ id, ...v }));
+const getDayStr = (mid, d) => ((S.att[mid] || {}).d || {})[d] || '-----';
+
+const todayD = () => {
+  if (!S.set.start) return 1;
+  const n = Math.floor((new Date(new Date().toDateString()) - new Date(S.set.start + 'T00:00:00')) / 864e5) + 1;
+  return Math.min(40, Math.max(1, n));
+};
+
+function getPeriodDays() {
+  if (repPeriod === 'daily') {
+    const d = Math.min(40, Math.max(1, Number(repDay) || 1));
+    return { days: [d], label: `দৈনিক রিপোর্ট — দিন ${bn(d)}`, maxSalah: 5 };
+  }
+  if (repPeriod === 'weekly') {
+    const w = Math.min(6, Math.max(1, Number(repWeek) || 1));
+    const start = (w - 1) * 7 + 1;
+    const end = Math.min(40, w * 7);
+    const list = [];
+    for (let i = start; i <= end; i++) list.push(i);
+    return { days: list, label: `সাপ্তাহিক রিপোর্ট — সপ্তাহ ${bn(w)} (দিন ${bn(start)} থেকে ${bn(end)})`, maxSalah: list.length * 5 };
+  }
+  if (repPeriod === 'monthly') {
+    const mo = Number(repMonth) === 2 ? 2 : 1;
+    const start = mo === 1 ? 1 : 31;
+    const end = mo === 1 ? 30 : 40;
+    const list = [];
+    for (let i = start; i <= end; i++) list.push(i);
+    return { days: list, label: `মাসিক রিপোর্ট — মাস ${bn(mo)} (দিন ${bn(start)} থেকে ${bn(end)})`, maxSalah: list.length * 5 };
+  }
+  if (repPeriod === 'yearly') {
+    return { days: days40, label: 'বার্ষিক / পূর্ণাঙ্গ কর্মসূচি রিপোর্ট (৪০ দিন × ৫ ওয়াক্ত)', maxSalah: 200 };
+  }
+  return { days: days40, label: '৪০ দিনের পূর্ণাঙ্গ রিপোর্ট', maxSalah: 200 };
+}
+
+function stats(id, customDays = days40) {
+  const a = S.att[id] || {}, dd = a.d || {};
+  let j = 0, al = 0, fPresent = 0, fj = 0, fa = 0, fm = 0, tot = 0, streak = 0, best = 0;
+  customDays.forEach(d => {
+    const s = dd[d] || '-----';
+    [...s].forEach((c, k) => {
+      if (c === 'J') { j++; tot++; }
+      else if (c === 'A') { al++; tot++; }
+      if (k === 0) {
+        if (c === 'J') { fj++; fPresent++; }
+        else if (c === 'A') { fa++; fPresent++; }
+        else if (c === 'M') { fm++; }
+      }
+    });
+    if (s[0] === 'J') { streak++; best = Math.max(best, streak); }
+    else streak = 0;
+  });
+  const totalSlots = customDays.length * 5;
+  return {
+    j, al, tot, fPresent, fj, fa, fm, best,
+    fAbsent: customDays.length - fPresent,
+    pct: totalSlots ? Math.round((tot / totalSlots) * 100) : 0,
+    fpct: customDays.length ? Math.round((fj / customDays.length) * 100) : 0
+  };
+}
+
+const av = (m, c = '') => m.photo
+  ? `<img class="av ${c}" src="${esc(m.photo)}" alt="">`
+  : `<div class="av ${c}">${esc((m.name || '?')[0])}</div>`;
+
+function go(nextRoute) {
+  route = nextRoute;
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderNav() {
+  const items = [
+    ['home', '🏠 হোম'],
+    ...mids.map(m => [m, '🕌 ' + M(m).name.replace(' জামে মসজিদ', '')]),
+    ['awards', '🏆 পুরস্কার ও অর্জন'],
+    ['report', '📄 রিপোর্ট ও PDF']
+  ];
+  if (admin) items.push(['admin', '⚙️ অ্যাডমিন প্যানেল']);
+  document.getElementById('nav').innerHTML = items.map(([r, label]) =>
+    `<button class="${route === r ? 'on' : ''} ${r === 'admin' ? 'adm-btn' : ''}" onclick="go('${r}')">${esc(label)}</button>`
+  ).join('');
+
+  const topBtn = document.getElementById('topAuthBtn');
+  if (topBtn) {
+    topBtn.textContent = admin ? '⚙️ অ্যাডমিন সক্রিয়' : '🔐 অ্যাডমিন লগইন';
+  }
+}
+
+function todayBox(ids) {
+  const d = todayD();
+  const P = PR.map((p, k) => {
+    let y = 0, a = 0;
+    ids.forEach(i => {
+      const c = getDayStr(i, d)[k];
+      if (c === 'J') y++;
+      else if (c === 'A') a++;
+    });
+    return [p, y, a, ids.length - y - a];
+  });
+  const ty = P.reduce((acc, x) => acc + x[1], 0);
+  const ta = P.reduce((acc, x) => acc + x[2], 0);
+  const tn = P.reduce((acc, x) => acc + x[3], 0);
+
+  return `
+  <div class="card">
+    <h3>আজকের সালাত পরিসংখ্যান (দিন ${bn(d)})</h3>
+    <div class="grid">
+      <div class="stat"><b style="color:var(--ok)">${bn(ty)} ওয়াক্ত</b>জামাতে আদায়</div>
+      <div class="stat"><b style="color:var(--al)">${bn(ta)} ওয়াক্ত</b>একা আদায়</div>
+      <div class="stat"><b style="color:var(--no)">${bn(tn)} ওয়াক্ত</b>অনুপস্থিত</div>
+    </div>
+    <div class="wrap" style="margin-top:10px">
+      <table>
+        <tr><th>ওয়াক্ত</th><th>জামাতে আদায়</th><th>একা আদায়</th><th>অনুপস্থিত</th></tr>
+        ${P.map(x => `<tr>
+          <td><b>${x[0]}</b></td>
+          <td style="color:var(--ok);font-weight:700">${bn(x[1])} জন</td>
+          <td style="color:var(--al);font-weight:700">${bn(x[2])} জন</td>
+          <td style="color:var(--no);font-weight:700">${bn(x[3])} জন</td>
+        </tr>`).join('')}
+      </table>
+    </div>
+  </div>`;
+}
+
+function registerTable(ms, customDays = days40, isBlank = false) {
+  const rows = isBlank
+    ? Array.from({ length: 15 }, (_, i) => ({ idx: i + 1, blank: true }))
+    : ms.map((u, i) => ({ idx: i + 1, u, blank: false }));
+
+  return `
+  <div class="wrap">
+    <table class="reg-table rep-table">
+      <thead>
+        <tr>
+          <th rowspan="2">ক্রমিক নং</th>
+          <th rowspan="2" style="min-width:130px">নাম</th>
+          <th colspan="${customDays.length}">তারিখ (${bn(customDays.length)} দিন — ফজর উপস্থিতি টিক চিহ্ন)</th>
+          <th rowspan="2">উপস্থিত</th>
+          <th rowspan="2">অনুপস্থিত</th>
+          <th rowspan="2" style="min-width:105px">মন্তব্য</th>
+        </tr>
+        <tr>
+          ${customDays.map(d => `<th>${bn(d)}</th>`).join('')}
+        </tr>
+      </thead>
+      <tbody>
+        ${rows.map(r => {
+          if (r.blank) {
+            return `<tr>
+              <td>${bn(r.idx)}</td>
+              <td class="name-col">&nbsp;</td>
+              ${customDays.map(() => `<td>&nbsp;</td>`).join('')}
+              <td>&nbsp;</td>
+              <td>&nbsp;</td>
+              <td class="note-col">&nbsp;</td>
+            </tr>`;
+          }
+          const u = r.u;
+          const s = stats(u.id, customDays);
+          const dd = (S.att[u.id] || {}).d || {};
+          return `<tr>
+            <td>${bn(r.idx)}</td>
+            <td class="name-col"><a href="javascript:void(0)" onclick="go('u-${u.id}')" style="color:inherit;text-decoration:none">${esc(u.name)}</a></td>
+            ${customDays.map(d => {
+              const c = (dd[d] || '-----')[0];
+              if (c === 'J') return `<td class="tick-j" title="জামাতে">✓</td>`;
+              if (c === 'A') return `<td class="tick-a" title="একা">✓(একা)</td>`;
+              if (c === 'M') return `<td class="tick-m" title="অনুপস্থিত">✗</td>`;
+              return `<td></td>`;
+            }).join('')}
+            <td><b>${bn(s.fPresent)}</b></td>
+            <td>${bn(s.fAbsent)}</td>
+            <td class="note-col">${esc((S.att[u.id] || {}).note || '')}</td>
+          </tr>`;
+        }).join('') || `<tr><td colspan="${customDays.length + 5}" class="mu">কোনো সদস্য নিবন্ধিত নেই</td></tr>`}
+      </tbody>
+    </table>
+  </div>
+  <p class="mu" style="margin-top:6px">সংকেত: <b class="tick-j">✓</b> = জামাতে আদায় &nbsp;|&nbsp; <b class="tick-a">✓(একা)</b> = একক আদায় &nbsp;|&nbsp; <b class="tick-m">✗</b> = অনুপস্থিত</p>`;
+}
+
+function viewHome() {
+  const allIds = Object.keys(S.members);
+  let totalJamat = 0;
+  allIds.forEach(i => { totalJamat += stats(i).j; });
+
+  return `
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <div>
+        <h2>আসসালামু আলাইকুম — রিজালুল ফজর ড্যাশবোর্ড</h2>
+        <p class="mu">চৈনপুর গ্রামের ৮টি মসজিদে ৪০ দিন ফজরের জামাত ও পাঁচ ওয়াক্ত নামাজ ট্র্যাকিং প্ল্যাটফর্ম।</p>
+      </div>
+      <div class="row">
+        <button class="btn gold" onclick="go('report')">📄 রিপোর্ট ও PDF সেন্টার</button>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="stat"><b>${bn(allIds.length)} জন</b>মোট অংশগ্রহণকারী</div>
+      <div class="stat"><b>৮ টি</b>মসজিদ</div>
+      <div class="stat"><b>৪০ দিন</b>কর্মসূচির মেয়াদ</div>
+      <div class="stat"><b>${bn(totalJamat)}</b>মোট জামাতে ওয়াক্ত</div>
+    </div>
+  </div>
+
+  ${todayBox(allIds)}
+
+  <div class="card">
+    <h3>৮টি মসজিদ নির্বাচন করুন (আলাদা পেজ)</h3>
+    <div class="grid-m">
+      ${mids.map((m, idx) => {
+        const info = M(m);
+        const list = memByMosque(m);
+        return `
+        <div class="m-card" onclick="go('${m}')">
+          <div>
+            <span class="badge-pill" style="background:var(--pr);color:#fff;border:0">মসজিদ ${bn(idx + 1)}</span>
+            <h4 style="margin-top:8px;color:var(--pr)">${esc(info.name)}</h4>
+            <div class="mu"><b>ইমাম:</b> ${esc(info.imam || '—')}</div>
+            <div class="mu"><b>মোবাইল:</b> ${esc(info.phone || '—')}</div>
+          </div>
+          <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center">
+            <span><b>সদস্য:</b> ${bn(list.length)} জন</span>
+            <span style="color:var(--pr);font-weight:700">প্রবেশ করুন →</span>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+function viewMosque(m) {
+  const info = M(m);
+  const ms = memByMosque(m);
+
+  return `
+  <div class="card hero-mosque">
+    <div class="row" style="justify-content:space-between;align-items:flex-start">
+      <div class="row">
+        ${av({ name: info.imam || 'ই', photo: info.imamPhoto }, 'big')}
+        <div>
+          <span class="badge-pill">মসজিদ পেজ</span>
+          <h2 style="margin-top:4px;color:var(--gold2)">মসজিদের নাম: ${esc(info.name)}</h2>
+          <div style="font-size:15px"><b>ইমাম সাহেবের নাম:</b> ${esc(info.imam || '—')}</div>
+          <div style="font-size:15px"><b>মোবাইল নম্বর:</b> ${info.phone ? `<a href="tel:${esc(info.phone)}" style="color:#fff">${esc(info.phone)}</a>` : '—'}</div>
+          <div style="font-size:14px;opacity:.9;margin-top:2px">মোট সদস্য সংখ্যা: <b>${bn(ms.length)} জন</b></div>
+        </div>
+      </div>
+      <div class="row noprint">
+        <button class="btn gold sm" onclick="openMosqueReport('${m}')">📄 এই মসজিদের রিপোর্ট</button>
+        ${admin ? `<button class="btn g sm" onclick="addMember('${m}')">+ নতুন সদস্য</button>` : ''}
+      </div>
+    </div>
+  </div>
+
+  ${admin ? `
+  <div class="card noprint">
+    <h3>⚙️ মসজিদ ও ইমাম সাহেবের তথ্য সম্পাদনা (অ্যাডমিন)</h3>
+    <div class="grid-m">
+      <div><label class="mu">মসজিদের নাম</label><input id="mn" value="${esc(info.name)}"></div>
+      <div><label class="mu">ইমাম সাহেবের নাম</label><input id="mi" value="${esc(info.imam)}"></div>
+      <div><label class="mu">ইমাম সাহেবের মোবাইল নম্বর</label><input id="mp" value="${esc(info.phone)}"></div>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn" onclick="saveMosque('${m}')">✓ তথ্য সংরক্ষণ করুন</button>
+      <button class="btn g" onclick="addMember('${m}')">+ নতুন সদস্য যোগ করুন</button>
+      <button class="btn g" onclick="uploadPhoto('m','${m}')">📷 ইমামের ছবি যোগ</button>
+    </div>
+  </div>` : ''}
+
+  ${todayBox(ms.map(u => u.id))}
+
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <h3>মসজিদের সদস্য তালিকা (${bn(ms.length)} জন)</h3>
+      ${admin ? `<button class="btn sm" onclick="addMember('${m}')">+ সদস্য যোগ</button>` : ''}
+    </div>
+    ${ms.map(u => {
+      const st = stats(u.id);
+      return `
+      <div class="row" style="padding:10px 0;border-top:1px solid var(--bd)">
+        ${av(u)}
+        <div style="flex:1;min-width:190px">
+          <b>${esc(u.name)}</b> <span class="badge-pill" style="background:var(--soft);color:var(--pr);border-color:var(--bd)">${u.student ? 'ছাত্র' : 'ছাত্র নয়'}</span>
+          <div class="mu">পিতা: ${esc(u.father || '—')} · বাড়ি: ${esc(u.house || '—')}</div>
+          <div class="mu">মোবাইল: ${esc(u.phone || '—')} · ফজর জামাত: <b>${bn(st.fj)}/৪০</b></div>
+        </div>
+        <div class="row">
+          <button class="btn sm" onclick="go('u-${u.id}')">প্রোফাইল ও ৫ ওয়াক্ত</button>
+        </div>
+      </div>`;
+    }).join('') || '<p class="mu">এই মসজিদে এখনো কোনো সদস্য যোগ করা হয়নি।</p>'}
+  </div>
+
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <div>
+        <h3>উপস্থিতি রেজিস্টার (৪০ দিন)</h3>
+        <div class="mu"><b>মসজিদ:</b> ${esc(info.name)} | <b>ইমাম:</b> ${esc(info.imam || '—')} (${esc(info.phone || '—')})</div>
+      </div>
+      <button class="btn sm g noprint" onclick="window.print()">🖨️ প্রিন্ট</button>
+    </div>
+    ${registerTable(ms, days40, false)}
+  </div>`;
+}
+
+function viewProfile(id) {
+  const u = S.members[id];
+  if (!u) return `<div class="card">সদস্য পাওয়া যায়নি। <button class="btn sm" onclick="go('home')">হোমে ফিরুন</button></div>`;
+  const mInfo = M(u.mosque);
+  const s = stats(id);
+  const a = S.att[id] || {};
+
+  const cell = (d, k) => {
+    const c = getDayStr(id, d)[k];
+    if (admin) {
+      return `<select class="s ${c === '-' ? '' : c}" style="width:auto;padding:3px 5px" onchange="setPrayer('${id}',${d},${k},this.value)">
+        <option value="-" ${c === '-' ? 'selected' : ''}>—</option>
+        <option value="J" ${c === 'J' ? 'selected' : ''}>জামাতে</option>
+        <option value="A" ${c === 'A' ? 'selected' : ''}>একা</option>
+        <option value="M" ${c === 'M' ? 'selected' : ''}>অনুপস্থিত</option>
+      </select>`;
+    }
+    return `<span class="s ${c === '-' ? '' : c}">${c === 'J' ? 'জামাতে' : c === 'A' ? 'একা' : c === 'M' ? 'অনুপস্থিত' : '·'}</span>`;
+  };
+
+  return `
+  <div class="card hero-mosque">
+    <div class="row" style="justify-content:space-between">
+      <div class="row">
+        ${av(u, 'big')}
+        <div>
+          <span class="badge-pill">${esc(mInfo.name)}</span>
+          <h2 style="margin-top:4px;color:var(--gold2)">${esc(u.name)}</h2>
+          <div>পিতা: ${esc(u.father || '—')} | বাড়ি: ${esc(u.house || '—')}</div>
+          <div>মোবাইল: ${u.phone ? `<a href="tel:${esc(u.phone)}" style="color:#fff">${esc(u.phone)}</a>` : '—'} | পেশা/অবস্থান: <b>${u.student ? 'ছাত্র' : 'ছাত্র নয়'}</b></div>
+          ${/^https?:\/\//.test(u.fb || '') ? `<div>ফেসবুক: <a href="${esc(u.fb)}" target="_blank" rel="noopener" style="color:var(--gold2)">ফেসবুক প্রোফাইল লিংক ↗</a></div>` : ''}
+        </div>
+      </div>
+      <div class="row noprint">
+        <button class="btn gold sm" onclick="openSingleMemberReport('${id}')">📄 একক রিপোর্ট PDF</button>
+        <button class="btn g sm" onclick="go('${u.mosque}')">← মসজিদে ফিরুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- প্রথমেই সংক্ষিপ্ত ড্যাশবোর্ড -->
+  <div class="card">
+    <h3>📊 সংক্ষিপ্ত ড্যাশবোর্ড</h3>
+    <div class="grid">
+      <div class="stat"><b>${bn(s.fj)} / ৪০</b>ফজর জামাতে আদায়</div>
+      <div class="stat"><b>${bn(s.j)} ওয়াক্ত</b>মোট জামাতে সালাত</div>
+      <div class="stat"><b>${bn(s.al)} ওয়াক্ত</b>মোট একক আদায়</div>
+      <div class="stat"><b>${bn(s.best)} দিন</b>সর্বোচ্চ টানা ফজর জামাত</div>
+    </div>
+    <div style="margin-top:12px">
+      <div class="row" style="justify-content:space-between"><span>ফজর জামাত অগ্রগতি</span><b>${bn(s.fpct)}%</b></div>
+      <div class="bar"><i style="width:${s.fpct}%"></i></div>
+      <div class="row" style="justify-content:space-between"><span>পাঁচ ওয়াক্ত মোট সালাত (${bn(s.tot)}/২০০)</span><b>${bn(s.pct)}%</b></div>
+      <div class="bar"><i style="width:${s.pct}%"></i></div>
+    </div>
+    ${admin ? `
+    <div class="row noprint" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--bd)">
+      <button class="btn sm g" onclick="editMember('${id}')">✏️ তথ্য সম্পাদনা</button>
+      <button class="btn sm g" onclick="uploadPhoto('u','${id}')">📷 ছবি পরিবর্তন</button>
+      <button class="btn sm d" onclick="delMember('${id}')">🗑️ সদস্য মুছুন</button>
+    </div>` : ''}
+  </div>
+
+  <!-- শেষে দৈনিকের বিস্তারিত -->
+  <div class="card">
+    <h3>📅 দৈনিক ৫ ওয়াক্ত সালাতের বিস্তারিত বিবরণ (১–৪০ দিন)</h3>
+    ${admin ? '<p class="mu noprint">প্রতিটি ওয়াক্তের ঘর থেকে <b>জামাতে</b>, <b>একা</b> অথবা <b>অনুপস্থিত</b> নির্বাচন করুন:</p>' : ''}
+    <div class="wrap">
+      <table>
+        <thead>
+          <tr><th>দিন</th>${PR.map(p => `<th>${p}</th>`).join('')}</tr>
+        </thead>
+        <tbody>
+          ${days40.map(d => `<tr>
+            <td><b>দিন ${bn(d)}</b></td>
+            ${PR.map((_, k) => `<td>${cell(d, k)}</td>`).join('')}
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+    <div style="margin-top:10px">
+      ${admin
+        ? `<label class="mu">সদস্য সম্পর্কে মন্তব্য:</label><textarea id="nt" rows="2" placeholder="মন্তব্য লিখুন...">${esc(a.note || '')}</textarea><button class="btn sm" onclick="saveNote('${id}')">মন্তব্য সংরক্ষণ</button>`
+        : (a.note ? `<p><b>মন্তব্য:</b> ${esc(a.note)}</p>` : '')}
+    </div>
+  </div>`;
+}
+
+function viewAwards() {
+  const ranking = Object.entries(S.members)
+    .map(([id, u]) => ({ id, u, ...stats(id) }))
+    .sort((a, b) => b.fj - a.fj || b.j - a.j || b.tot - a.tot);
+
+  const awardList = Object.entries(S.awards);
+
+  return `
+  <div class="card">
+    <h2>🏆 সর্বোচ্চ পারফরম্যান্স লিডারবোর্ড</h2>
+    <p class="mu">ফজরের জামাত ও মোট ৫ ওয়াক্ত জামাতে উপস্থিতির ভিত্তিতে শীর্ষ সদস্যবৃন্দ:</p>
+    ${ranking.slice(0, 10).map((t, i) => `
+      <div class="row" style="padding:9px 0;border-top:1px solid var(--bd)">
+        <b style="font-size:18px;width:28px;color:var(--pr)">#${bn(i + 1)}</b>
+        ${av(t.u)}
+        <div style="flex:1">
+          <a href="javascript:void(0)" onclick="go('u-${t.id}')" style="color:inherit;text-decoration:none"><b>${esc(t.u.name)}</b></a>
+          <div class="mu">${esc(M(t.u.mosque).name)}</div>
+        </div>
+        <div style="text-align:right">
+          <div>ফজর জামাত: <b style="color:var(--ok)">${bn(t.fj)}/৪০</b></div>
+          <div class="mu">মোট জামাত: ${bn(t.j)} ওয়াক্ত</div>
+        </div>
+      </div>`).join('') || '<p class="mu">কোনো সদস্যের তথ্য নেই।</p>'}
+  </div>
+
+  <div class="card">
+    <h2>🎖️ পুরস্কার বিতরণ ও অর্জনসমূহ</h2>
+    ${awardList.map(([id, a]) => `
+      <div class="row" style="padding:10px 0;border-top:1px solid var(--bd);justify-content:space-between">
+        <div>
+          <div style="font-size:16px">🏅 <b>${esc(a.title)}</b> — <span style="color:var(--pr);font-weight:700">${esc(S.members[a.member]?.name || 'সদস্য')}</span></div>
+          <div class="mu">তারিখ: ${esc(a.date || '—')} ${a.note ? '· ' + esc(a.note) : ''}</div>
+        </div>
+        ${admin ? `<button class="btn sm d noprint" onclick="delAward('${id}')">মুছুন</button>` : ''}
+      </div>`).join('') || '<p class="mu">এখনো কোনো পুরস্কার এন্ট্রি করা হয়নি।</p>'}
+
+    ${admin ? `
+    <div class="noprint" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)">
+      <h3>+ নতুন পুরস্কার / অর্জন যোগ করুন</h3>
+      <div class="grid-m">
+        <div>
+          <label class="mu">সদস্য নির্বাচন করুন</label>
+          <select id="am">${Object.entries(S.members).map(([id, u]) => `<option value="${id}">${esc(u.name)} (${esc(M(u.mosque).name)})</option>`).join('')}</select>
+        </div>
+        <div><label class="mu">পুরস্কার বা অর্জনের শিরোনাম</label><input id="at" placeholder="যেমন: ৪০ দিন ফজর জামাত সম্পন্নকারী"></div>
+        <div><label class="mu">প্রদানের তারিখ</label><input id="ad" type="date" value="${new Date().toISOString().slice(0,10)}"></div>
+        <div><label class="mu">বিবরণ / নোট</label><input id="an" placeholder="সংক্ষিপ্ত মন্তব্য"></div>
+      </div>
+      <button class="btn gold" style="margin-top:6px" onclick="addAward()">✓ পুরস্কার সংরক্ষণ করুন</button>
+    </div>` : ''}
+  </div>`;
+}
+
+function openMosqueReport(m) {
+  repScope = m;
+  route = 'report';
+  render();
+}
+
+function openSingleMemberReport(id) {
+  repScope = 'member';
+  repMemberId = id;
+  route = 'report';
+  render();
+}
+
+function renderSingleMemberReportSheet(memberId, periodInfo, isBlank) {
+  const u = isBlank ? { name: '', father: '', house: '', phone: '', mosque: 'm1', student: false } : (S.members[memberId] || Object.values(S.members)[0]);
+  const mInfo = isBlank ? { name: '', imam: '', phone: '' } : M(u?.mosque || 'm1');
+  const pDays = periodInfo.days;
+  const st = (!isBlank && u) ? stats(u.id, pDays) : null;
+
+  return `
+  <div class="rep-box">
+    <div class="rep-head">
+      <div style="font-family:'Reem Kufi',serif;font-size:28px;color:#0b1f66">رِجَالُ الْفَجْر — রিজালুল ফজর</div>
+      <div style="font-weight:700;font-size:16px">${isBlank ? 'একক সদস্যের ফাঁকা (Blank) সালাত ট্র্যাকিং রিপোর্ট ফর্ম' : 'একক সদস্যের ব্যক্তিগত সালাত রিপোর্ট'}</div>
+      <div style="font-size:13px">${esc(periodInfo.label)}</div>
+    </div>
+
+    <div class="rep-meta">
+      <div style="flex:1;min-width:220px">
+        <div><b>সদস্যের নাম:</b> ${isBlank ? '________________________________________' : esc(u?.name || '—')}</div>
+        <div><b>পিতার নাম:</b> ${isBlank ? '________________________________________' : esc(u?.father || '—')}</div>
+        <div><b>বাড়ির নাম:</b> ${isBlank ? '________________________________________' : esc(u?.house || '—')}</div>
+      </div>
+      <div style="flex:1;min-width:220px">
+        <div><b>মসজিদের নাম:</b> ${isBlank ? '________________________________________' : esc(mInfo.name)}</div>
+        <div><b>ইমাম সাহেবের নাম ও মোবাইল:</b> ${isBlank ? '____________________________' : esc(mInfo.imam + ' (' + mInfo.phone + ')')}</div>
+        <div><b>সদস্যের মোবাইল ও ধরন:</b> ${isBlank ? '____________________ (ছাত্র / ছাত্র নয়)' : esc((u?.phone || '—') + ' · ' + (u?.student ? 'ছাত্র' : 'ছাত্র নয়'))}</div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <table class="rep-table">
+        <thead>
+          <tr>
+            <th>তারিখ / দিন</th>
+            <th>ফজর</th>
+            <th>যোহর</th>
+            <th>আসর</th>
+            <th>মাগরিব</th>
+            <th>এশা</th>
+            <th>দৈনিক মন্তব্য / স্বাক্ষর</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${pDays.map(d => {
+            if (isBlank) {
+              return `<tr><td><b>দিন ${bn(d)}</b></td><td>☐ জামাত &nbsp; ☐ একা</td><td>☐ জামাত &nbsp; ☐ একা</td><td>☐ জামাত &nbsp; ☐ একা</td><td>☐ জামাত &nbsp; ☐ একা</td><td>☐ জামাত &nbsp; ☐ একা</td><td></td></tr>`;
+            }
+            const str = u ? getDayStr(u.id, d) : '-----';
+            const fmt = c => c === 'J' ? '<b style="color:#169c5c">✓ জামাতে</b>' : c === 'A' ? '<b style="color:#b87800">✓ একা</b>' : c === 'M' ? '<b style="color:#d63e3e">✗ অনুপস্থিত</b>' : '—';
+            return `<tr>
+              <td><b>দিন ${bn(d)}</b></td>
+              ${[0,1,2,3,4].map(k => `<td>${fmt(str[k])}</td>`).join('')}
+              <td></td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px">
+      <div>
+        ${isBlank
+          ? '<b>সর্বমোট উপস্থিতি:</b> ফজর জামাত: ______ দিন | মোট জামাত: ______ ওয়াক্ত | একক আদায়: ______ ওয়াক্ত'
+          : `<b>সারসংক্ষেপ:</b> ফজর জামাত: <b>${bn(st.fj)}/${bn(pDays.length)}</b> দিন | মোট জামাত: <b>${bn(st.j)}</b> ওয়াক্ত | একা: <b>${bn(st.al)}</b> ওয়াক্ত`}
+      </div>
+      <div><b>ইমাম / এডমিনের স্বাক্ষর:</b> ____________________</div>
+    </div>
+    <div style="text-align:center;margin-top:8px;font-size:12px;color:#444">সৌজন্যে: চৈনপুরবাসী</div>
+  </div>`;
+}
+
+function viewReport() {
+  const allMemberEntries = Object.entries(S.members);
+  if (!repMemberId && allMemberEntries.length) repMemberId = allMemberEntries[0][0];
+  const periodInfo = getPeriodDays();
+
+  let contentHtml = '';
+  if (repScope === 'blank') {
+    contentHtml = `
+      <div class="rep-box">
+        <div class="rep-head">
+          <div style="font-family:'Reem Kufi',serif;font-size:28px;color:#0b1f66">رِجَالُ الْفَجْر — রিজালুল ফজর</div>
+          <div style="font-weight:700;font-size:16px">মসজিদ ভিত্তিক ফাঁকা (Blank) উপস্থিতি রেজিস্টার ফর্ম</div>
+          <div style="font-size:13px">${esc(periodInfo.label)}</div>
+        </div>
+        <div class="rep-meta">
+          <div><b>মসজিদের নাম:</b> ____________________________________________</div>
+          <div><b>ইমাম সাহেবের নাম ও মোবাইল নম্বর:</b> ____________________________________________</div>
+        </div>
+        ${registerTable([], periodInfo.days, true)}
+        <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:13px">
+          <span><b>ইমাম সাহেবের স্বাক্ষর:</b> ______________________</span>
+          <span><b>পরিচালনা কমিটি (চৈনপুরবাসী):</b> ______________________</span>
+        </div>
+      </div>
+      ${renderSingleMemberReportSheet('', periodInfo, true)}
+    `;
+  } else if (repScope === 'member') {
+    contentHtml = renderSingleMemberReportSheet(repMemberId, periodInfo, false);
+  } else {
+    const targetMosques = repScope === 'all' ? mids : [repScope];
+    const villageHeader = repScope === 'all' ? `
+      <div class="rep-box" style="background:#f5f8ff">
+        <div class="rep-head">
+          <div style="font-family:'Reem Kufi',serif;font-size:28px;color:#0b1f66">رِجَالُ الْفَجْر — রিজালুল ফজর</div>
+          <div style="font-weight:700;font-size:17px">পুরো চৈনপুর গ্রামের সমন্বিত সালাত রিপোর্ট (৮টি মসজিদ)</div>
+          <div style="font-size:13px">${esc(periodInfo.label)} | মোট সদস্য: ${bn(allMemberEntries.length)} জন</div>
+        </div>
+      </div>` : '';
+
+    contentHtml = villageHeader + targetMosques.map(m => {
+      const info = M(m);
+      const ms = memByMosque(m);
+      return `
+      <div class="rep-box">
+        <div class="rep-head">
+          <div style="font-weight:700;font-size:17px;color:#0b1f66">মসজিদের নাম: ${esc(info.name)}</div>
+          <div style="font-size:14px"><b>ইমাম সাহেবের নাম ও মোবাইল নম্বর:</b> ${esc(info.imam || '—')} (${esc(info.phone || '—')}) | <b>সদস্য:</b> ${bn(ms.length)} জন</div>
+          <div style="font-size:12.5px;color:#333">${esc(periodInfo.label)}</div>
+        </div>
+        ${registerTable(ms, periodInfo.days, false)}
+        <div style="text-align:center;margin-top:6px;font-size:12px;color:#444">সৌজন্যে: চৈনপুরবাসী</div>
+      </div>`;
+    }).join('');
+  }
+
+  return `
+  <div class="card noprint">
+    <div class="row" style="justify-content:space-between">
+      <div>
+        <h2>📄 রিপোর্ট ও PDF জেনারেটর</h2>
+        <p class="mu">যেকোনো রিপোর্ট ফিল্টার করে সরাসরি <b>PDF / প্রিন্ট</b> বাটনে চাপ দিয়ে সংরক্ষণ করুন।</p>
+      </div>
+      <button class="btn gold" onclick="window.print()">🖨️ PDF ডাউনলোড / প্রিন্ট করুন</button>
+    </div>
+
+    <div style="margin-top:10px">
+      <label class="mu"><b>১. রিপোর্টের ধরন নির্বাচন করুন:</b></label>
+      <div class="row" style="margin-top:4px">
+        <button class="btn sm ${repScope === 'all' ? '' : 'g'}" onclick="repScope='all';render()">🏘️ পুরো গ্রামের রিপোর্ট (সব মসজিদ)</button>
+        <button class="btn sm ${repScope === 'member' ? '' : 'g'}" onclick="repScope='member';render()">👤 একক সদস্যের রিপোর্ট</button>
+        <button class="btn sm ${repScope === 'blank' ? '' : 'g'}" onclick="repScope='blank';render()">📝 ব্ল্যাঙ্ক (Blank) রিপোর্ট PDF</button>
+      </div>
+    </div>
+
+    <div style="margin-top:10px">
+      <label class="mu"><b>২. মসজিদ ভিত্তিক আলাদা রিপোর্ট:</b></label>
+      <div class="row" style="margin-top:4px">
+        ${mids.map(m => `<button class="btn sm ${repScope === m ? '' : 'g'}" onclick="repScope='${m}';render()">🕌 ${esc(M(m).name.replace(' জামে মসজিদ',''))}</button>`).join('')}
+      </div>
+    </div>
+
+    ${repScope === 'member' ? `
+    <div style="margin-top:10px;max-width:420px">
+      <label class="mu"><b>সদস্যের নাম নির্বাচন করুন (রিপোর্টের উপরে প্রদর্শিত হবে):</b></label>
+      <select onchange="repMemberId=this.value;render()">
+        ${allMemberEntries.map(([id, u]) => `<option value="${id}" ${id === repMemberId ? 'selected' : ''}>${esc(u.name)} — ${esc(M(u.mosque).name)}</option>`).join('')}
+      </select>
+    </div>` : ''}
+
+    <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--bd)">
+      <label class="mu"><b>৩. সময়কাল ভিত্তিক ফিল্টার (দৈনিক / সাপ্তাহিক / মাসিক / ৪০ দিন / বার্ষিক):</b></label>
+      <div class="row" style="margin-top:4px">
+        <button class="btn sm ${repPeriod === 'daily' ? '' : 'g'}" onclick="repPeriod='daily';render()">দৈনিক</button>
+        <button class="btn sm ${repPeriod === 'weekly' ? '' : 'g'}" onclick="repPeriod='weekly';render()">সাপ্তাহিক</button>
+        <button class="btn sm ${repPeriod === 'monthly' ? '' : 'g'}" onclick="repPeriod='monthly';render()">মাসিক</button>
+        <button class="btn sm ${repPeriod === '40d' ? '' : 'g'}" onclick="repPeriod='40d';render()">৪০ দিন</button>
+        <button class="btn sm ${repPeriod === 'yearly' ? '' : 'g'}" onclick="repPeriod='yearly';render()">বার্ষিক</button>
+
+        ${repPeriod === 'daily' ? `
+          <select style="width:auto" onchange="repDay=this.value;render()">
+            ${days40.map(d => `<option value="${d}" ${Number(repDay) === d ? 'selected' : ''}>দিন ${bn(d)}</option>`).join('')}
+          </select>` : ''}
+
+        ${repPeriod === 'weekly' ? `
+          <select style="width:auto" onchange="repWeek=this.value;render()">
+            ${[1,2,3,4,5,6].map(w => `<option value="${w}" ${Number(repWeek) === w ? 'selected' : ''}>সপ্তাহ ${bn(w)}</option>`).join('')}
+          </select>` : ''}
+
+        ${repPeriod === 'monthly' ? `
+          <select style="width:auto" onchange="repMonth=this.value;render()">
+            <option value="1" ${Number(repMonth) === 1 ? 'selected' : ''}>১ম মাস (দিন ১–৩০)</option>
+            <option value="2" ${Number(repMonth) === 2 ? 'selected' : ''}>২য় অংশ (দিন ৩১–৪০)</option>
+          </select>` : ''}
+      </div>
+    </div>
+  </div>
+
+  ${contentHtml}`;
+}
+
+function viewLogin() {
+  return `
+  <div class="card" style="max-width:440px;margin:20px auto;text-align:center">
+    <h2>🔐 অ্যাডমিন লগইন</h2>
+    <p class="mu">তথ্য যোগ, সম্পাদনা ও নামাজের হাজিরা আপডেট করতে পিন দিন।<br>(ডিফল্ট পিন: <b>123456</b>)</p>
+    <input id="pinIn" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" style="text-align:center;font-size:24px;letter-spacing:8px;max-width:220px" onkeydown="if(event.key==='Enter')doLogin()">
+    <div class="row" style="justify-content:center;margin-top:10px">
+      <button class="btn" onclick="doLogin()">লগইন করুন</button>
+      <button class="btn gold" onclick="admin=true;go('admin');toast('✓ অ্যাডমিন মোড চালু হয়েছে')">সরাসরি অ্যাডমিন প্রবেশ</button>
+    </div>
+  </div>`;
+}
+
+function doLogin() {
+  const val = (document.getElementById('pinIn')?.value || '').replace(/[০-৯]/g, d => BN.indexOf(d));
+  if (val === ADMIN_PIN) {
+    admin = true;
+    go('admin');
+    toast('✓ অ্যাডমিন লগইন সফল হয়েছে');
+  } else {
+    toast('✗ ভুল পিন! 123456 ব্যবহার করুন');
+  }
+}
+
+function viewAdmin() {
+  if (!admin) return viewLogin();
+  return `
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <h2>⚙️ অ্যাডমিন কন্ট্রোল প্যানেল</h2>
+      <button class="btn sm d" onclick="admin=false;go('home');toast('লগআউট সম্পন্ন')">লগআউট</button>
+    </div>
+    <div class="grid-m" style="margin-top:10px">
+      <div>
+        <label class="mu">কর্মসূচি শুরুর তারিখ:</label>
+        <input type="date" id="sd" value="${esc(S.set.start || '')}" onchange="S.set.start=this.value;saveState('✓ তারিখ সংরক্ষিত')">
+      </div>
+      <div class="stat"><b>${bn(Object.keys(S.members).length)} জন</b>মোট নিবন্ধিত সদস্য</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📄 দ্রুত রিপোর্ট ও PDF জেনারেটর</h3>
+    <div class="row">
+      <button class="btn" onclick="repScope='all';go('report')">🏘️ সকল মসজিদ ও সকল সদস্য রিপোর্ট</button>
+      <button class="btn g" onclick="repScope='member';go('report')">👤 প্রত্যেক সদস্যের আলাদা রিপোর্ট</button>
+      <button class="btn g" onclick="repScope='blank';go('report')">📝 ব্ল্যাঙ্ক রিপোর্ট PDF</button>
+      <button class="btn gold" onclick="downloadSourceCode()">⬇️ সম্পূর্ণ HTML কোড ডাউনলোড</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>💾 ডেটা ব্যাকআপ ও রিস্টোর (JSON)</h3>
+    <div class="row">
+      <button class="btn" onclick="exportJson()">ব্যাকআপ ডাউনলোড (JSON)</button>
+      <button class="btn g" onclick="importJson()">ব্যাকআপ রিস্টোর করুন</button>
+      <button class="btn d" onclick="if(confirm('সব ডেটা রিসেট করে নমুনা ডেটায় ফিরবেন?')){S=defaultData();saveState('✓ নমুনা ডেটা লোড হয়েছে')}">নমুনা ডেটা রিসেট</button>
+    </div>
+  </div>`;
+}
+
+// CRUD অপারেশনসমূহ
+function saveMosque(m) {
+  if (!admin) return;
+  S.mosques[m] = {
+    ...(S.mosques[m] || {}),
+    name: document.getElementById('mn').value.trim() || M(m).name,
+    imam: document.getElementById('mi').value.trim(),
+    phone: document.getElementById('mp').value.trim()
+  };
+  saveState('✓ মসজিদের তথ্য সংরক্ষিত হয়েছে');
+}
+
+function setPrayer(id, d, k, v) {
+  if (!admin) return;
+  const a = S.att[id] || { d: {}, note: '' };
+  const dd = { ...(a.d || {}) };
+  const arr = [...(dd[d] || '-----')];
+  arr[k] = v;
+  dd[d] = arr.join('');
+  S.att[id] = { ...a, d: dd };
+  saveState('✓ সালাতের তথ্য আপডেট হয়েছে');
+}
+
+function saveNote(id) {
+  if (!admin) return;
+  const a = S.att[id] || { d: {} };
+  S.att[id] = { ...a, note: document.getElementById('nt').value.trim() };
+  saveState('✓ মন্তব্য সংরক্ষিত হয়েছে');
+}
+
+function addMember(m) { editMember(null, m); }
+
+function editMember(id, m) {
+  if (!admin) return;
+  const u = id ? S.members[id] : { mosque: m, student: true };
+  const name = prompt('সদস্যের নাম:', u.name || '');
+  if (!name || !name.trim()) return;
+  const father = prompt('পিতার নাম:', u.father || '') ?? '';
+  const house = prompt('বাড়ির নাম:', u.house || '') ?? '';
+  const phone = prompt('মোবাইল নম্বর:', u.phone || '') ?? '';
+  const fb = prompt('ফেসবুক আইডি লিংক (https://...):', u.fb || '') ?? '';
+  const student = confirm('সদস্য কি ছাত্র? (OK = ছাত্র, Cancel = ছাত্র নয়)');
+  const nid = id || ('u' + Date.now().toString(36));
+  S.members[nid] = {
+    ...u,
+    name: name.trim(),
+    father: father.trim(),
+    house: house.trim(),
+    phone: phone.trim(),
+    fb: fb.trim(),
+    student
+  };
+  saveState('✓ সদস্যের তথ্য সংরক্ষিত হয়েছে');
+}
+
+function delMember(id) {
+  if (!admin) return;
+  if (confirm('এই সদস্যকে স্থায়ীভাবে মুছে ফেলবেন?')) {
+    const m = S.members[id]?.mosque || 'home';
+    delete S.members[id];
+    delete S.att[id];
+    go(m);
+    saveState('✓ সদস্য মুছে ফেলা হয়েছে');
+  }
+}
+
+function uploadPhoto(kind, id) {
+  if (!admin) return;
+  const inp = document.createElement('input');
+  inp.type = 'file';
+  inp.accept = 'image/*';
+  inp.onchange = () => {
+    const f = inp.files[0];
+    if (!f) return;
+    const img = new Image();
+    img.onload = () => {
+      const s = Math.min(1, 180 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.width * s));
+      c.height = Math.max(1, Math.round(img.height * s));
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      const url = c.toDataURL('image/jpeg', 0.7);
+      if (kind === 'm') S.mosques[id] = { ...M(id), imamPhoto: url };
+      else S.members[id] = { ...S.members[id], photo: url };
+      saveState('✓ ছবি আপলোড সম্পন্ন');
+    };
+    img.src = URL.createObjectURL(f);
+  };
+  inp.click();
+}
+
+function addAward() {
+  if (!admin) return;
+  const title = document.getElementById('at').value.trim();
+  if (!title) return toast('✗ পুরস্কারের শিরোনাম লিখুন');
+  const id = 'w' + Date.now().toString(36);
+  S.awards[id] = {
+    member: document.getElementById('am').value,
+    title,
+    date: document.getElementById('ad').value,
+    note: document.getElementById('an').value.trim()
+  };
+  saveState('✓ পুরস্কার যোগ করা হয়েছে');
+}
+
+function delAward(id) {
+  if (!admin) return;
+  delete S.awards[id];
+  saveState('✓ পুরস্কার মুছে ফেলা হয়েছে');
+}
+
+function exportJson() {
+  const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'rijalul-fajr-backup.json';
+  a.click();
+  toast('✓ ব্যাকআপ ডাউনলোড হয়েছে');
+}
+
+function importJson() {
+  const inp = document.createElement('input');
+  inp.type = 'file';
+  inp.accept = '.json,application/json';
+  inp.onchange = async () => {
+    try {
+      const txt = await inp.files[0].text();
+      S = { ...defaultData(), ...JSON.parse(txt) };
+      saveState('✓ ব্যাকআপ রিস্টোর সম্পন্ন');
+    } catch (e) {
+      toast('✗ সঠিক JSON ফাইল নির্বাচন করুন');
+    }
+  };
+  inp.click();
+}
+
+function render() {
+  renderNav();
+  const app = document.getElementById('app');
+  if (route === 'home') app.innerHTML = viewHome();
+  else if (mids.includes(route)) app.innerHTML = viewMosque(route);
+  else if (route.startsWith('u-')) app.innerHTML = viewProfile(route.slice(2));
+  else if (route === 'awards') app.innerHTML = viewAwards();
+  else if (route === 'report') app.innerHTML = viewReport();
+  else if (route === 'login') app.innerHTML = viewLogin();
+  else if (route === 'admin') app.innerHTML = viewAdmin();
+  else app.innerHTML = viewHome();
+}
+
 render();
-window.setAdmin=a=>{admin=a;render()};
-window.startApp=()=>{db=window.db;assets={upload:async f=>({url:await shrink(f)})};downloads={save:({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=filename;a.click()}};
- const sub=(c,k)=>db.collection(c).onSnapshot(s=>{S[k]={};s.docs.forEach(d=>S[k][d.id]=d.data());if(k=='set')S.set=S.set.main||{};render()});
- sub('mosques','mosques');sub('members','members');sub('att','att');sub('awards','awards');sub('set','set');render()};
-function shrink(f){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const s=Math.min(1,240/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.75))};i.onerror=no;i.src=URL.createObjectURL(f)})}
-function loginPg(){return`<div class="card"><h2>অ্যাডমিন লগইন</h2><input id="le" type="email" placeholder="ইমেইল"><input id="lp" type="password" placeholder="পাসওয়ার্ড"><button onclick="fbLogin(le.value,lp.value).then(()=>location.hash='#admin').catch(()=>alert('ইমেইল বা পাসওয়ার্ড ভুল'))">লগইন</button></div>`}
-</script><script type="module">
-// ===== এখানে আপনার Firebase তথ্য বসান =====
-const CONFIG={apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT.firebaseapp.com",projectId:"YOUR_PROJECT",appId:"YOUR_APP_ID"};
-const ADMINS=["admin@example.com"]; // অ্যাডমিনের ইমেইল (Firebase Authentication-এ একই ইমেইল থাকতে হবে)
-// ==========================================
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getFirestore,collection,doc,setDoc,deleteDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-const app=initializeApp(CONFIG),fs=getFirestore(app),au=getAuth(app);
-window.db={collection:c=>({doc:id=>({set:d=>setDoc(doc(fs,c,id),d),delete:()=>deleteDoc(doc(fs,c,id))}),onSnapshot:f=>onSnapshot(collection(fs,c),f)})};
-window.fbLogin=(e,p)=>signInWithEmailAndPassword(au,e,p);window.doLogout=()=>signOut(au);
-window.startApp();
-onAuthStateChanged(au,u=>window.setAdmin(!!u&&ADMINS.includes(u.email)));
 </script>
-</body></html>
+</body>
+</html>
