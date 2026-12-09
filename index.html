@@ -7,69 +7,123 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#eef3fc;
+  --bg:#f2f4f8;
   --card:#ffffff;
-  --tx:#0b1736;
-  --mu:#55658a;
-  --pr:#183ea6;
-  --pr2:#08194d;
-  --pr3:#2754d1;
-  --gold:#d4a73a;
-  --gold2:#f5d57a;
+  --tx:#111d3a;
+  --mu:#5c6b8a;
+  --pr:#152852;
+  --pr2:#0b1736;
+  --pr3:#1f3b78;
+  --gold:#d9a83c;
+  --gold2:#f4cf73;
   --ok:#169c5c;
   --al:#d48c0a;
   --no:#d63e3e;
-  --bd:#d5e0f7;
-  --soft:#f6f9ff;
-}
-@media(prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#060c21;--card:#0e183b;--tx:#e8eeff;--mu:#9bb0e0;--pr:#4e7dff;--pr2:#050b1f;--pr3:#6c94ff;--bd:#1f2e63;--soft:#121f4a;
-  }
+  --bd:#dde3ef;
+  --soft:#f7f9fc;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:'Hind Siliguri',sans-serif;line-height:1.5}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Hind Siliguri',sans-serif;line-height:1.45;padding-bottom:74px}
+
+/* প্রিমিয়াম ইসলামিক জ্যামিতিক হেডার */
 header{
-  background:radial-gradient(circle at top right,#2651c7 0%,var(--pr) 42%,var(--pr2) 100%);
-  color:#fff;padding:20px 14px 18px;text-align:center;position:relative;border-bottom:3px solid var(--gold)
+  background:
+    radial-gradient(circle at 20% 20%, rgba(217,168,60,0.14) 0%, transparent 45%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 2px, transparent 2px, transparent 10px),
+    linear-gradient(160deg, #09132e 0%, #12234b 60%, #183166 100%);
+  color:#fff;padding:14px 16px 22px;position:relative;border-bottom:3px solid var(--gold);
+  border-radius:0 0 24px 24px;box-shadow:0 8px 24px rgba(9,19,46,0.18);
 }
-.top-bar{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto 6px;gap:8px;flex-wrap:wrap}
-.badge-pill{background:rgba(255,255,255,.12);border:1px solid rgba(212,167,58,.5);color:var(--gold2);padding:3px 11px;border-radius:999px;font-size:12px;font-weight:600}
-.logo-wrap{display:inline-flex;flex-direction:column;align-items:center}
-.logo{font-family:'Reem Kufi',serif;font-size:46px;color:var(--gold);line-height:1.2;text-shadow:0 3px 12px rgba(0,0,0,.45);letter-spacing:1px}
-header h1{margin:2px 0 0;font-size:24px;font-weight:700;letter-spacing:.3px}
-header small{opacity:.9;display:block;font-size:14px;color:#dbe6ff}
+.hdr-inner{max-width:780px;margin:0 auto}
+.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+.icon-btn{
+  width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.1);
+  border:1px solid rgba(217,168,60,0.45);color:var(--gold2);display:inline-flex;
+  align-items:center;justify-content:center;cursor:pointer;font-size:16px;transition:.15s
+}
+.icon-btn:hover{background:rgba(217,168,60,0.22)}
+.sync-pill{
+  background:rgba(255,255,255,0.09);border:1px solid rgba(217,168,60,0.4);
+  color:#e8eefc;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600;
+  display:inline-flex;align-items:center;gap:6px
+}
+.sync-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;display:inline-block}
+.sync-dot.warn{background:#f59e0b}
+.sync-dot.err{background:#ef4444}
 
-nav{
-  display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:var(--card);
-  border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(8,25,77,.06)
-}
-nav button{
-  white-space:nowrap;padding:7px 13px;border-radius:20px;background:var(--soft);color:var(--tx);
-  font:inherit;font-size:14px;font-weight:600;border:1px solid var(--bd);cursor:pointer;transition:.15s
-}
-nav button:hover{border-color:var(--pr);color:var(--pr)}
-nav button.on{background:linear-gradient(135deg,var(--pr2),var(--pr));color:#fff;border-color:var(--pr)}
-nav button.adm-btn{border-color:var(--gold);color:#8a6408;background:#fff9e6}
-nav button.adm-btn.on{background:var(--gold);color:#111}
+.brand-row{display:flex;align-items:center;justify-content:center;gap:12px;margin:4px 0 14px;text-align:left}
+.logo-ar{font-family:'Reem Kufi',serif;font-size:40px;color:var(--gold);line-height:1.1;text-shadow:0 3px 10px rgba(0,0,0,.45)}
+.brand-txt h1{margin:0;font-size:25px;font-weight:700;color:#fff;line-height:1.15}
+.brand-txt small{display:block;font-size:13px;color:var(--gold2);opacity:.95}
 
-main{max-width:1120px;margin:auto;padding:14px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 4px 16px rgba(11,23,54,.04)}
-.hero-mosque{
-  background:linear-gradient(135deg,var(--pr2),var(--pr));color:#fff;border:1px solid rgba(212,167,58,.45)
+/* হিরো স্ট্যাটস ৩টি বক্স (ডোনাট চার্ট + অংশগ্রহণকারী + ৮টি মসজিদ) */
+.hero-stats{display:grid;grid-template-columns:1.15fr 1fr 0.95fr;gap:10px}
+.h-box{
+  background:rgba(255,255,255,0.08);border:1px solid rgba(217,168,60,0.38);
+  border-radius:14px;padding:10px 10px;backdrop-filter:blur(4px);display:flex;flex-direction:column;justify-content:center
 }
-.hero-mosque .mu{color:#dbe6ff}
+.h-box-title{font-size:12px;color:#dbe4fa;margin-bottom:4px;display:flex;align-items:center;gap:4px}
+.donut-wrap{display:flex;align-items:center;gap:8px}
+.donut{
+  width:42px;height:42px;border-radius:50%;flex:none;
+  background:conic-gradient(var(--gold) calc(var(--p, 0) * 1%), rgba(255,255,255,0.16) 0);
+  display:flex;align-items:center;justify-content:center;position:relative
+}
+.donut::after{
+  content:'';width:28px;height:28px;border-radius:50%;background:#102046;position:absolute
+}
+.h-big{font-size:21px;font-weight:700;color:#fff;line-height:1.15}
+.h-sub-badge{
+  display:inline-block;background:rgba(22,156,92,0.28);border:1px solid rgba(34,197,94,0.5);
+  color:#86efac;font-size:11px;font-weight:600;padding:1px 7px;border-radius:6px;margin-top:3px;width:fit-content
+}
+
+main{max-width:780px;margin:0 auto;padding:14px}
+
+/* অ্যাকশন বাটন রো (হাজিরা দিন + মসজিদ ভিত্তিক রিপোর্ট) */
+.action-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.act-btn-dark{
+  background:linear-gradient(135deg,#0c193b,#172d63);color:#fff;border:1.5px solid var(--gold);
+  border-radius:12px;padding:11px 12px;font:inherit;font-size:15px;font-weight:700;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 4px 12px rgba(12,25,59,0.16);transition:.15s
+}
+.act-btn-light{
+  background:#fff;color:var(--pr2);border:1.5px solid #c9d3e8;
+  border-radius:12px;padding:11px 12px;font:inherit;font-size:15px;font-weight:700;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 3px 10px rgba(12,25,59,0.06);transition:.15s
+}
+.act-btn-dark:hover,.act-btn-light:hover{transform:translateY(-1px)}
+
+/* মসজিদ ভিত্তিক আজকের হাজিরা প্রোগ্রেস কার্ড লিস্ট */
+.sec-title{font-size:17px;font-weight:700;color:var(--pr2);margin:4px 0 10px;display:flex;justify-content:space-between;align-items:center}
+.m-prog-card{
+  background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;
+  margin-bottom:9px;box-shadow:0 2px 8px rgba(17,29,58,0.04);cursor:pointer;transition:.15s
+}
+.m-prog-card:hover{border-color:var(--gold);transform:translateY(-1px)}
+.m-prog-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
+.m-prog-name{font-size:15.5px;font-weight:700;color:var(--tx)}
+.m-prog-meta{font-size:13.5px;font-weight:700;color:var(--mu);white-space:nowrap}
+.m-prog-meta b{color:var(--ok)}
+.prog-track{height:8px;border-radius:999px;background:#e4e9f2;overflow:hidden}
+.prog-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#1a8f58,#22b56f);transition:width .35s ease}
+
+/* সাধারণ কার্ড ও কম্পোনেন্ট */
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:15px;margin-bottom:14px;box-shadow:0 3px 12px rgba(11,23,54,.04)}
+.hero-mosque{background:linear-gradient(135deg,#0b1736,#183166);color:#fff;border:1px solid rgba(217,168,60,.5)}
 h2,h3,h4{margin:.15em 0 .5em}
 .mu{color:var(--mu);font-size:13.5px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
-.grid-m{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.stat{text-align:center;border-radius:12px;padding:12px 10px;background:var(--soft);border:1px solid var(--bd)}
-.stat b{display:block;font-size:24px;color:var(--pr);line-height:1.2}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+.grid-m{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.stat{text-align:center;border-radius:12px;padding:11px 8px;background:var(--soft);border:1px solid var(--bd)}
+.stat b{display:block;font-size:21px;color:var(--pr);line-height:1.2}
 .btn{
   background:var(--pr);color:#fff;border:0;border-radius:10px;padding:8px 14px;font:inherit;
   font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:.15s
 }
-.btn:hover{filter:brightness(1.07)}
+.btn:hover{filter:brightness(1.08)}
 .btn.g{background:var(--soft);color:var(--tx);border:1px solid var(--bd)}
 .btn.gold{background:linear-gradient(135deg,#c99724,var(--gold));color:#161205}
 .btn.d{background:var(--no);color:#fff}
@@ -81,19 +135,18 @@ input,select,textarea{
 }
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .av{
-  width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--pr2),var(--pr));
-  color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:700;
+  width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#0b1736,#1f3b78);
+  color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;
   object-fit:cover;flex:none;border:2px solid var(--gold)
 }
-.av.big{width:88px;height:88px;font-size:34px}
+.av.big{width:80px;height:80px;font-size:30px}
 .wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{border-collapse:collapse;width:100%;font-size:12.5px;background:var(--card)}
 th,td{border:1px solid var(--bd);padding:5px 6px;text-align:center}
 th{background:var(--pr2);color:#fff;font-weight:600;white-space:nowrap}
-td.l{text-align:left;white-space:nowrap}
 .reg-table th,.reg-table td{padding:4px 3px;font-size:11.5px;min-width:22px}
 .reg-table td.name-col{min-width:130px;text-align:left;padding:4px 7px;font-weight:600}
-.reg-table td.note-col{min-width:110px;text-align:left;padding:4px 7px}
+.reg-table td.note-col{min-width:105px;text-align:left;padding:4px 7px}
 .tick-j{color:var(--ok);font-weight:700;font-size:13px}
 .tick-a{color:var(--al);font-weight:700;font-size:12px}
 .tick-m{color:var(--no);font-weight:700;font-size:12px}
@@ -103,14 +156,8 @@ td.l{text-align:left;white-space:nowrap}
 .s.A{background:var(--gold);color:#1d1604;border-color:var(--gold)}
 .s.M{background:var(--no);color:#fff;border-color:var(--no)}
 
-.bar{height:11px;border-radius:8px;background:var(--bd);overflow:hidden;margin-bottom:8px}
+.bar{height:10px;border-radius:8px;background:var(--bd);overflow:hidden;margin-bottom:8px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pr),var(--gold))}
-
-.m-card{
-  border:1px solid var(--bd);border-radius:14px;padding:14px;background:var(--soft);
-  cursor:pointer;transition:.15s;display:flex;flex-direction:column;justify-content:space-between
-}
-.m-card:hover{border-color:var(--pr);transform:translateY(-2px);box-shadow:0 6px 16px rgba(24,62,166,.1)}
 
 .rep-box{border:1.5px solid #222;padding:14px;border-radius:8px;background:#fff;color:#000;margin-bottom:14px}
 .rep-head{text-align:center;border-bottom:2px solid #0b1f66;padding-bottom:8px;margin-bottom:10px}
@@ -118,70 +165,52 @@ td.l{text-align:left;white-space:nowrap}
 .rep-table th{background:#0b1f66 !important;color:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .rep-table th,.rep-table td{border:1px solid #333 !important;color:#000}
 
-.sync-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;background:#22c55e}
-.sync-dot.warn{background:#f59e0b}
-.sync-dot.err{background:#ef4444}
+/* বটম নেভিগেশন বার (মোবাইল অ্যাপ স্টাইল) */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;background:#ffffff;border-top:1px solid var(--bd);
+  display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+  z-index:30;box-shadow:0 -4px 16px rgba(11,23,54,0.08)
+}
+.b-item{
+  background:none;border:0;font:inherit;font-size:11.5px;font-weight:600;color:var(--mu);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:2px 0
+}
+.b-item svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2}
+.b-item.on{color:var(--gold);font-weight:700}
+.b-item.on span{color:var(--pr2)}
 
-footer{text-align:center;padding:22px 14px;color:var(--mu);font-size:14px;border-top:1px solid var(--bd);margin-top:20px;background:var(--card)}
-.credit{font-size:16px;font-weight:700;color:var(--pr);margin-top:6px}
+footer{text-align:center;padding:14px;color:var(--mu);font-size:13px}
+.credit{font-size:15px;font-weight:700;color:var(--pr)}
 
 @media print{
-  nav,.noprint,footer .noprint-link{display:none!important}
-  header{background:#0b1f66!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:10px}
-  body{background:#fff;color:#000}
+  .bottom-nav,.noprint{display:none!important}
+  header{background:#0b1f66!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;border-radius:0}
+  body{background:#fff;color:#000;padding-bottom:0}
   main{max-width:100%;padding:0}
-  .card,.rep-box{box-shadow:none;border:1px solid #333;break-inside:avoid;margin-bottom:10px}
+  .card,.rep-box{box-shadow:none;border:1px solid #333;break-inside:avoid}
 }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="top-bar noprint">
-    <span class="badge-pill" id="syncBadge"><span class="sync-dot" id="syncDot"></span>চৈনপুর · ৮টি মসজিদ · ৪০ দিন</span>
-    <div class="row" style="gap:6px">
-      <button class="btn sm g" onclick="syncNow()" title="সার্ভার থেকে সর্বশেষ ডেটা আনুন">🔄 রিফ্রেশ</button>
-      <button class="btn sm g" onclick="downloadSourceCode()" title="সম্পূর্ণ HTML কোড ডাউনলোড করুন">⬇️ কোড ডাউনলোড</button>
-      <button class="btn sm gold" id="topAuthBtn" onclick="go(admin?'admin':'login')">🔐 অ্যাডমিন লগইন</button>
-    </div>
-  </div>
-  <div class="logo-wrap">
-    <svg width="62" height="62" viewBox="0 0 64 64" aria-hidden="true">
-      <circle cx="32" cy="32" r="29" fill="none" stroke="#d4a73a" stroke-width="2.4"/>
-      <circle cx="32" cy="32" r="25" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
-      <path d="M40 13a19 19 0 1 0 0 38 15.2 15.2 0 1 1 0-38z" fill="#d4a73a"/>
-      <polygon points="44,20 45.3,23.2 48.8,23.4 46.1,25.6 47,29 44,27.1 41,29 41.9,25.6 39.2,23.4 42.7,23.2" fill="#fff"/>
-    </svg>
-    <div class="logo">رِجَالُ الْفَجْر</div>
-    <h1>রিজালুল ফজর</h1>
-    <small>ফজরের জামাতে ৪০ দিনের অঙ্গীকার ও পাঁচ ওয়াক্ত সালাত ট্র্যাকার</small>
-  </div>
-</header>
-
-<nav id="nav" class="noprint"></nav>
+<header id="hdr"></header>
 <main id="app"></main>
 
 <footer>
-  <div class="noprint-link" style="margin-bottom:6px">
-    <button class="btn sm g" onclick="go(admin?'admin':'login')">🔐 অ্যাডমিন প্যানেল</button>
-    <button class="btn sm g" onclick="go('report')">📄 রিপোর্ট ও PDF</button>
-    <button class="btn sm g" onclick="downloadSourceCode()">⬇️ HTML কোড ডাউনলোড</button>
-  </div>
   <div class="credit">সৌজন্যে: চৈনপুরবাসী</div>
 </footer>
 
+<nav class="bottom-nav noprint" id="bnav"></nav>
+
 <script>
-// =========================================================================
-// GitHub Live Sync কনফিগারেশন (অ্যাডমিন প্যানেল থেকেও সেট ও ডাউনলোড করা যাবে)
-// =========================================================================
 const DEFAULT_GH_CFG = {
-  owner: "",          // যেমন: "faruksarkar" (ফাঁকা রাখলে GitHub Pages URL থেকে অটো নেবে)
-  repo: "",           // যেমন: "rijalul-fajr" (ফাঁকা রাখলে URL থেকে অটো নেবে)
+  owner: "",
+  repo: "",
   branch: "main",
   file: "data.json",
-  token: "",          // সরাসরি GitHub Personal Access Token (Contents: Read & Write) অথবা এনক্রিপ্টেড কোড
-  encToken: "",       // পিন দিয়ে এনক্রিপ্ট করা টোকেন (ঐচ্ছিক)
-  adminPinHash: ""    // পরিবর্তিত পাসওয়ার্ডের SHA-256 হ্যাশ (ফাঁকা থাকলে ডিফল্ট 123456)
+  token: "",
+  encToken: "",
+  adminPinHash: ""
 };
 
 const BN = '০১২৩৪৫৬৭৮৯';
@@ -202,6 +231,7 @@ let repMemberId = '';
 let repDay = 1;
 let repWeek = 1;
 let repMonth = 1;
+let attMosqueFilter = 'm1';
 
 let ghSha = null;
 let ghDirty = false;
@@ -316,14 +346,19 @@ function loadState() {
   return defaultData();
 }
 
+let syncState = 'ok';
+let syncLabel = 'লাইভ সিঙ্ক চালু';
+
 function setSyncStatus(state, text) {
-  const badge = document.getElementById('syncBadge');
-  if (!badge) return;
-  const cls = state === 'ok' ? '' : state === 'warn' ? 'warn' : 'err';
-  badge.innerHTML = `<span class="sync-dot ${cls}"></span>${esc(text)}`;
+  syncState = state;
+  syncLabel = text;
+  const el = document.getElementById('syncPill');
+  if (el) {
+    const cls = state === 'ok' ? '' : state === 'warn' ? 'warn' : 'err';
+    el.innerHTML = `<span class="sync-dot ${cls}"></span>${esc(text)}`;
+  }
 }
 
-// UTF-8 নিরাপদ Base64 এনকোডার
 function utf8ToB64(str) {
   const bytes = new TextEncoder().encode(str);
   let bin = '';
@@ -333,12 +368,11 @@ function utf8ToB64(str) {
   return btoa(bin);
 }
 
-// GitHub-এ ডেটা অটো-পুশ করার ফাংশন (সবার কাছে অটো আপডেটের জন্য)
 async function pushToGitHub(retry = true) {
   const target = getRepoTarget();
   const token = (GH.token || '').trim();
   if (!target.owner || !target.repo || !token) {
-    setSyncStatus('warn', 'লোকাল সেভ · GitHub লাইভ সিঙ্ক সেট করা নেই');
+    setSyncStatus('warn', 'লোকাল সেভ · সিঙ্ক সেট নেই');
     return;
   }
   const api = `https://api.github.com/repos/${target.owner}/${target.repo}/contents/${target.file}`;
@@ -348,7 +382,7 @@ async function pushToGitHub(retry = true) {
     'Content-Type': 'application/json'
   };
   try {
-    setSyncStatus('warn', 'GitHub-এ অটো আপডেট হচ্ছে...');
+    setSyncStatus('warn', 'আপডেট হচ্ছে...');
     if (!ghSha) {
       const getRes = await fetch(`${api}?ref=${encodeURIComponent(target.branch)}&t=${Date.now()}`, { headers, cache: 'no-store' });
       if (getRes.ok) {
@@ -374,15 +408,14 @@ async function pushToGitHub(retry = true) {
     ghSha = out.content?.sha || ghSha;
     ghDirty = false;
     lastRemoteRaw = payload;
-    setSyncStatus('ok', 'লাইভ সিঙ্ক সক্রিয় · সবার জন্য আপডেট হয়েছে');
+    setSyncStatus('ok', 'লাইভ আপডেট সক্রিয়');
     toast('✓ সবার জন্য লাইভ ওয়েবসাইটে আপডেট হয়েছে');
   } catch (err) {
-    setSyncStatus('err', 'GitHub সিঙ্ক ত্রুটি (টোকেন/রিপো যাচাই করুন)');
+    setSyncStatus('err', 'সিঙ্ক ত্রুটি (' + err.message + ')');
     toast('✗ GitHub-এ আপডেট যায়নি: ' + err.message);
   }
 }
 
-// GitHub থেকে সর্বশেষ ডেটা অটো-ফেচ করার ফাংশন (ভিজিটর ও অ্যাপের জন্য)
 async function pullFromGitHub(manual = false) {
   if (ghDirty) return;
   const target = getRepoTarget();
@@ -412,7 +445,7 @@ async function pullFromGitHub(manual = false) {
 
     if (!text || text === lastRemoteRaw) {
       if (manual) toast('✓ সর্বশেষ তথ্যই লোড করা আছে');
-      setSyncStatus('ok', 'চৈনপুর · লাইভ সিঙ্ক চালু');
+      setSyncStatus('ok', 'লাইভ সিঙ্ক চালু');
       return;
     }
 
@@ -430,9 +463,7 @@ async function pullFromGitHub(manual = false) {
   }
 }
 
-function syncNow() {
-  pullFromGitHub(true);
-}
+function syncNow() { pullFromGitHub(true); }
 
 function saveState(msg) {
   try {
@@ -455,7 +486,7 @@ function toast(t) {
   if (!e) {
     e = document.createElement('div');
     e.id = 'ts';
-    e.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#08194d;color:#fff;border:1px solid #d4a73a;padding:9px 18px;border-radius:999px;z-index:99;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.35)';
+    e.style.cssText = 'position:fixed;left:50%;bottom:82px;transform:translateX(-50%);background:#0b1736;color:#fff;border:1px solid #d9a83c;padding:9px 18px;border-radius:999px;z-index:99;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.35);white-space:nowrap';
     document.body.appendChild(e);
   }
   e.textContent = t;
@@ -464,10 +495,8 @@ function toast(t) {
   e._t = setTimeout(() => { e.style.display = 'none'; }, 2400);
 }
 
-// বর্তমান সব ডেটা ও GitHub কনফিগসহ সম্পূর্ণ HTML কোড ডাউনলোড
 function downloadSourceCode() {
   const cloneDoc = document.documentElement.cloneNode(true);
-  // ডাউনলোড করা ফাইলে বর্তমান ডেটা ও GitHub কনফিগারেশন স্থায়ীভাবে এম্বেড করে দেওয়া হচ্ছে
   const scripts = cloneDoc.querySelectorAll('script');
   if (scripts.length) {
     let code = scripts[scripts.length - 1].textContent;
@@ -491,7 +520,7 @@ function downloadSourceCode() {
   document.body.appendChild(a);
   a.click();
   a.remove();
-  toast('✓ বর্তমান ডেটা ও সেটিংসসহ index.html ডাউনলোড হচ্ছে');
+  toast('✓ সেটিংসসহ index.html ডাউনলোড হচ্ছে');
 }
 
 const M = id => ({ name: 'মসজিদ ' + bn(id.slice(1)), imam: '', phone: '', ...(S.mosques[id] || {}) });
@@ -567,22 +596,228 @@ function go(nextRoute) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function renderNav() {
-  const items = [
-    ['home', '🏠 হোম'],
-    ...mids.map(m => [m, '🕌 ' + M(m).name.replace(' জামে মসজিদ', '')]),
-    ['awards', '🏆 পুরস্কার ও অর্জন'],
-    ['report', '📄 রিপোর্ট ও PDF']
-  ];
-  if (admin) items.push(['admin', '⚙️ অ্যাডমিন প্যানেল']);
-  document.getElementById('nav').innerHTML = items.map(([r, label]) =>
-    `<button class="${route === r ? 'on' : ''} ${r === 'admin' ? 'adm-btn' : ''}" onclick="go('${r}')">${esc(label)}</button>`
-  ).join('');
+/* হিরো হেডার ও ড্যাশবোর্ড সামারি রেন্ডার */
+function renderHeader() {
+  const allIds = Object.keys(S.members);
+  const totalMembers = allIds.length;
+  const d = todayD();
 
-  const topBtn = document.getElementById('topAuthBtn');
-  if (topBtn) {
-    topBtn.textContent = admin ? '⚙️ অ্যাডমিন সক্রিয়' : '🔐 অ্যাডমিন লগইন';
-  }
+  // আজকের ফজর উপস্থিতি ও নতুন যোগ হিসেব
+  let todayFajrPresent = 0;
+  allIds.forEach(id => {
+    const c = getDayStr(id, d)[0];
+    if (c === 'J' || c === 'A') todayFajrPresent++;
+  });
+  const todayPct = totalMembers ? Math.round((todayFajrPresent / totalMembers) * 100) : 0;
+  const cls = syncState === 'ok' ? '' : syncState === 'warn' ? 'warn' : 'err';
+
+  document.getElementById('hdr').innerHTML = `
+  <div class="hdr-inner">
+    <div class="top-bar noprint">
+      <button class="icon-btn" onclick="syncNow()" title="সার্ভার থেকে সর্বশেষ ডেটা রিফ্রেশ করুন">🔔</button>
+      <span class="sync-pill" id="syncPill"><span class="sync-dot ${cls}"></span>${esc(syncLabel)}</span>
+      <button class="icon-btn" onclick="go(admin?'admin':'login')" title="${admin ? 'অ্যাডমিন প্যানেল' : 'অ্যাডমিন লগইন'}">👤</button>
+    </div>
+
+    <div class="brand-row" onclick="go('home')" style="cursor:pointer">
+      <div class="logo-ar">رِجَالُ الْفَجْر</div>
+      <div class="brand-txt">
+        <h1>রিজালুল ফজর</h1>
+        <small>ফজর নামাজ ট্র্যাকার ও মনিটরিং ড্যাশবোর্ড</small>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="h-box">
+        <div class="h-box-title">আজকের উপস্থিতি</div>
+        <div class="donut-wrap">
+          <div class="donut" style="--p:${todayPct}"></div>
+          <div class="h-big">${bn(todayPct)}%</div>
+        </div>
+      </div>
+
+      <div class="h-box">
+        <div class="h-box-title">👥 মোট অংশগ্রহণকারী</div>
+        <div class="h-big">${bn(totalMembers)} জন</div>
+        <span class="h-sub-badge">+${bn(todayFajrPresent)} আজ</span>
+      </div>
+
+      <div class="h-box">
+        <div class="h-box-title">🕌 নিবন্ধিত মসজিদ</div>
+        <div class="h-big">৮টি মসজিদ</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* মোবাইল অ্যাপ স্টাইল বটম নেভিগেশন বার */
+function renderBottomNav() {
+  const isMosqueTab = route === 'mosques' || mids.includes(route);
+  const items = [
+    {
+      id: 'home',
+      label: 'হোম',
+      active: route === 'home',
+      icon: `<svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>`
+    },
+    {
+      id: 'mosques',
+      label: 'মসজিদ',
+      active: isMosqueTab,
+      icon: `<svg viewBox="0 0 24 24"><path d="M12 3c-2.5 2.2-4 4.3-4 6.5V12h8V9.5C16 7.3 14.5 5.2 12 3zM4 12h16v9H4v-9zm6 9v-4a2 2 0 0 1 4 0v4"/></svg>`
+    },
+    {
+      id: 'attendance',
+      label: 'হাজিরা',
+      active: route === 'attendance' || route.startsWith('u-'),
+      icon: `<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4"/></svg>`
+    },
+    {
+      id: 'awards',
+      label: 'নেতৃত্ব',
+      active: route === 'awards',
+      icon: `<svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4zM4 6h3v3a3 3 0 0 1-3-3zm16 0h-3v3a3 3 0 0 0 3-3z"/></svg>`
+    },
+    {
+      id: admin ? 'admin' : 'login',
+      label: 'প্রোফাইল',
+      active: route === 'admin' || route === 'login' || route === 'report',
+      icon: `<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.8 5-5.5 8-5.5s6.2 1.7 8 5.5"/></svg>`
+    }
+  ];
+
+  document.getElementById('bnav').innerHTML = items.map(it => `
+    <button class="b-item ${it.active ? 'on' : ''}" onclick="go('${it.id}')">
+      ${it.icon}
+      <span>${it.label}</span>
+    </button>
+  `).join('');
+}
+
+/* হোম ড্যাশবোর্ড: একদম ছবির মতো */
+function viewHome() {
+  const d = todayD();
+  const mosqueCards = mids.map(m => {
+    const info = M(m);
+    const list = memByMosque(m);
+    let present = 0;
+    list.forEach(u => {
+      const c = getDayStr(u.id, d)[0];
+      if (c === 'J' || c === 'A') present++;
+    });
+    const pct = list.length ? Math.round((present / list.length) * 100) : 0;
+    return `
+    <div class="m-prog-card" onclick="go('${m}')">
+      <div class="m-prog-top">
+        <div class="m-prog-name">${esc(info.name)}</div>
+        <div class="m-prog-meta">${bn(list.length)} জন • <b>${bn(pct)}%</b></div>
+      </div>
+      <div class="prog-track">
+        <div class="prog-fill" style="width:${pct}%"></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  return `
+  <div class="action-pair noprint">
+    <button class="act-btn-dark" onclick="go('attendance')">✅ হাজিরা দিন</button>
+    <button class="act-btn-light" onclick="go('report')">📈 মসজিদ ভিত্তিক রিপোর্ট</button>
+  </div>
+
+  <div class="sec-title">
+    <span>মসজিদ ভিত্তিক আজকের হাজিরা (৮টি মসজিদ)</span>
+    <span class="mu" style="font-size:12.5px">দিন ${bn(d)}</span>
+  </div>
+
+  ${mosqueCards}
+  `;
+}
+
+/* ৮টি মসজিদের পূর্ণাঙ্গ তালিকা পেজ */
+function viewMosquesList() {
+  return `
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <div>
+        <h2>🕌 চৈনপুরের ৮টি নিবন্ধিত মসজিদ</h2>
+        <p class="mu">যেকোনো মসজিদে ক্লিক করে ইমাম সাহেবের তথ্য, সদস্য তালিকা ও ৪০ দিনের রেজিস্টার দেখুন।</p>
+      </div>
+      <button class="btn gold sm" onclick="go('report')">📄 সব মসজিদের রিপোর্ট</button>
+    </div>
+    <div class="grid-m" style="margin-top:8px">
+      ${mids.map((m, idx) => {
+        const info = M(m);
+        const list = memByMosque(m);
+        return `
+        <div class="m-prog-card" onclick="go('${m}')">
+          <div class="m-prog-top">
+            <span style="background:var(--pr);color:#fff;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600">মসজিদ ${bn(idx + 1)}</span>
+            <span class="mu"><b>${bn(list.length)} জন</b> সদস্য</span>
+          </div>
+          <div class="m-prog-name" style="margin-bottom:4px">${esc(info.name)}</div>
+          <div class="mu"><b>ইমাম:</b> ${esc(info.imam || '—')}</div>
+          <div class="mu"><b>মোবাইল:</b> ${esc(info.phone || '—')}</div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+/* দ্রুত হাজিরা দিন পেজ (সব সদস্যের ৫ ওয়াক্ত বা ফজর হাজিরা এক ক্লিকে) */
+function viewAttendance() {
+  const d = todayD();
+  const list = memByMosque(attMosqueFilter);
+
+  return `
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <div>
+        <h2>✅ আজকের সালাত হাজিরা (দিন ${bn(d)})</h2>
+        <p class="mu">${admin ? 'যেকোনো সদস্যের নামের পাশে ওয়াক্ত সিলেক্ট করে হাজিরা আপডেট করুন।' : 'হাজিরা পরিবর্তন করতে উপরে ডানদিকের 👤 আইকনে ক্লিক করে অ্যাডমিন লগইন করুন।'}</p>
+      </div>
+      ${!admin ? `<button class="btn gold sm" onclick="go('login')">🔐 অ্যাডমিন লগইন</button>` : ''}
+    </div>
+
+    <div style="margin-top:8px">
+      <label class="mu"><b>মসজিদ নির্বাচন করুন:</b></label>
+      <select onchange="attMosqueFilter=this.value;render()">
+        ${mids.map(m => `<option value="${m}" ${attMosqueFilter === m ? 'selected' : ''}>${esc(M(m).name)}</option>`).join('')}
+      </select>
+    </div>
+
+    <div class="wrap" style="margin-top:10px">
+      <table>
+        <thead>
+          <tr>
+            <th style="text-align:left">সদস্যের নাম</th>
+            ${PR.map(p => `<th>${p}</th>`).join('')}
+          </tr>
+        </thead>
+        <tbody>
+          ${list.map(u => {
+            const str = getDayStr(u.id, d);
+            return `<tr>
+              <td style="text-align:left;font-weight:600"><a href="javascript:void(0)" onclick="go('u-${u.id}')" style="color:inherit;text-decoration:none">${esc(u.name)}</a></td>
+              ${[0,1,2,3,4].map(k => {
+                const c = str[k];
+                if (admin) {
+                  return `<td>
+                    <select class="s ${c === '-' ? '' : c}" style="width:auto;padding:2px 4px;font-size:11.5px" onchange="setPrayer('${u.id}',${d},${k},this.value)">
+                      <option value="-" ${c === '-' ? 'selected' : ''}>—</option>
+                      <option value="J" ${c === 'J' ? 'selected' : ''}>জামাত</option>
+                      <option value="A" ${c === 'A' ? 'selected' : ''}>একা</option>
+                      <option value="M" ${c === 'M' ? 'selected' : ''}>নাই</option>
+                    </select>
+                  </td>`;
+                }
+                return `<td><span class="s ${c === '-' ? '' : c}">${c === 'J' ? '✓' : c === 'A' ? 'একা' : c === 'M' ? '✗' : '·'}</span></td>`;
+              }).join('')}
+            </tr>`;
+          }).join('') || `<tr><td colspan="6" class="mu">এই মসজিদে কোনো সদস্য নেই</td></tr>`}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
 }
 
 function todayBox(ids) {
@@ -679,56 +914,6 @@ function registerTable(ms, customDays = days40, isBlank = false) {
   <p class="mu" style="margin-top:6px">সংকেত: <b class="tick-j">✓</b> = জামাতে আদায় &nbsp;|&nbsp; <b class="tick-a">✓(একা)</b> = একক আদায় &nbsp;|&nbsp; <b class="tick-m">✗</b> = অনুপস্থিত</p>`;
 }
 
-function viewHome() {
-  const allIds = Object.keys(S.members);
-  let totalJamat = 0;
-  allIds.forEach(i => { totalJamat += stats(i).j; });
-
-  return `
-  <div class="card">
-    <div class="row" style="justify-content:space-between">
-      <div>
-        <h2>আসসালামু আলাইকুম — রিজালুল ফজর ড্যাশবোর্ড</h2>
-        <p class="mu">চৈনপুর গ্রামের ৮টি মসজিদে ৪০ দিন ফজরের জামাত ও পাঁচ ওয়াক্ত নামাজ ট্র্যাকিং প্ল্যাটফর্ম।</p>
-      </div>
-      <div class="row">
-        <button class="btn gold" onclick="go('report')">📄 রিপোর্ট ও PDF সেন্টার</button>
-      </div>
-    </div>
-    <div class="grid">
-      <div class="stat"><b>${bn(allIds.length)} জন</b>মোট অংশগ্রহণকারী</div>
-      <div class="stat"><b>৮ টি</b>মসজিদ</div>
-      <div class="stat"><b>৪০ দিন</b>কর্মসূচির মেয়াদ</div>
-      <div class="stat"><b>${bn(totalJamat)}</b>মোট জামাতে ওয়াক্ত</div>
-    </div>
-  </div>
-
-  ${todayBox(allIds)}
-
-  <div class="card">
-    <h3>৮টি মসজিদ নির্বাচন করুন (আলাদা পেজ)</h3>
-    <div class="grid-m">
-      ${mids.map((m, idx) => {
-        const info = M(m);
-        const list = memByMosque(m);
-        return `
-        <div class="m-card" onclick="go('${m}')">
-          <div>
-            <span class="badge-pill" style="background:var(--pr);color:#fff;border:0">মসজিদ ${bn(idx + 1)}</span>
-            <h4 style="margin-top:8px;color:var(--pr)">${esc(info.name)}</h4>
-            <div class="mu"><b>ইমাম:</b> ${esc(info.imam || '—')}</div>
-            <div class="mu"><b>মোবাইল:</b> ${esc(info.phone || '—')}</div>
-          </div>
-          <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center">
-            <span><b>সদস্য:</b> ${bn(list.length)} জন</span>
-            <span style="color:var(--pr);font-weight:700">প্রবেশ করুন →</span>
-          </div>
-        </div>`;
-      }).join('')}
-    </div>
-  </div>`;
-}
-
 function viewMosque(m) {
   const info = M(m);
   const ms = memByMosque(m);
@@ -739,11 +924,11 @@ function viewMosque(m) {
       <div class="row">
         ${av({ name: info.imam || 'ই', photo: info.imamPhoto }, 'big')}
         <div>
-          <span class="badge-pill">মসজিদ পেজ</span>
-          <h2 style="margin-top:4px;color:var(--gold2)">মসজিদের নাম: ${esc(info.name)}</h2>
-          <div style="font-size:15px"><b>ইমাম সাহেবের নাম:</b> ${esc(info.imam || '—')}</div>
-          <div style="font-size:15px"><b>মোবাইল নম্বর:</b> ${info.phone ? `<a href="tel:${esc(info.phone)}" style="color:#fff">${esc(info.phone)}</a>` : '—'}</div>
-          <div style="font-size:14px;opacity:.9;margin-top:2px">মোট সদস্য সংখ্যা: <b>${bn(ms.length)} জন</b></div>
+          <span style="background:rgba(255,255,255,.14);padding:2px 9px;border-radius:999px;font-size:12px;color:var(--gold2)">মসজিদ পেজ</span>
+          <h2 style="margin-top:4px;color:var(--gold2)">${esc(info.name)}</h2>
+          <div style="font-size:14.5px"><b>ইমাম:</b> ${esc(info.imam || '—')}</div>
+          <div style="font-size:14.5px"><b>মোবাইল:</b> ${info.phone ? `<a href="tel:${esc(info.phone)}" style="color:#fff">${esc(info.phone)}</a>` : '—'}</div>
+          <div style="font-size:13.5px;opacity:.9;margin-top:2px">মোট সদস্য সংখ্যা: <b>${bn(ms.length)} জন</b></div>
         </div>
       </div>
       <div class="row noprint">
@@ -780,8 +965,8 @@ function viewMosque(m) {
       return `
       <div class="row" style="padding:10px 0;border-top:1px solid var(--bd)">
         ${av(u)}
-        <div style="flex:1;min-width:190px">
-          <b>${esc(u.name)}</b> <span class="badge-pill" style="background:var(--soft);color:var(--pr);border-color:var(--bd)">${u.student ? 'ছাত্র' : 'ছাত্র নয়'}</span>
+        <div style="flex:1;min-width:180px">
+          <b>${esc(u.name)}</b> <span style="background:var(--soft);color:var(--pr);border:1px solid var(--bd);padding:1px 7px;border-radius:999px;font-size:11.5px">${u.student ? 'ছাত্র' : 'ছাত্র নয়'}</span>
           <div class="mu">পিতা: ${esc(u.father || '—')} · বাড়ি: ${esc(u.house || '—')}</div>
           <div class="mu">মোবাইল: ${esc(u.phone || '—')} · ফজর জামাত: <b>${bn(st.fj)}/৪০</b></div>
         </div>
@@ -831,7 +1016,7 @@ function viewProfile(id) {
       <div class="row">
         ${av(u, 'big')}
         <div>
-          <span class="badge-pill">${esc(mInfo.name)}</span>
+          <span style="background:rgba(255,255,255,.14);padding:2px 9px;border-radius:999px;font-size:12px;color:var(--gold2)">${esc(mInfo.name)}</span>
           <h2 style="margin-top:4px;color:var(--gold2)">${esc(u.name)}</h2>
           <div>পিতা: ${esc(u.father || '—')} | বাড়ি: ${esc(u.house || '—')}</div>
           <div>মোবাইল: ${u.phone ? `<a href="tel:${esc(u.phone)}" style="color:#fff">${esc(u.phone)}</a>` : '—'} | পেশা/অবস্থান: <b>${u.student ? 'ছাত্র' : 'ছাত্র নয়'}</b></div>
@@ -1154,7 +1339,7 @@ async function sha256Hex(text) {
 
 function viewLogin() {
   return `
-  <div class="card" style="max-width:440px;margin:20px auto;text-align:center">
+  <div class="card" style="max-width:440px;margin:16px auto;text-align:center">
     <h2>🔐 অ্যাডমিন লগইন</h2>
     <p class="mu">তথ্য যোগ, সম্পাদনা ও সবার জন্য লাইভ আপডেট করতে অ্যাডমিন পাসওয়ার্ড দিন।</p>
     <input id="pinIn" type="password" autocomplete="current-password" placeholder="অ্যাডমিন পাসওয়ার্ড দিন" style="text-align:center;font-size:18px;max-width:260px" onkeydown="if(event.key==='Enter')doLogin()">
@@ -1218,11 +1403,8 @@ function saveGitHubSettings() {
   saveGhCfg({ owner, repo, branch, file, token });
   ghSha = null;
   toast('✓ GitHub লাইভ আপডেট সেটিংস সংরক্ষিত হয়েছে');
-  if (token) {
-    pushToGitHub(true);
-  } else {
-    pullFromGitHub(true);
-  }
+  if (token) pushToGitHub(true);
+  else pullFromGitHub(true);
 }
 
 function viewAdmin() {
@@ -1246,18 +1428,17 @@ function viewAdmin() {
     </div>
   </div>
 
-  <!-- GitHub Live Auto-Update সেটিংস -->
   <div class="card">
-    <h3>🌐 GitHub Live Update সেটআপ (সবার কাছে অটো আপডেটের জন্য)</h3>
+    <h3>🌐 GitHub Live Update সেটআপ</h3>
     <p class="mu">এখানে আপনার GitHub রিপোজিটরি ও টোকেন বসালে অ্যাডমিন প্যানেল থেকে যেকোনো তথ্য যোগ বা মুছলে <b>সবার মোবাইল/ওয়েবসাইটে অটো আপডেট</b> হয়ে যাবে।</p>
     <div class="grid-m">
       <div>
         <label class="mu">GitHub ইউজারনেম (Owner):</label>
-        <input id="ghOwner" value="${esc(GH.owner || target.owner)}" placeholder="যেমন: faruksarkar">
+        <input id="ghOwner" value="${esc(GH.owner || target.owner)}" placeholder="যেমন: mdfaruk6420">
       </div>
       <div>
         <label class="mu">রিপোজিটরির নাম (Repository):</label>
-        <input id="ghRepo" value="${esc(GH.repo || target.repo)}" placeholder="যেমন: rijalul-fajr">
+        <input id="ghRepo" value="${esc(GH.repo || target.repo)}" placeholder="যেমন: Rijalul-Fajar">
       </div>
       <div>
         <label class="mu">ব্রাঞ্চ (Branch):</label>
@@ -1269,7 +1450,7 @@ function viewAdmin() {
       </div>
     </div>
     <div style="margin-top:6px">
-      <label class="mu">GitHub Personal Access Token (Fine-grained / Classic — Contents: Read &amp; Write):</label>
+      <label class="mu">GitHub Personal Access Token (Contents: Read &amp; Write):</label>
       <input id="ghToken" type="password" value="${esc(GH.token)}" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx অথবা github_pat_xxxx">
     </div>
     <div class="row" style="margin-top:10px">
@@ -1277,10 +1458,8 @@ function viewAdmin() {
       <button class="btn g" onclick="pushToGitHub(true)">☁️ এখনই সার্ভারে ডেটা পাঠান</button>
       <button class="btn gold" onclick="downloadSourceCode()">⬇️ সেটিংসসহ index.html ডাউনলোড</button>
     </div>
-    <p class="mu" style="margin-top:8px">💡 <b>টিপস:</b> সেটিংস সেভ করার পর <b>"সেটিংসসহ index.html ডাউনলোড"</b> বাটনে ক্লিক করে ফাইলটি আপনার GitHub রিপোজিটরিতে আপলোড করলে নতুন ভিজিটর ও অ্যাপ ব্যবহারকারীরাও সরাসরি লাইভ আপডেট দেখতে পাবেন।</p>
   </div>
 
-  <!-- অ্যাডমিন পাসওয়ার্ড পরিবর্তন -->
   <div class="card">
     <h3>🔑 অ্যাডমিন পাসওয়ার্ড পরিবর্তন</h3>
     <div class="grid-m">
@@ -1320,7 +1499,6 @@ function viewAdmin() {
   </div>`;
 }
 
-// CRUD অপারেশনসমূহ
 function saveMosque(m) {
   if (!admin) return;
   S.mosques[m] = {
@@ -1457,9 +1635,12 @@ function importJson() {
 }
 
 function render() {
-  renderNav();
+  renderHeader();
+  renderBottomNav();
   const app = document.getElementById('app');
   if (route === 'home') app.innerHTML = viewHome();
+  else if (route === 'mosques') app.innerHTML = viewMosquesList();
+  else if (route === 'attendance') app.innerHTML = viewAttendance();
   else if (mids.includes(route)) app.innerHTML = viewMosque(route);
   else if (route.startsWith('u-')) app.innerHTML = viewProfile(route.slice(2));
   else if (route === 'awards') app.innerHTML = viewAwards();
