@@ -283,6 +283,13 @@
   "imamSharedPin": "0420",
   "activityLogs": [
     {
+      "id": "log_mxgf3bgj_ovfe",
+      "actor": "সুপার অ্যাডমিন",
+      "role": "super",
+      "text": "চৈনপুর পূর্বপাড়া জামে মসজিদ-এর 2 জনকে দিন ১ (জোহর) একসাথে উপস্থিত দিয়েছেন",
+      "time": "৯/১২/২০২৬, ১১:৪৩:৫৫ PM"
+    },
+    {
       "id": "log_mxgf37oe_kaag",
       "actor": "সুপার অ্যাডমিন",
       "role": "super",
@@ -418,5 +425,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-09T17:43:50.840Z"
+  "updatedAt": "2026-12-09T17:43:55.742Z"
 }
