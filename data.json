@@ -235,6 +235,12 @@
         "1": "-----"
       },
       "note": ""
+    },
+    "umxg3rugg": {
+      "d": {
+        "1": "-J---"
+      },
+      "note": ""
     }
   },
   "awards": {
@@ -264,6 +270,13 @@
   },
   "imamSharedPin": "0420",
   "activityLogs": [
+    {
+      "id": "log_mxgf0j6z_zg6m",
+      "actor": "সুপার অ্যাডমিন",
+      "role": "super",
+      "text": "মোঃ আব্দুর রহমান-এর দিন ১ (জোহর) হাজিরা আপডেট করেছেন",
+      "time": "৯/১২/২০২৬, ১১:৪১:৪৫ PM"
+    },
     {
       "id": "log_mxgeyz14_rftz",
       "actor": "সুপার অ্যাডমিন",
@@ -316,5 +329,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-09T17:41:12.760Z"
+  "updatedAt": "2026-12-09T17:41:45.798Z"
 }
