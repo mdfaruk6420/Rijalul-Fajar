@@ -283,6 +283,13 @@
   "imamSharedPin": "0420",
   "activityLogs": [
     {
+      "id": "log_mxgfb80p_16m2",
+      "actor": "সুপার অ্যাডমিন",
+      "role": "super",
+      "text": "জোহর ওয়াক্তের সময় 12:45 করেছেন",
+      "time": "৯/১২/২০২৬, ১১:৫০:০৩ PM"
+    },
+    {
       "id": "log_mxgfb1pz_0n41",
       "actor": "সুপার অ্যাডমিন",
       "role": "super",
@@ -429,7 +436,7 @@
     "soundEnabled": true,
     "times": {
       "fajr": "05:30",
-      "dhuhr": "12:15",
+      "dhuhr": "12:45",
       "asr": "15:45",
       "maghrib": "17:15",
       "isha": "19:30"
@@ -439,5 +446,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-09T17:49:56.382Z"
+  "updatedAt": "2026-12-09T17:50:04.544Z"
 }
