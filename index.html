@@ -23,27 +23,56 @@
   --soft:#f7f9fc;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:'Hind Siliguri',sans-serif;line-height:1.45;padding-bottom:74px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Hind Siliguri',sans-serif;line-height:1.45;padding-bottom:78px}
 
-/* প্রিমিয়াম ইসলামিক জ্যামিতিক হেডার */
-header{
+/* হুবহু ছবির মতো ইসলামিক মিহরাব ফ্রেম ও জ্যামিতিক ব্যাকগ্রাউন্ড হেডার */
+.hero-outer{
+  max-width:780px;
+  margin:0 auto;
   background:
-    radial-gradient(circle at 20% 20%, rgba(217,168,60,0.14) 0%, transparent 45%),
-    repeating-linear-gradient(45deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 2px, transparent 2px, transparent 10px),
-    linear-gradient(160deg, #09132e 0%, #12234b 60%, #183166 100%);
-  color:#fff;padding:14px 16px 22px;position:relative;border-bottom:3px solid var(--gold);
-  border-radius:0 0 24px 24px;box-shadow:0 8px 24px rgba(9,19,46,0.18);
+    radial-gradient(circle at 12px 12px, rgba(217,168,60,0.22) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 24px 24px, rgba(255,255,255,0.08) 1px, transparent 1px),
+    repeating-linear-gradient(45deg, rgba(217,168,60,0.07) 0px, rgba(217,168,60,0.07) 1px, transparent 1px, transparent 14px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 1px, transparent 1px, transparent 14px),
+    linear-gradient(180deg, #0b1938 0%, #10244e 100%);
+  background-size:36px 36px, 36px 36px, 20px 20px, 20px 20px, 100% 100%;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 10px 26px rgba(9,19,46,0.22);
 }
-.hdr-inner{max-width:780px;margin:0 auto}
-.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+.hero-mihrab-svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:1;
+}
+.hdr-inner{
+  position:relative;
+  z-index:2;
+  padding:14px 18px 22px;
+  color:#fff;
+}
+.top-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
 .icon-btn{
-  width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.1);
-  border:1px solid rgba(217,168,60,0.45);color:var(--gold2);display:inline-flex;
-  align-items:center;justify-content:center;cursor:pointer;font-size:16px;transition:.15s
+  width:42px;height:42px;border-radius:50%;
+  background:rgba(11,23,54,0.58);
+  border:1.5px solid rgba(217,168,60,0.65);
+  color:#e8eefc;display:inline-flex;
+  align-items:center;justify-content:center;
+  cursor:pointer;transition:.15s;flex:none
 }
-.icon-btn:hover{background:rgba(217,168,60,0.22)}
+.icon-btn:hover{background:rgba(217,168,60,0.24);transform:scale(1.04)}
+.icon-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2}
+
 .sync-pill{
-  background:rgba(255,255,255,0.09);border:1px solid rgba(217,168,60,0.4);
+  background:rgba(11,23,54,0.65);border:1px solid rgba(217,168,60,0.45);
   color:#e8eefc;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600;
   display:inline-flex;align-items:center;gap:6px
 }
@@ -51,31 +80,117 @@ header{
 .sync-dot.warn{background:#f59e0b}
 .sync-dot.err{background:#ef4444}
 
-.brand-row{display:flex;align-items:center;justify-content:center;gap:12px;margin:4px 0 14px;text-align:left}
-.logo-ar{font-family:'Reem Kufi',serif;font-size:40px;color:var(--gold);line-height:1.1;text-shadow:0 3px 10px rgba(0,0,0,.45)}
-.brand-txt h1{margin:0;font-size:25px;font-weight:700;color:#fff;line-height:1.15}
-.brand-txt small{display:block;font-size:13px;color:var(--gold2);opacity:.95}
-
-/* হিরো স্ট্যাটস ৩টি বক্স (ডোনাট চার্ট + অংশগ্রহণকারী + ৮টি মসজিদ) */
-.hero-stats{display:grid;grid-template-columns:1.15fr 1fr 0.95fr;gap:10px}
-.h-box{
-  background:rgba(255,255,255,0.08);border:1px solid rgba(217,168,60,0.38);
-  border-radius:14px;padding:10px 10px;backdrop-filter:blur(4px);display:flex;flex-direction:column;justify-content:center
+.brand-row{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  margin:8px 0 14px;
+  text-align:left;
+  cursor:pointer
 }
-.h-box-title{font-size:12px;color:#dbe4fa;margin-bottom:4px;display:flex;align-items:center;gap:4px}
-.donut-wrap{display:flex;align-items:center;gap:8px}
+.callig-svg{height:58px;width:auto;flex:none;filter:drop-shadow(0 3px 8px rgba(0,0,0,.45))}
+.brand-txt h1{
+  margin:0;
+  font-size:29px;
+  font-weight:700;
+  color:#ffffff;
+  line-height:1.12;
+  text-shadow:0 2px 8px rgba(0,0,0,.35)
+}
+.brand-txt small{
+  display:block;
+  font-size:13.5px;
+  color:#e6eefc;
+  font-weight:500;
+  margin-top:2px
+}
+
+.gold-divider{
+  height:1px;
+  background:linear-gradient(90deg, transparent 0%, rgba(217,168,60,0.75) 50%, transparent 100%);
+  margin:0 4px 14px;
+}
+
+/* নিচের ৩টি স্ট্যাটাস বক্স হুবহু ছবির মতো */
+.hero-stats{
+  display:grid;
+  grid-template-columns:1.05fr 1.02fr 0.98fr;
+  gap:10px;
+  align-items:stretch
+}
+.att-left{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:4px 2px
+}
+.att-label{
+  font-size:14.5px;
+  font-weight:600;
+  color:#f2f6ff;
+  margin-bottom:8px;
+  text-align:center
+}
+.donut-row{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px
+}
 .donut{
-  width:42px;height:42px;border-radius:50%;flex:none;
-  background:conic-gradient(var(--gold) calc(var(--p, 0) * 1%), rgba(255,255,255,0.16) 0);
+  width:52px;height:52px;border-radius:50%;flex:none;
+  background:conic-gradient(#dfa838 calc(var(--p, 0) * 1%), rgba(120,145,195,0.26) 0);
   display:flex;align-items:center;justify-content:center;position:relative
 }
 .donut::after{
-  content:'';width:28px;height:28px;border-radius:50%;background:#102046;position:absolute
+  content:'';width:34px;height:34px;border-radius:50%;background:#0e2046;position:absolute
 }
-.h-big{font-size:21px;font-weight:700;color:#fff;line-height:1.15}
-.h-sub-badge{
-  display:inline-block;background:rgba(22,156,92,0.28);border:1px solid rgba(34,197,94,0.5);
-  color:#86efac;font-size:11px;font-weight:600;padding:1px 7px;border-radius:6px;margin-top:3px;width:fit-content
+.att-pct{
+  font-size:24px;
+  font-weight:700;
+  color:#ffffff;
+  line-height:1
+}
+
+.h-stat-card{
+  background:rgba(255,255,255,0.055);
+  border:1px solid rgba(255,255,255,0.16);
+  border-radius:14px;
+  padding:10px 10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  backdrop-filter:blur(3px)
+}
+.h-stat-ico{
+  width:24px;height:24px;margin-bottom:4px;color:var(--gold);display:flex;align-items:center;justify-content:center
+}
+.h-stat-ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9}
+.h-stat-title{
+  font-size:12.5px;
+  color:#dce6fc;
+  line-height:1.25;
+  margin-bottom:4px
+}
+.h-stat-val{
+  font-size:19px;
+  font-weight:700;
+  color:#ffffff;
+  line-height:1.2
+}
+.h-plus-badge{
+  display:inline-block;
+  margin-top:5px;
+  background:#185a4a;
+  color:#7cf0be;
+  font-size:12px;
+  font-weight:700;
+  padding:1px 8px;
+  border-radius:5px;
+  line-height:1.35
 }
 
 main{max-width:780px;margin:0 auto;padding:14px}
@@ -165,7 +280,7 @@ th{background:var(--pr2);color:#fff;font-weight:600;white-space:nowrap}
 .rep-table th{background:#0b1f66 !important;color:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .rep-table th,.rep-table td{border:1px solid #333 !important;color:#000}
 
-/* বটম নেভিগেশন বার (মোবাইল অ্যাপ স্টাইল) */
+/* বটম নেভিগেশন বার */
 .bottom-nav{
   position:fixed;bottom:0;left:0;right:0;background:#ffffff;border-top:1px solid var(--bd);
   display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom));
@@ -182,9 +297,16 @@ th{background:var(--pr2);color:#fff;font-weight:600;white-space:nowrap}
 footer{text-align:center;padding:14px;color:var(--mu);font-size:13px}
 .credit{font-size:15px;font-weight:700;color:var(--pr)}
 
+@media (max-width:480px){
+  .brand-txt h1{font-size:25px}
+  .callig-svg{height:52px}
+  .att-pct{font-size:21px}
+  .h-stat-val{font-size:17px}
+}
+
 @media print{
   .bottom-nav,.noprint{display:none!important}
-  header{background:#0b1f66!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;border-radius:0}
+  .hero-outer{background:#0b1f66!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{background:#fff;color:#000;padding-bottom:0}
   main{max-width:100%;padding:0}
   .card,.rep-box{box-shadow:none;border:1px solid #333;break-inside:avoid}
@@ -602,7 +724,6 @@ function renderHeader() {
   const totalMembers = allIds.length;
   const d = todayD();
 
-  // আজকের ফজর উপস্থিতি ও নতুন যোগ হিসেব
   let todayFajrPresent = 0;
   allIds.forEach(id => {
     const c = getDayStr(id, d)[0];
@@ -612,39 +733,70 @@ function renderHeader() {
   const cls = syncState === 'ok' ? '' : syncState === 'warn' ? 'warn' : 'err';
 
   document.getElementById('hdr').innerHTML = `
-  <div class="hdr-inner">
-    <div class="top-bar noprint">
-      <button class="icon-btn" onclick="syncNow()" title="সার্ভার থেকে সর্বশেষ ডেটা রিফ্রেশ করুন">🔔</button>
-      <span class="sync-pill" id="syncPill"><span class="sync-dot ${cls}"></span>${esc(syncLabel)}</span>
-      <button class="icon-btn" onclick="go(admin?'admin':'login')" title="${admin ? 'অ্যাডমিন প্যানেল' : 'অ্যাডমিন লগইন'}">👤</button>
-    </div>
+  <div class="hero-outer">
+    <!-- ছবির মতো সোনালি ইসলামিক মিহরাব/আর্চ ফ্রেম -->
+    <svg class="hero-mihrab-svg" viewBox="0 0 600 320" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M 0 112 Q 36 112 46 82 Q 56 44 102 44 Q 148 44 166 18 Q 186 -8 300 -8 Q 414 -8 434 18 Q 452 44 498 44 Q 544 44 554 82 Q 564 112 600 112 L 600 320 L 0 320 Z"
+            fill="none" stroke="#d9a83c" stroke-width="2.4" opacity="0.88"/>
+      <path d="M 0 119 Q 41 119 52 87 Q 62 52 105 52 Q 152 52 172 24 Q 192 0 300 0 Q 408 0 428 24 Q 448 52 495 52 Q 538 52 548 87 Q 559 119 600 119"
+            fill="none" stroke="rgba(244,207,115,0.42)" stroke-width="1.2"/>
+    </svg>
 
-    <div class="brand-row" onclick="go('home')" style="cursor:pointer">
-      <div class="logo-ar">رِجَالُ الْفَجْر</div>
-      <div class="brand-txt">
-        <h1>রিজালুল ফজর</h1>
-        <small>ফজর নামাজ ট্র্যাকার ও মনিটরিং ড্যাশবোর্ড</small>
+    <div class="hdr-inner">
+      <div class="top-bar noprint">
+        <button class="icon-btn" onclick="syncNow()" title="সার্ভার থেকে সর্বশেষ ডেটা রিফ্রেশ করুন">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </button>
+
+        <span class="sync-pill" id="syncPill"><span class="sync-dot ${cls}"></span>${esc(syncLabel)}</span>
+
+        <button class="icon-btn" onclick="go(admin?'admin':'login')" title="${admin ? 'অ্যাডমিন প্যানেল' : 'অ্যাডমিন লগইন'}">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5.5 19.5c1.5-3.2 4-4.7 6.5-4.7s5 1.5 6.5 4.7"/><circle cx="12" cy="12" r="10"/></svg>
+        </button>
       </div>
-    </div>
 
-    <div class="hero-stats">
-      <div class="h-box">
-        <div class="h-box-title">আজকের উপস্থিতি</div>
-        <div class="donut-wrap">
-          <div class="donut" style="--p:${todayPct}"></div>
-          <div class="h-big">${bn(todayPct)}%</div>
+      <div class="brand-row" onclick="go('home')">
+        <!-- ছবির মতো আরবি ক্যালিগ্রাফি + চাঁদ-তারা লোগো -->
+        <svg class="callig-svg" viewBox="0 0 130 90" aria-hidden="true">
+          <path d="M74 6c-3 4-2 9 2 11 4 2 8-1 9-5-2 2-5 2-7 0-2-2-2-5 1-7-2 0-4 0-5 1z" fill="#e5b84b"/>
+          <circle cx="84" cy="13" r="1.7" fill="#e5b84b"/>
+          <text x="64" y="54" text-anchor="middle" fill="#e5b84b" font-family="'Reem Kufi', serif" font-size="38" font-weight="700">رِجَالُ</text>
+          <text x="54" y="82" text-anchor="middle" fill="#e5b84b" font-family="'Reem Kufi', serif" font-size="34" font-weight="700">الْفَجْر</text>
+        </svg>
+
+        <div class="brand-txt">
+          <h1>রিজালুল ফজর</h1>
+          <small>ফজর নামাজ ট্র্যাকার ও মনিটরিং ড্যাশবোর্ড</small>
         </div>
       </div>
 
-      <div class="h-box">
-        <div class="h-box-title">👥 মোট অংশগ্রহণকারী</div>
-        <div class="h-big">${bn(totalMembers)} জন</div>
-        <span class="h-sub-badge">+${bn(todayFajrPresent)} আজ</span>
-      </div>
+      <div class="gold-divider"></div>
 
-      <div class="h-box">
-        <div class="h-box-title">🕌 নিবন্ধিত মসজিদ</div>
-        <div class="h-big">৮টি মসজিদ</div>
+      <div class="hero-stats">
+        <div class="att-left">
+          <div class="att-label">আজকের উপস্থিতি</div>
+          <div class="donut-row">
+            <div class="donut" style="--p:${todayPct}"></div>
+            <div class="att-pct">${bn(todayPct)}%</div>
+          </div>
+        </div>
+
+        <div class="h-stat-card">
+          <div class="h-stat-ico">
+            <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="h-stat-title">মোট অংশগ্রহণকারী</div>
+          <div class="h-stat-val">${bn(totalMembers)} জন</div>
+          <span class="h-plus-badge">+${bn(todayFajrPresent)} আজ</span>
+        </div>
+
+        <div class="h-stat-card">
+          <div class="h-stat-ico">
+            <svg viewBox="0 0 24 24"><path d="M12 2L9.5 5.5C8 7.5 7 9 7 11h10c0-2-1-3.5-2.5-5.5L12 2z"/><rect x="4" y="11" width="16" height="10" rx="1"/><path d="M10 21v-5a2 2 0 0 1 4 0v5"/><circle cx="12" cy="1.5" r="1"/></svg>
+          </div>
+          <div class="h-stat-title">নিবন্ধিত মসজিদ</div>
+          <div class="h-stat-val">৮টি মসজিদ</div>
+        </div>
       </div>
     </div>
   </div>`;
