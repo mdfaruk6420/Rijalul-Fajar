@@ -202,6 +202,16 @@
       "house": "",
       "phone": "",
       "fb": ""
+    },
+    "mmxgrqjl4riv": {
+      "mosque": "m1",
+      "name": "Ksbhbb",
+      "father": "Hskknx",
+      "house": "",
+      "phone": "",
+      "student": true,
+      "fb": "",
+      "photo": ""
     }
   },
   "att": {
@@ -253,6 +263,10 @@
         "1": "-----"
       },
       "note": ""
+    },
+    "mmxgrqjl4riv": {
+      "d": {},
+      "note": ""
     }
   },
   "awards": {
@@ -282,6 +296,13 @@
   },
   "imamSharedPin": "0420",
   "activityLogs": [
+    {
+      "id": "log_mxgrqjl5_sztl",
+      "actor": "সুপার অ্যাডমিন",
+      "role": "super",
+      "text": "নতুন মুসল্লি যোগ করেছেন: Ksbhbb (চৈনপুর পূর্বপাড়া জামে মসজিদ)",
+      "time": "১০/১২/২০২৬, ৫:৩৭:৫৪ AM"
+    },
     {
       "id": "log_mxgfb80p_16m2",
       "actor": "সুপার অ্যাডমিন",
@@ -425,11 +446,11 @@
   ],
   "footerBanner": {
     "enabled": true,
-    "showAddress": true,
     "badgeText": "আইটি সার্ভিস সৌজন্যে:",
     "tagline": "রাসূল (সাঃ) এর পথের অনুসারী",
     "orgTitle": "সিরাতুন নূর সংগঠন",
-    "address": "চৈনপুর, টনকী-৩৫৪২, বাঙ্গরা, কুমিল্লা।"
+    "address": "চৈনপুর, টনকী-৩৫৪২, বাঙ্গরা, কুমিল্লা।",
+    "showAddress": true
   },
   "waqtReminder": {
     "enabled": true,
@@ -446,5 +467,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-09T17:50:04.544Z"
+  "updatedAt": "2026-12-09T23:37:55.516Z"
 }
