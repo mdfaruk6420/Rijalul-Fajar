@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="bn">
-<head>
+<html lang="bn"><head>
 <meta charset="utf-8">
 <title>রিজালুল ফজর — ৪০ দিনের সালাত ট্র্যাকার</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&amp;family=Reem+Kufi:wght@700&amp;display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f2f4f8;
@@ -25,7 +24,6 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:'Hind Siliguri',sans-serif;line-height:1.45;padding-bottom:78px}
 
-/* হুবহু ছবির মতো ইসলামিক মিহরাব ফ্রেম ও জ্যামিতিক ব্যাকগ্রাউন্ড হেডার */
 .hero-outer{
   max-width:780px;
   margin:0 auto;
@@ -112,7 +110,6 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:'Hind Siliguri',s
   margin:0 4px 14px;
 }
 
-/* নিচের ৩টি স্ট্যাটাস বক্স হুবহু ছবির মতো */
 .hero-stats{
   display:grid;
   grid-template-columns:1.05fr 1.02fr 0.98fr;
@@ -195,7 +192,6 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:'Hind Siliguri',s
 
 main{max-width:780px;margin:0 auto;padding:14px}
 
-/* অ্যাকশন বাটন রো (হাজিরা দিন + মসজিদ ভিত্তিক রিপোর্ট) */
 .action-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
 .act-btn-dark{
   background:linear-gradient(135deg,#0c193b,#172d63);color:#fff;border:1.5px solid var(--gold);
@@ -211,7 +207,6 @@ main{max-width:780px;margin:0 auto;padding:14px}
 }
 .act-btn-dark:hover,.act-btn-light:hover{transform:translateY(-1px)}
 
-/* মসজিদ ভিত্তিক আজকের হাজিরা প্রোগ্রেস কার্ড লিস্ট */
 .sec-title{font-size:17px;font-weight:700;color:var(--pr2);margin:4px 0 10px;display:flex;justify-content:space-between;align-items:center}
 .m-prog-card{
   background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;
@@ -225,7 +220,6 @@ main{max-width:780px;margin:0 auto;padding:14px}
 .prog-track{height:8px;border-radius:999px;background:#e4e9f2;overflow:hidden}
 .prog-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#1a8f58,#22b56f);transition:width .35s ease}
 
-/* সাধারণ কার্ড ও কম্পোনেন্ট */
 .card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:15px;margin-bottom:14px;box-shadow:0 3px 12px rgba(11,23,54,.04)}
 .hero-mosque{background:linear-gradient(135deg,#0b1736,#183166);color:#fff;border:1px solid rgba(217,168,60,.5)}
 h2,h3,h4{margin:.15em 0 .5em}
@@ -280,7 +274,6 @@ th{background:var(--pr2);color:#fff;font-weight:600;white-space:nowrap}
 .rep-table th{background:#0b1f66 !important;color:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .rep-table th,.rep-table td{border:1px solid #333 !important;color:#000}
 
-/* বটম নেভিগেশন বার */
 .bottom-nav{
   position:fixed;bottom:0;left:0;right:0;background:#ffffff;border-top:1px solid var(--bd);
   display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom));
@@ -326,13 +319,13 @@ footer{text-align:center;padding:14px;color:var(--mu);font-size:13px}
 
 <script>
 const DEFAULT_GH_CFG = {
-  owner: "",
-  repo: "",
-  branch: "main",
-  file: "data.json",
-  token: "",
-  encToken: "",
-  adminPinHash: ""
+  "owner": "mdfaruk6420",
+  "repo": "Rijalul-Fajar",
+  "branch": "main",
+  "file": "data.json",
+  "token": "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",
+  "encToken": "",
+  "adminPinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
 };
 
 const BN = '০১২৩৪৫৬৭৮৯';
@@ -364,17 +357,77 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
   '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
 }[c]));
 
+function normalizePin(val) {
+  return String(val ?? '')
+    .trim()
+    .replace(/[০-৯]/g, d => String(BN.indexOf(d)));
+}
+
+async function sha256Hex(text) {
+  const clean = String(text ?? '');
+  if (window.crypto && window.crypto.subtle) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(clean));
+    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  function rotr(n, x) { return (x >>> n) | (x << (32 - n)); }
+  const k = [
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ];
+  const utf8 = unescape(encodeURIComponent(clean));
+  const bytes = [];
+  for (let i = 0; i < utf8.length; i++) bytes.push(utf8.charCodeAt(i));
+  const bitLen = bytes.length * 8;
+  bytes.push(0x80);
+  while ((bytes.length % 64) !== 56) bytes.push(0);
+  for (let i = 7; i >= 0; i--) bytes.push((bitLen / Math.pow(2, i * 8)) & 0xff);
+  let [h0,h1,h2,h3,h4,h5,h6,h7] = [
+    0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19
+  ];
+  for (let i = 0; i < bytes.length; i += 64) {
+    const w = new Array(64);
+    for (let t = 0; t < 16; t++) {
+      w[t] = (bytes[i + t*4] << 24) | (bytes[i + t*4 + 1] << 16) | (bytes[i + t*4 + 2] << 8) | bytes[i + t*4 + 3];
+    }
+    for (let t = 16; t < 64; t++) {
+      const s0 = rotr(7, w[t-15]) ^ rotr(18, w[t-15]) ^ (w[t-15] >>> 3);
+      const s1 = rotr(17, w[t-2]) ^ rotr(19, w[t-2]) ^ (w[t-2] >>> 10);
+      w[t] = (w[t-16] + s0 + w[t-7] + s1) >>> 0;
+    }
+    let [a,b,c,d,e,f,g,h] = [h0,h1,h2,h3,h4,h5,h6,h7];
+    for (let t = 0; t < 64; t++) {
+      const S1 = rotr(6, e) ^ rotr(11, e) ^ rotr(25, e);
+      const ch = (e & f) ^ ((~e) & g);
+      const temp1 = (h + S1 + ch + k[t] + w[t]) >>> 0;
+      const S0 = rotr(2, a) ^ rotr(13, a) ^ rotr(22, a);
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const temp2 = (S0 + maj) >>> 0;
+      h = g; g = f; f = e; e = (d + temp1) >>> 0;
+      d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+    }
+    h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+    h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+  }
+  return [h0,h1,h2,h3,h4,h5,h6,h7].map(x => (x >>> 0).toString(16).padStart(8, '0')).join('');
+}
+
 function loadGhCfg() {
   try {
     const saved = JSON.parse(localStorage.getItem(GH_CFG_KEY) || '{}');
     return {
-      owner: saved.owner || DEFAULT_GH_CFG.owner || '',
-      repo: saved.repo || DEFAULT_GH_CFG.repo || '',
-      branch: saved.branch || DEFAULT_GH_CFG.branch || 'main',
-      file: saved.file || DEFAULT_GH_CFG.file || 'data.json',
-      token: saved.token || DEFAULT_GH_CFG.token || '',
-      encToken: saved.encToken || DEFAULT_GH_CFG.encToken || '',
-      adminPinHash: saved.adminPinHash || DEFAULT_GH_CFG.adminPinHash || ''
+      owner: (saved.owner ?? DEFAULT_GH_CFG.owner ?? '').trim(),
+      repo: (saved.repo ?? DEFAULT_GH_CFG.repo ?? '').trim(),
+      branch: (saved.branch ?? DEFAULT_GH_CFG.branch ?? 'main').trim() || 'main',
+      file: (saved.file ?? DEFAULT_GH_CFG.file ?? 'data.json').trim() || 'data.json',
+      token: (saved.token ?? DEFAULT_GH_CFG.token ?? '').trim(),
+      encToken: saved.encToken ?? DEFAULT_GH_CFG.encToken ?? '',
+      adminPinHash: (saved.adminPinHash ?? DEFAULT_GH_CFG.adminPinHash ?? '').trim()
     };
   } catch (e) {
     return { ...DEFAULT_GH_CFG };
@@ -384,8 +437,14 @@ function loadGhCfg() {
 let GH = loadGhCfg();
 
 function saveGhCfg(nextCfg) {
-  GH = { ...GH, ...nextCfg };
-  localStorage.setItem(GH_CFG_KEY, JSON.stringify(GH));
+  GH = {
+    ...GH,
+    ...nextCfg,
+    adminPinHash: nextCfg.adminPinHash !== undefined ? String(nextCfg.adminPinHash || '').trim() : GH.adminPinHash
+  };
+  try {
+    localStorage.setItem(GH_CFG_KEY, JSON.stringify(GH));
+  } catch (e) {}
 }
 
 function getRepoTarget() {
@@ -451,21 +510,34 @@ function defaultData() {
     members,
     att,
     awards,
-    set: { start: new Date().toISOString().slice(0, 10) }
+    set: {
+      start: new Date().toISOString().slice(0, 10),
+      pinHash: DEFAULT_GH_CFG.adminPinHash || ''
+    }
   };
 }
 
 let S = loadState();
 
 function loadState() {
+  const def = defaultData();
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      return { ...defaultData(), ...parsed };
+      const mergedSet = { ...def.set, ...(parsed.set || {}) };
+      if (!mergedSet.pinHash && GH.adminPinHash) mergedSet.pinHash = GH.adminPinHash;
+      return { ...def, ...parsed, set: mergedSet };
     }
   } catch (e) {}
-  return defaultData();
+  return def;
+}
+
+function getEffectivePinHash() {
+  const fromData = (S.set && S.set.pinHash) ? String(S.set.pinHash).trim() : '';
+  const fromGh = GH.adminPinHash ? String(GH.adminPinHash).trim() : '';
+  const fromDef = DEFAULT_GH_CFG.adminPinHash ? String(DEFAULT_GH_CFG.adminPinHash).trim() : '';
+  return fromData || fromGh || fromDef || '';
 }
 
 let syncState = 'ok';
@@ -512,7 +584,12 @@ async function pushToGitHub(retry = true) {
         ghSha = meta.sha || null;
       }
     }
-    const payload = JSON.stringify({ ...S, updatedAt: new Date().toISOString() }, null, 2);
+    const pinHash = getEffectivePinHash();
+    const payload = JSON.stringify({
+      ...S,
+      set: { ...(S.set || {}), pinHash },
+      updatedAt: new Date().toISOString()
+    }, null, 2);
     const body = {
       message: 'Auto update Rijalul Fajr data',
       branch: target.branch,
@@ -574,8 +651,16 @@ async function pullFromGitHub(manual = false) {
     const parsed = JSON.parse(text);
     if (parsed && parsed.mosques && parsed.members) {
       lastRemoteRaw = text;
-      S = { ...defaultData(), ...parsed };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(S));
+      const def = defaultData();
+      const mergedSet = { ...def.set, ...(S.set || {}), ...(parsed.set || {}) };
+      if (parsed.set && parsed.set.pinHash) {
+        mergedSet.pinHash = String(parsed.set.pinHash).trim();
+        saveGhCfg({ adminPinHash: mergedSet.pinHash });
+      }
+      S = { ...def, ...parsed, set: mergedSet };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(S));
+      } catch (e) {}
       setSyncStatus('ok', 'লাইভ ডেটা আপডেট হয়েছে');
       render();
       if (manual) toast('✓ সর্বশেষ ডেটা আপডেট হয়েছে');
@@ -622,6 +707,7 @@ function downloadSourceCode() {
   const scripts = cloneDoc.querySelectorAll('script');
   if (scripts.length) {
     let code = scripts[scripts.length - 1].textContent;
+    const activePinHash = getEffectivePinHash();
     const embeddedCfg = JSON.stringify({
       owner: GH.owner,
       repo: GH.repo,
@@ -629,7 +715,7 @@ function downloadSourceCode() {
       file: GH.file,
       token: GH.token,
       encToken: GH.encToken,
-      adminPinHash: GH.adminPinHash
+      adminPinHash: activePinHash
     }, null, 2);
     code = code.replace(/const DEFAULT_GH_CFG = \{[\s\S]*?\};/, 'const DEFAULT_GH_CFG = ' + embeddedCfg + ';');
     scripts[scripts.length - 1].textContent = code;
@@ -718,7 +804,6 @@ function go(nextRoute) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-/* হিরো হেডার ও ড্যাশবোর্ড সামারি রেন্ডার */
 function renderHeader() {
   const allIds = Object.keys(S.members);
   const totalMembers = allIds.length;
@@ -734,7 +819,6 @@ function renderHeader() {
 
   document.getElementById('hdr').innerHTML = `
   <div class="hero-outer">
-    <!-- ছবির মতো সোনালি ইসলামিক মিহরাব/আর্চ ফ্রেম -->
     <svg class="hero-mihrab-svg" viewBox="0 0 600 320" preserveAspectRatio="none" aria-hidden="true">
       <path d="M 0 112 Q 36 112 46 82 Q 56 44 102 44 Q 148 44 166 18 Q 186 -8 300 -8 Q 414 -8 434 18 Q 452 44 498 44 Q 544 44 554 82 Q 564 112 600 112 L 600 320 L 0 320 Z"
             fill="none" stroke="#d9a83c" stroke-width="2.4" opacity="0.88"/>
@@ -756,7 +840,6 @@ function renderHeader() {
       </div>
 
       <div class="brand-row" onclick="go('home')">
-        <!-- ছবির মতো আরবি ক্যালিগ্রাফি + চাঁদ-তারা লোগো -->
         <svg class="callig-svg" viewBox="0 0 130 90" aria-hidden="true">
           <path d="M74 6c-3 4-2 9 2 11 4 2 8-1 9-5-2 2-5 2-7 0-2-2-2-5 1-7-2 0-4 0-5 1z" fill="#e5b84b"/>
           <circle cx="84" cy="13" r="1.7" fill="#e5b84b"/>
@@ -802,7 +885,6 @@ function renderHeader() {
   </div>`;
 }
 
-/* মোবাইল অ্যাপ স্টাইল বটম নেভিগেশন বার */
 function renderBottomNav() {
   const isMosqueTab = route === 'mosques' || mids.includes(route);
   const items = [
@@ -846,7 +928,6 @@ function renderBottomNav() {
   `).join('');
 }
 
-/* হোম ড্যাশবোর্ড: একদম ছবির মতো */
 function viewHome() {
   const d = todayD();
   const mosqueCards = mids.map(m => {
@@ -885,7 +966,6 @@ function viewHome() {
   `;
 }
 
-/* ৮টি মসজিদের পূর্ণাঙ্গ তালিকা পেজ */
 function viewMosquesList() {
   return `
   <div class="card">
@@ -915,7 +995,6 @@ function viewMosquesList() {
   </div>`;
 }
 
-/* দ্রুত হাজিরা দিন পেজ (সব সদস্যের ৫ ওয়াক্ত বা ফজর হাজিরা এক ক্লিকে) */
 function viewAttendance() {
   const d = todayD();
   const list = memByMosque(attMosqueFilter);
@@ -1484,11 +1563,6 @@ function viewReport() {
   ${contentHtml}`;
 }
 
-async function sha256Hex(text) {
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
-}
-
 function viewLogin() {
   return `
   <div class="card" style="max-width:440px;margin:16px auto;text-align:center">
@@ -1502,18 +1576,19 @@ function viewLogin() {
 }
 
 async function doLogin() {
-  const raw = (document.getElementById('pinIn')?.value || '').trim().replace(/[০-৯]/g, d => BN.indexOf(d));
+  const raw = normalizePin(document.getElementById('pinIn')?.value || '');
   if (!raw) return toast('✗ পাসওয়ার্ড লিখুন');
+  const expectedHash = getEffectivePinHash();
   let valid = false;
-  if (GH.adminPinHash) {
+  if (expectedHash) {
     const h = await sha256Hex(raw);
-    valid = (h === GH.adminPinHash);
+    valid = (h === expectedHash);
   } else {
     valid = (raw === DEFAULT_PIN);
   }
   if (valid) {
     admin = true;
-    sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
+    try { sessionStorage.setItem(ADMIN_SESSION_KEY, '1'); } catch (e) {}
     go('admin');
     toast('✓ অ্যাডমিন লগইন সফল হয়েছে');
   } else {
@@ -1523,25 +1598,27 @@ async function doLogin() {
 
 async function changeAdminPassword() {
   if (!admin) return;
-  const oldPass = (document.getElementById('oldPass')?.value || '').trim().replace(/[০-৯]/g, d => BN.indexOf(d));
-  const newPass = (document.getElementById('newPass')?.value || '').trim().replace(/[০-৯]/g, d => BN.indexOf(d));
-  const confirmPass = (document.getElementById('confirmPass')?.value || '').trim().replace(/[০-৯]/g, d => BN.indexOf(d));
+  const oldPass = normalizePin(document.getElementById('oldPass')?.value || '');
+  const newPass = normalizePin(document.getElementById('newPass')?.value || '');
+  const confirmPass = normalizePin(document.getElementById('confirmPass')?.value || '');
 
   if (!newPass || newPass.length < 4) return toast('✗ নতুন পাসওয়ার্ড কমপক্ষে ৪ অক্ষরের হতে হবে');
   if (newPass !== confirmPass) return toast('✗ নতুন পাসওয়ার্ড দুটির মিল নেই');
 
+  const expectedHash = getEffectivePinHash();
   let oldOk = false;
-  if (GH.adminPinHash) {
-    oldOk = (await sha256Hex(oldPass)) === GH.adminPinHash;
+  if (expectedHash) {
+    oldOk = (await sha256Hex(oldPass)) === expectedHash;
   } else {
     oldOk = (oldPass === DEFAULT_PIN);
   }
   if (!oldOk) return toast('✗ বর্তমান পাসওয়ার্ড সঠিক নয়');
 
   const newHash = await sha256Hex(newPass);
+  DEFAULT_GH_CFG.adminPinHash = newHash;
   saveGhCfg({ adminPinHash: newHash });
-  toast('✓ অ্যাডমিন পাসওয়ার্ড পরিবর্তিত হয়েছে! স্থায়ী করতে HTML কোড ডাউনলোড করে আপলোড করুন।');
-  render();
+  S.set = { ...(S.set || {}), pinHash: newHash };
+  saveState('✓ পাসওয়ার্ড আপডেট হয়েছে ও সব ডিভাইসে সিঙ্ক হচ্ছে');
 }
 
 function saveGitHubSettings() {
@@ -1806,5 +1883,4 @@ render();
 pullFromGitHub(false);
 setInterval(() => pullFromGitHub(false), 30000);
 </script>
-</body>
-</html>
+</body></html>
