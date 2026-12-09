@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="bn"><head>
+<html lang="bn">
+<head>
 <meta charset="utf-8">
 <title>রিজালুল ফজর — ৪০ দিনের সালাত ট্র্যাকার</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -22,7 +23,7 @@
   --soft:#f7f9fc;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:'Hind Siliguri',sans-serif;line-height:1.45;padding-bottom:78px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Hind Siliguri',sans-serif;line-height:1.45;padding-bottom:84px}
 
 .hero-outer{
   max-width:780px;
@@ -274,16 +275,26 @@ th{background:var(--pr2);color:#fff;font-weight:600;white-space:nowrap}
 .rep-table th{background:#0b1f66 !important;color:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .rep-table th,.rep-table td{border:1px solid #333 !important;color:#000}
 
+.nasihat-img{
+  width:100%;max-height:360px;object-fit:contain;border-radius:12px;
+  border:1px solid var(--bd);background:var(--soft);margin-top:8px
+}
+.doc-chip{
+  display:inline-flex;align-items:center;gap:8px;background:var(--soft);
+  border:1px solid var(--bd);border-radius:10px;padding:8px 12px;margin-top:8px;
+  font-size:13.5px;font-weight:600;color:var(--pr2)
+}
+
 .bottom-nav{
   position:fixed;bottom:0;left:0;right:0;background:#ffffff;border-top:1px solid var(--bd);
-  display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+  display:grid;grid-template-columns:repeat(6,1fr);padding:6px 2px calc(6px + env(safe-area-inset-bottom));
   z-index:30;box-shadow:0 -4px 16px rgba(11,23,54,0.08)
 }
 .b-item{
-  background:none;border:0;font:inherit;font-size:11.5px;font-weight:600;color:var(--mu);
+  background:none;border:0;font:inherit;font-size:11px;font-weight:600;color:var(--mu);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:2px 0
 }
-.b-item svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2}
+.b-item svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2}
 .b-item.on{color:var(--gold);font-weight:700}
 .b-item.on span{color:var(--pr2)}
 
@@ -295,6 +306,7 @@ footer{text-align:center;padding:14px;color:var(--mu);font-size:13px}
   .callig-svg{height:52px}
   .att-pct{font-size:21px}
   .h-stat-val{font-size:17px}
+  .b-item{font-size:10.5px}
 }
 
 @media print{
@@ -333,9 +345,10 @@ const bn = n => String(n).replace(/\d/g, d => BN[d]);
 const PR = ['ফজর', 'যোহর', 'আসর', 'মাগরিব', 'এশা'];
 const mids = ['m1','m2','m3','m4','m5','m6','m7','m8'];
 const days40 = Array.from({length: 40}, (_, i) => i + 1);
-const STORAGE_KEY = 'rijalul_fajr_v4_data';
+const STORAGE_KEY = 'rijalul_fajr_v5_verified_data';
+const LEGACY_KEYS = ['rijalul_fajr_v4_data', 'rijalul_fajr_v3_data', 'rijalul_fajr_v2_data'];
 const GH_CFG_KEY = 'rijalul_fajr_gh_cfg_v1';
-const ADMIN_SESSION_KEY = 'rijalul_fajr_admin_ok';
+const ADMIN_SESSION_KEY = 'rijalul_fajr_admin_ok_v1';
 const DEFAULT_PIN = '123456';
 
 let route = 'home';
@@ -347,6 +360,9 @@ let repDay = 1;
 let repWeek = 1;
 let repMonth = 1;
 let attMosqueFilter = 'm1';
+
+let draftNasihatPhoto = '';
+let draftNasihatDoc = null;
 
 let ghSha = null;
 let ghDirty = false;
@@ -462,47 +478,195 @@ function getRepoTarget() {
 
 function defaultData() {
   const mosques = {
-    m1: { name: 'চৈনপুর পূর্বপাড়া জামে মসজিদ', imam: 'ক্বারী আব্দুল হাকিম', phone: '' },
-    m2: { name: 'চৈনপুর কেন্দ্রীয় বড় জামে মসজিদ', imam: 'হযরত মাওলানা মুফতী শামসুল হক আরেফী', phone: '01861688497' },
-    m3: { name: 'চৈনপুর পশ্চিমপাড়া জামে মসজিদ', imam: 'মাওলানা ক্বারী জয়নাল আবেদীন সাহেব', phone: '01743449041' },
-    m4: { name: 'চৈনপুর উত্তরপাড়া জামে মসজিদ', imam: 'মুফতি মুহাম্মদ আব্দুর রাজ্জাক মাহমুদী', phone: '01818918488' },
-    m5: { name: 'চৈনপুর দক্ষিণপাড়া জামে মসজিদ', imam: 'হাফেজ মো: তোফাজ্জল হোসেন', phone: '01309294595' },
-    m6: { name: 'চৈনপুর ভূইয়াবাড়ি জামে মসজিদ', imam: '', phone: '' },
-    m7: { name: 'চৈনপুর খিলপাড়া (আদর্শগ্রাম) জামে মসজিদ', imam: 'হাফেজ মাওলানা অলি উল্লাহ', phone: '' },
-    m8: { name: 'চৈনপুর রহমানিয়া খানকাহ্ শরীফ', imam: 'ডা. আনোয়ার হোসেন', phone: '' }
+    m1: {
+      name: 'চৈনপুর পূর্বপাড়া জামে মসজিদ',
+      imam: 'ক্বারী আব্দুল হাকিম',
+      phone: '01954173804',
+      imamPhoto: ''
+    },
+    m2: {
+      name: 'চৈনপুর কেন্দ্রীয় বড় জামে মসজিদ',
+      imam: 'হযরত মাওলানা মুফতী শামসুল হক আরেফী',
+      phone: '01861688497',
+      imamPhoto: ''
+    },
+    m3: {
+      name: 'চৈনপুর পশ্চিমপাড়া জামে মসজিদ',
+      imam: 'মাওলানা ক্বারী জয়নাল আবেদীন সাহেব',
+      phone: '01743449041',
+      imamPhoto: ''
+    },
+    m4: {
+      name: 'চৈনপুর উত্তরপাড়া জামে মসজিদ',
+      imam: 'মুফতি মুহাম্মদ আব্দুর রাজ্জাক মাহমুদী',
+      phone: '01818918488',
+      imamPhoto: ''
+    },
+    m5: {
+      name: 'চৈনপুর দক্ষিণপাড়া জামে মসজিদ',
+      imam: 'হাফেজ মো: তোফাজ্জল হোসেন',
+      phone: '01309294595',
+      imamPhoto: ''
+    },
+    m6: {
+      name: 'চৈনপুর ভূইয়াবাড়ি জামে মসজিদ',
+      imam: 'ক্বারী মাওলানা মুহাম্মদ হুমায়ুন কবীর',
+      phone: '01605970284',
+      imamPhoto: ''
+    },
+    m7: {
+      name: 'চৈনপুর খিলপাড়া (আদর্শগ্রাম) জামে মসজিদ',
+      imam: 'হাফেজ মাওলানা অলি উল্লাহ',
+      phone: '',
+      imamPhoto: ''
+    },
+    m8: {
+      name: 'চৈনপুর রহমানিয়া খানকাহ্ শরীফ',
+      imam: 'ডা. আনোয়ার হোসেন',
+      phone: '',
+      imamPhoto: ''
+    }
   };
 
-  const sampleNames = [
-    ['u1','m1','মোহাম্মদ সাকিবুল হাসান','আব্দুর রহমান','খলিফা বাড়ি','01812-220011',true,'https://facebook.com'],
-    ['u2','m1','তানভীর আহমেদ','মোঃ শাহজাহান','মোল্লা বাড়ি','01812-220012',false,'https://facebook.com'],
-    ['u3','m2','মেহেদী হাসান','আবুল কালাম','পূর্বপাড়া ভূঁইয়া বাড়ি','01812-220013',true,''],
-    ['u4','m3','আরিফুল ইসলাম','নজরুল ইসলাম','পশ্চিমপাড়া সরকার বাড়ি','01812-220014',false,''],
-    ['u5','m3','মাহমুদুল হাসান','আব্দুল কাদের','পশ্চিমপাড়া','01812-220020',true,''],
-    ['u6','m3','সাইফুল ইসলাম','মোঃ হানিফ','পশ্চিমপাড়া','01812-220021',false,''],
-    ['u7','m3','নাজমুল হুদা','আব্দুল মতিন','পশ্চিমপাড়া','01812-220022',true,''],
-    ['u8','m4','নাইমুল ইসলাম','দেওয়ান আলী','উত্তরপাড়া কাজী বাড়ি','01812-220015',true,''],
-    ['u9','m5','জাহিদুল ইসলাম','মোঃ হানিফ','দক্ষিণপাড়া মিয়া বাড়ি','01812-220016',true,''],
-    ['u10','m6','ফাহিম শাহরিয়ার','মোঃ ফারুক সরকার','খলিফা বাড়ি','01812-220017',true,'https://facebook.com'],
-    ['u11','m7','রাশেদুল করিম','আব্দুল মতিন','খিলপাড়া','01812-220018',false,''],
-    ['u12','m8','সাজ্জাদ হোসেন','মোঃ ইব্রাহিম','রহমানিয়া পাড়া','01812-220019',true,'']
-  ];
-
-  const members = {};
-  const att = {};
-  sampleNames.forEach(([id, mosque, name, father, house, phone, student, fb], idx) => {
-    members[id] = { mosque, name, father, house, phone, student, fb, photo: '' };
-    const d = {};
-    for (let day = 1; day <= 10; day++) {
-      if (idx % 3 === 0) d[day] = 'JJJJJ';
-      else if (idx % 3 === 1) d[day] = day % 2 === 0 ? 'JJJJA' : 'AJJJA';
-      else d[day] = day % 3 === 0 ? 'MJJAA' : '-----';
+  const members = {
+    'm1775810142848': {
+      mosque: 'm1',
+      name: 'আব্দুল্লাহ',
+      father: 'আবু তাহের',
+      house: 'মন্ডল বাড়ী',
+      phone: '01815487791',
+      student: true,
+      fb: '',
+      photo: ''
+    },
+    'm1775810200315': {
+      mosque: 'm1',
+      name: 'মোঃ আরফিন',
+      father: 'আঃ সালাম',
+      house: 'বেপারী বাড়ী',
+      phone: '01841450209',
+      student: true,
+      fb: '',
+      photo: ''
+    },
+    'm1775810248292': {
+      mosque: 'm1',
+      name: 'মোঃ সাব্বির হোসাইন',
+      father: 'মোঃ কবির হোসেন',
+      house: 'মোল্লা বাড়ী',
+      phone: '01857452146',
+      student: true,
+      fb: '',
+      photo: ''
+    },
+    'm1775810297585': {
+      mosque: 'm1',
+      name: 'সরফরাজ আহমেদ রাফি',
+      father: 'মোঃ বিল্লাল হোসেন',
+      house: 'মোল্লা বাড়ী',
+      phone: '01847709225',
+      student: true,
+      fb: '',
+      photo: ''
+    },
+    'm1775810356888': {
+      mosque: 'm1',
+      name: 'আমির হামজা',
+      father: 'শহিদ মিয়া',
+      house: 'আহম্মদ বাড়ী',
+      phone: '01845661471',
+      student: true,
+      fb: '',
+      photo: ''
+    },
+    'm1775810402926': {
+      mosque: 'm1',
+      name: 'মোঃ রবিউল সামি',
+      father: 'রফিক মিয়া',
+      house: 'আহম্মদ বাড়ী',
+      phone: '01845661471',
+      student: true,
+      fb: '',
+      photo: ''
+    },
+    'm1775810457463': {
+      mosque: 'm1',
+      name: 'মোঃ মিলহাদ হাসান তামিম',
+      father: 'রফিক মিয়া',
+      house: 'আহম্মদ বাড়ী',
+      phone: '01845661471',
+      student: true,
+      fb: '',
+      photo: ''
+    },
+    'm1775810540905': {
+      mosque: 'm1',
+      name: 'ইমরান মিয়া',
+      father: 'রফিক মিয়া',
+      house: 'আহম্মদ বাড়ী',
+      phone: '01845661471',
+      student: false,
+      fb: '',
+      photo: ''
+    },
+    'm1775810583254': {
+      mosque: 'm1',
+      name: 'মোঃ ইয়ামিন',
+      father: 'কামাল হোসেন',
+      house: 'আহম্মদ বাড়ী',
+      phone: '01869191182',
+      student: true,
+      fb: '',
+      photo: ''
+    },
+    'm1775810631954': {
+      mosque: 'm1',
+      name: 'মোঃ হোসাইন',
+      father: 'জামাল হোসেন',
+      house: 'আহম্মদ বাড়ী',
+      phone: '01887303639',
+      student: true,
+      fb: '',
+      photo: ''
+    },
+    'm1775810687570': {
+      mosque: 'm1',
+      name: 'মোঃ সিয়াম',
+      father: 'মোঃ জাহাঙ্গীর আলম',
+      house: 'আহম্মদ বাড়ী',
+      phone: '01863421862',
+      student: true,
+      fb: '',
+      photo: ''
+    },
+    'm1775810772521': {
+      mosque: 'm1',
+      name: 'মোঃ আব্দুর রহমান',
+      father: 'মোঃ শাহীন মোল্লা',
+      house: 'মোল্লা বাড়ী',
+      phone: '01875182297',
+      student: true,
+      fb: '',
+      photo: ''
     }
-    att[id] = { d, note: idx === 0 ? 'নিয়মিত প্রথম কাতারে' : '' };
+  };
+
+  const att = {};
+  Object.keys(members).forEach(id => {
+    att[id] = { d: {}, note: '' };
   });
 
-  const awards = {
-    w1: { member: 'u1', title: 'সেরা ফজর জামাত আদায়কারী (১ম সপ্তাহ)', date: '2026-12-01', note: 'টানা জামাতে উপস্থিতি' },
-    w2: { member: 'u10', title: 'উদীয়মান তরুণ মুসল্লি সম্মাননা', date: '2026-12-05', note: 'পাঁচ ওয়াক্ত জামাতে অগ্রগামী' }
+  const awards = {};
+  const nasihat = {
+    n1: {
+      author: 'হযরত মাওলানা মুফতী শামসুল হক আরেফী',
+      role: 'ইমাম ও খতিব, চৈনপুর কেন্দ্রীয় বড় জামে মসজিদ',
+      title: 'ফজরের জামাতের বরকত ও ৪০ দিনের নিয়মিত আমল',
+      body: 'ফজরের সালাত জামাতে আদায় করা মুমিনের ঈমানি দৃঢ়তা ও সারাদিনের বরকতের মাধ্যম। আসুন আমরা সবাই নিয়মিত ফজরের জামাতে শরিক হওয়ার দৃঢ় সংকল্প করি।',
+      date: '2026-12-09',
+      photo: '',
+      doc: null
+    }
   };
 
   return {
@@ -510,6 +674,7 @@ function defaultData() {
     members,
     att,
     awards,
+    nasihat,
     set: {
       start: new Date().toISOString().slice(0, 10),
       pinHash: DEFAULT_GH_CFG.adminPinHash || ''
@@ -517,21 +682,39 @@ function defaultData() {
   };
 }
 
-let S = loadState();
+function purgeLegacyLocalStorage() {
+  try {
+    LEGACY_KEYS.forEach(k => localStorage.removeItem(k));
+  } catch (e) {}
+}
 
 function loadState() {
+  purgeLegacyLocalStorage();
   const def = defaultData();
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      const mergedSet = { ...def.set, ...(parsed.set || {}) };
-      if (!mergedSet.pinHash && GH.adminPinHash) mergedSet.pinHash = GH.adminPinHash;
-      return { ...def, ...parsed, set: mergedSet };
+      if (parsed && parsed.members && parsed.mosques) {
+        const mergedSet = { ...def.set, ...(parsed.set || {}) };
+        if (!mergedSet.pinHash && GH.adminPinHash) mergedSet.pinHash = GH.adminPinHash;
+        return {
+          ...def,
+          ...parsed,
+          mosques: { ...def.mosques, ...(parsed.mosques || {}) },
+          members: parsed.members,
+          att: parsed.att || def.att,
+          awards: parsed.awards || def.awards,
+          nasihat: parsed.nasihat || def.nasihat,
+          set: mergedSet
+        };
+      }
     }
   } catch (e) {}
   return def;
 }
+
+let S = loadState();
 
 function getEffectivePinHash() {
   const fromData = (S.set && S.set.pinHash) ? String(S.set.pinHash).trim() : '';
@@ -633,9 +816,9 @@ async function pullFromGitHub(manual = false) {
         },
         cache: 'no-store'
       });
-      if (!res.ok) return;
-      text = await res.text();
-    } else {
+      if (res.ok) text = await res.text();
+    }
+    if (!text) {
       const rawUrl = `https://raw.githubusercontent.com/${target.owner}/${target.repo}/${target.branch}/${target.file}?t=${ts}`;
       const res = await fetch(rawUrl, { cache: 'no-store' });
       if (!res.ok) return;
@@ -657,7 +840,16 @@ async function pullFromGitHub(manual = false) {
         mergedSet.pinHash = String(parsed.set.pinHash).trim();
         saveGhCfg({ adminPinHash: mergedSet.pinHash });
       }
-      S = { ...def, ...parsed, set: mergedSet };
+      S = {
+        ...def,
+        ...parsed,
+        mosques: { ...def.mosques, ...(parsed.mosques || {}) },
+        members: parsed.members,
+        att: parsed.att || {},
+        awards: parsed.awards || {},
+        nasihat: parsed.nasihat || def.nasihat,
+        set: mergedSet
+      };
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(S));
       } catch (e) {}
@@ -677,7 +869,7 @@ function saveState(msg) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(S));
     if (msg) toast(msg);
   } catch (e) {
-    toast('✗ লোকাল সংরক্ষণে সমস্যা হয়েছে');
+    toast('✗ সংরক্ষণে সমস্যা হয়েছে (ফাইল বড় হলে কম সাইজের ফাইল ব্যবহার করুন)');
   }
   render();
 
@@ -693,7 +885,7 @@ function toast(t) {
   if (!e) {
     e = document.createElement('div');
     e.id = 'ts';
-    e.style.cssText = 'position:fixed;left:50%;bottom:82px;transform:translateX(-50%);background:#0b1736;color:#fff;border:1px solid #d9a83c;padding:9px 18px;border-radius:999px;z-index:99;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.35);white-space:nowrap';
+    e.style.cssText = 'position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#0b1736;color:#fff;border:1px solid #d9a83c;padding:9px 18px;border-radius:999px;z-index:99;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.35);white-space:nowrap';
     document.body.appendChild(e);
   }
   e.textContent = t;
@@ -731,7 +923,7 @@ function downloadSourceCode() {
   toast('✓ সেটিংসসহ index.html ডাউনলোড হচ্ছে');
 }
 
-const M = id => ({ name: 'মসজিদ ' + bn(id.slice(1)), imam: '', phone: '', ...(S.mosques[id] || {}) });
+const M = id => ({ name: 'মসজিদ ' + bn(id.slice(1)), imam: '', phone: '', imamPhoto: '', ...(S.mosques[id] || {}) });
 const memByMosque = m => Object.entries(S.members).filter(([, v]) => v.mosque === m).map(([id, v]) => ({ id, ...v }));
 const getDayStr = (mid, d) => ((S.att[mid] || {}).d || {})[d] || '-----';
 
@@ -907,6 +1099,12 @@ function renderBottomNav() {
       icon: `<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4"/></svg>`
     },
     {
+      id: 'nasihat',
+      label: 'নসিহত',
+      active: route === 'nasihat',
+      icon: `<svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`
+    },
+    {
       id: 'awards',
       label: 'নেতৃত্ব',
       active: route === 'awards',
@@ -972,7 +1170,7 @@ function viewMosquesList() {
     <div class="row" style="justify-content:space-between">
       <div>
         <h2>🕌 চৈনপুরের ৮টি নিবন্ধিত মসজিদ</h2>
-        <p class="mu">যেকোনো মসজিদে ক্লিক করে ইমাম সাহেবের তথ্য, সদস্য তালিকা ও ৪০ দিনের রেজিস্টার দেখুন।</p>
+        <p class="mu">যেকোনো মসজিদে ক্লিক করে ইমাম সাহেবের তথ্য, মুসল্লি তালিকা ও ৪০ দিনের রেজিস্টার দেখুন।</p>
       </div>
       <button class="btn gold sm" onclick="go('report')">📄 সব মসজিদের রিপোর্ট</button>
     </div>
@@ -984,7 +1182,7 @@ function viewMosquesList() {
         <div class="m-prog-card" onclick="go('${m}')">
           <div class="m-prog-top">
             <span style="background:var(--pr);color:#fff;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600">মসজিদ ${bn(idx + 1)}</span>
-            <span class="mu"><b>${bn(list.length)} জন</b> সদস্য</span>
+            <span class="mu"><b>${bn(list.length)} জন</b> মুসল্লি</span>
           </div>
           <div class="m-prog-name" style="margin-bottom:4px">${esc(info.name)}</div>
           <div class="mu"><b>ইমাম:</b> ${esc(info.imam || '—')}</div>
@@ -1004,7 +1202,7 @@ function viewAttendance() {
     <div class="row" style="justify-content:space-between">
       <div>
         <h2>✅ আজকের সালাত হাজিরা (দিন ${bn(d)})</h2>
-        <p class="mu">${admin ? 'যেকোনো সদস্যের নামের পাশে ওয়াক্ত সিলেক্ট করে হাজিরা আপডেট করুন।' : 'হাজিরা পরিবর্তন করতে উপরে ডানদিকের 👤 আইকনে ক্লিক করে অ্যাডমিন লগইন করুন।'}</p>
+        <p class="mu">${admin ? 'যেকোনো মুসল্লির নামের পাশে ওয়াক্ত সিলেক্ট করে হাজিরা আপডেট করুন।' : 'হাজিরা পরিবর্তন করতে উপরে ডানদিকের 👤 আইকনে ক্লিক করে অ্যাডমিন লগইন করুন।'}</p>
       </div>
       ${!admin ? `<button class="btn gold sm" onclick="go('login')">🔐 অ্যাডমিন লগইন</button>` : ''}
     </div>
@@ -1020,7 +1218,7 @@ function viewAttendance() {
       <table>
         <thead>
           <tr>
-            <th style="text-align:left">সদস্যের নাম</th>
+            <th style="text-align:left">মুসল্লির নাম</th>
             ${PR.map(p => `<th>${p}</th>`).join('')}
           </tr>
         </thead>
@@ -1044,7 +1242,7 @@ function viewAttendance() {
                 return `<td><span class="s ${c === '-' ? '' : c}">${c === 'J' ? '✓' : c === 'A' ? 'একা' : c === 'M' ? '✗' : '·'}</span></td>`;
               }).join('')}
             </tr>`;
-          }).join('') || `<tr><td colspan="6" class="mu">এই মসজিদে কোনো সদস্য নেই</td></tr>`}
+          }).join('') || `<tr><td colspan="6" class="mu">এই মসজিদে কোনো মুসল্লি নেই</td></tr>`}
         </tbody>
       </table>
     </div>
@@ -1138,7 +1336,7 @@ function registerTable(ms, customDays = days40, isBlank = false) {
             <td>${bn(s.fAbsent)}</td>
             <td class="note-col">${esc((S.att[u.id] || {}).note || '')}</td>
           </tr>`;
-        }).join('') || `<tr><td colspan="${customDays.length + 5}" class="mu">কোনো সদস্য নিবন্ধিত নেই</td></tr>`}
+        }).join('') || `<tr><td colspan="${customDays.length + 5}" class="mu">কোনো মুসল্লি নিবন্ধিত নেই</td></tr>`}
       </tbody>
     </table>
   </div>
@@ -1159,12 +1357,12 @@ function viewMosque(m) {
           <h2 style="margin-top:4px;color:var(--gold2)">${esc(info.name)}</h2>
           <div style="font-size:14.5px"><b>ইমাম:</b> ${esc(info.imam || '—')}</div>
           <div style="font-size:14.5px"><b>মোবাইল:</b> ${info.phone ? `<a href="tel:${esc(info.phone)}" style="color:#fff">${esc(info.phone)}</a>` : '—'}</div>
-          <div style="font-size:13.5px;opacity:.9;margin-top:2px">মোট সদস্য সংখ্যা: <b>${bn(ms.length)} জন</b></div>
+          <div style="font-size:13.5px;opacity:.9;margin-top:2px">মোট মুসল্লি সংখ্যা: <b>${bn(ms.length)} জন</b></div>
         </div>
       </div>
       <div class="row noprint">
         <button class="btn gold sm" onclick="openMosqueReport('${m}')">📄 এই মসজিদের রিপোর্ট</button>
-        ${admin ? `<button class="btn g sm" onclick="addMember('${m}')">+ নতুন সদস্য</button>` : ''}
+        ${admin ? `<button class="btn g sm" onclick="addMember('${m}')">+ নতুন মুসল্লি</button>` : ''}
       </div>
     </div>
   </div>
@@ -1179,7 +1377,7 @@ function viewMosque(m) {
     </div>
     <div class="row" style="margin-top:8px">
       <button class="btn" onclick="saveMosque('${m}')">✓ তথ্য সংরক্ষণ করুন</button>
-      <button class="btn g" onclick="addMember('${m}')">+ নতুন সদস্য যোগ করুন</button>
+      <button class="btn g" onclick="addMember('${m}')">+ নতুন মুসল্লি যোগ করুন</button>
       <button class="btn g" onclick="uploadPhoto('m','${m}')">📷 ইমামের ছবি যোগ</button>
     </div>
   </div>` : ''}
@@ -1188,8 +1386,8 @@ function viewMosque(m) {
 
   <div class="card">
     <div class="row" style="justify-content:space-between">
-      <h3>মসজিদের সদস্য তালিকা (${bn(ms.length)} জন)</h3>
-      ${admin ? `<button class="btn sm" onclick="addMember('${m}')">+ সদস্য যোগ</button>` : ''}
+      <h3>মসজিদের মুসল্লি তালিকা (${bn(ms.length)} জন)</h3>
+      ${admin ? `<button class="btn sm" onclick="addMember('${m}')">+ মুসল্লি যোগ</button>` : ''}
     </div>
     ${ms.map(u => {
       const st = stats(u.id);
@@ -1206,7 +1404,7 @@ function viewMosque(m) {
           ${admin ? `<button class="btn sm d" onclick="delMember('${u.id}')">মুছুন</button>` : ''}
         </div>
       </div>`;
-    }).join('') || '<p class="mu">এই মসজিদে এখনো কোনো সদস্য যোগ করা হয়নি।</p>'}
+    }).join('') || '<p class="mu">এই মসজিদে এখনো কোনো মুসল্লি যোগ করা হয়নি।</p>'}
   </div>
 
   <div class="card">
@@ -1223,7 +1421,7 @@ function viewMosque(m) {
 
 function viewProfile(id) {
   const u = S.members[id];
-  if (!u) return `<div class="card">সদস্য পাওয়া যায়নি। <button class="btn sm" onclick="go('home')">হোমে ফিরুন</button></div>`;
+  if (!u) return `<div class="card">মুসল্লি পাওয়া যায়নি। <button class="btn sm" onclick="go('home')">হোমে ফিরুন</button></div>`;
   const mInfo = M(u.mosque);
   const s = stats(id);
   const a = S.att[id] || {};
@@ -1279,7 +1477,7 @@ function viewProfile(id) {
     <div class="row noprint" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--bd)">
       <button class="btn sm g" onclick="editMember('${id}')">✏️ তথ্য সম্পাদনা</button>
       <button class="btn sm g" onclick="uploadPhoto('u','${id}')">📷 ছবি পরিবর্তন</button>
-      <button class="btn sm d" onclick="delMember('${id}')">🗑️ সদস্য মুছুন</button>
+      <button class="btn sm d" onclick="delMember('${id}')">🗑️ মুসল্লি মুছুন</button>
     </div>` : ''}
   </div>
 
@@ -1301,10 +1499,166 @@ function viewProfile(id) {
     </div>
     <div style="margin-top:10px">
       ${admin
-        ? `<label class="mu">সদস্য সম্পর্কে মন্তব্য:</label><textarea id="nt" rows="2" placeholder="মন্তব্য লিখুন...">${esc(a.note || '')}</textarea><button class="btn sm" onclick="saveNote('${id}')">মন্তব্য সংরক্ষণ</button>`
+        ? `<label class="mu">মুসল্লি সম্পর্কে মন্তব্য:</label><textarea id="nt" rows="2" placeholder="মন্তব্য লিখুন...">${esc(a.note || '')}</textarea><button class="btn sm" onclick="saveNote('${id}')">মন্তব্য সংরক্ষণ</button>`
         : (a.note ? `<p><b>মন্তব্য:</b> ${esc(a.note)}</p>` : '')}
     </div>
   </div>`;
+}
+
+function handleNasihatPhoto(input) {
+  const f = input.files && input.files[0];
+  if (!f) return;
+  const img = new Image();
+  img.onload = () => {
+    const maxDim = 900;
+    const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(img.width * scale));
+    canvas.height = Math.max(1, Math.round(img.height * scale));
+    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+    draftNasihatPhoto = canvas.toDataURL('image/jpeg', 0.78);
+    toast('✓ ছবি সংযুক্ত হয়েছে');
+    render();
+  };
+  img.src = URL.createObjectURL(f);
+}
+
+function handleNasihatDoc(input) {
+  const f = input.files && input.files[0];
+  if (!f) return;
+  if (f.size > 1500000) {
+    toast('✗ ডকুমেন্ট ১.৫ MB-এর কম হতে হবে');
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    draftNasihatDoc = {
+      name: f.name,
+      type: f.type || 'application/octet-stream',
+      dataUrl: reader.result
+    };
+    toast('✓ ডকুমেন্ট সংযুক্ত হয়েছে: ' + f.name);
+    render();
+  };
+  reader.readAsDataURL(f);
+}
+
+function addNasihatPost() {
+  if (!admin) return toast('✗ নসিহত পোস্ট করতে অ্যাডমিন লগইন করুন');
+  const author = (document.getElementById('nhAuthor')?.value || '').trim();
+  const role = (document.getElementById('nhRole')?.value || '').trim();
+  const title = (document.getElementById('nhTitle')?.value || '').trim();
+  const body = (document.getElementById('nhBody')?.value || '').trim();
+
+  if (!author) return toast('✗ কে পোস্ট করছেন তার নাম লিখুন');
+  if (!title && !body && !draftNasihatPhoto && !draftNasihatDoc) {
+    return toast('✗ শিরোনাম, বক্তব্য, ছবি বা ডকুমেন্ট দিন');
+  }
+
+  const id = 'n' + Date.now().toString(36);
+  S.nasihat = S.nasihat || {};
+  S.nasihat[id] = {
+    author,
+    role,
+    title: title || 'নসিহত',
+    body,
+    date: new Date().toISOString().slice(0, 10),
+    photo: draftNasihatPhoto || '',
+    doc: draftNasihatDoc || null
+  };
+  draftNasihatPhoto = '';
+  draftNasihatDoc = null;
+  saveState('✓ নসিহত পোস্ট প্রকাশিত হয়েছে');
+}
+
+function delNasihatPost(id) {
+  if (!admin) return;
+  if (confirm('এই নসিহত পোস্টটি মুছে ফেলবেন?')) {
+    delete S.nasihat[id];
+    saveState('✓ নসিহত পোস্ট মুছে ফেলা হয়েছে');
+  }
+}
+
+function viewNasihat() {
+  const posts = Object.entries(S.nasihat || {}).reverse();
+
+  return `
+  <div class="card hero-mosque">
+    <h2 style="color:var(--gold2)">📖 নসিহত ও দিকনির্দেশনা</h2>
+    <p style="margin:0;opacity:.92">ইমাম সাহেবান ও দায়িত্বশীলদের পক্ষ থেকে সালাত, তাকওয়া ও আমল বিষয়ক নসিহত, ছবি ও ডকুমেন্টস।</p>
+  </div>
+
+  ${admin ? `
+  <div class="card noprint">
+    <h3>✍️ নতুন নসিহত পোস্ট করুন</h3>
+    <div class="grid-m">
+      <div>
+        <label class="mu"><b>পোস্টকারীর নাম (কে পোস্ট করছেন):</b></label>
+        <input id="nhAuthor" placeholder="যেমন: মাওলানা ক্বারী জয়নাল আবেদীন সাহেব">
+      </div>
+      <div>
+        <label class="mu">পদবি / মসজিদের পরিচয়:</label>
+        <input id="nhRole" placeholder="যেমন: ইমাম, চৈনপুর পশ্চিমপাড়া জামে মসজিদ">
+      </div>
+      <div>
+        <label class="mu">নসিহতের শিরোনাম:</label>
+        <input id="nhTitle" placeholder="নসিহতের শিরোনাম লিখুন">
+      </div>
+    </div>
+    <div style="margin-top:6px">
+      <label class="mu">নসিহতের বিস্তারিত বক্তব্য:</label>
+      <textarea id="nhBody" rows="4" placeholder="এখানে নসিহত লিখুন..."></textarea>
+    </div>
+
+    <div class="grid-m" style="margin-top:8px">
+      <div>
+        <label class="mu">📷 ছবি সংযুক্ত করুন:</label>
+        <input type="file" accept="image/*" onchange="handleNasihatPhoto(this)">
+        ${draftNasihatPhoto ? `<div class="mu" style="color:var(--ok)">✓ ছবি প্রস্তুত <button class="btn sm d" onclick="draftNasihatPhoto='';render()">সরান</button></div>` : ''}
+      </div>
+      <div>
+        <label class="mu">📎 ডকুমেন্টস সংযুক্ত করুন (PDF / DOC / TXT):</label>
+        <input type="file" accept=".pdf,.doc,.docx,.txt,.xls,.xlsx,.ppt,.pptx,application/pdf,text/plain" onchange="handleNasihatDoc(this)">
+        ${draftNasihatDoc ? `<div class="mu" style="color:var(--ok)">✓ ${esc(draftNasihatDoc.name)} <button class="btn sm d" onclick="draftNasihatDoc=null;render()">সরান</button></div>` : ''}
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:10px">
+      <button class="btn gold" onclick="addNasihatPost()">✓ নসিহত পোস্ট করুন</button>
+    </div>
+  </div>` : `
+  <div class="card noprint">
+    <div class="row" style="justify-content:space-between">
+      <div class="mu">নতুন নসিহত, ছবি বা ডকুমেন্টস পোস্ট করতে অ্যাডমিন লগইন করুন।</div>
+      <button class="btn sm gold" onclick="go('login')">🔐 অ্যাডমিন লগইন</button>
+    </div>
+  </div>`}
+
+  ${posts.map(([id, p]) => `
+    <div class="card">
+      <div class="row" style="justify-content:space-between;align-items:flex-start">
+        <div>
+          <span style="background:var(--soft);color:var(--pr2);border:1px solid var(--bd);padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700">
+            👤 পোস্ট করেছেন: ${esc(p.author || 'দায়িত্বশীল')}
+          </span>
+          ${p.role ? `<span class="mu" style="margin-left:6px">(${esc(p.role)})</span>` : ''}
+          <div class="mu" style="margin-top:4px">তারিখ: ${esc(p.date || '—')}</div>
+        </div>
+        ${admin ? `<button class="btn sm d noprint" onclick="delNasihatPost('${id}')">মুছুন</button>` : ''}
+      </div>
+
+      <h3 style="margin-top:10px;color:var(--pr2)">${esc(p.title || 'নসিহত')}</h3>
+      ${p.body ? `<p style="white-space:pre-line;margin:6px 0 10px;font-size:15px">${esc(p.body)}</p>` : ''}
+
+      ${p.photo ? `<img class="nasihat-img" src="${esc(p.photo)}" alt="${esc(p.title || 'নসিহত ছবি')}">` : ''}
+
+      ${p.doc && p.doc.dataUrl ? `
+        <div class="doc-chip">
+          <span>📄 ডকুমেন্ট: <b>${esc(p.doc.name || 'document')}</b></span>
+          <a class="btn sm" href="${esc(p.doc.dataUrl)}" download="${esc(p.doc.name || 'document')}">⬇️ ডাউনলোড</a>
+        </div>` : ''}
+    </div>
+  `).join('') || '<div class="card"><p class="mu">এখনো কোনো নসিহত পোস্ট করা হয়নি।</p></div>'}`;
 }
 
 function viewAwards() {
@@ -1312,12 +1666,12 @@ function viewAwards() {
     .map(([id, u]) => ({ id, u, ...stats(id) }))
     .sort((a, b) => b.fj - a.fj || b.j - a.j || b.tot - a.tot);
 
-  const awardList = Object.entries(S.awards);
+  const awardList = Object.entries(S.awards || {});
 
   return `
   <div class="card">
     <h2>🏆 সর্বোচ্চ পারফরম্যান্স লিডারবোর্ড</h2>
-    <p class="mu">ফজরের জামাত ও মোট ৫ ওয়াক্ত জামাতে উপস্থিতির ভিত্তিতে শীর্ষ সদস্যবৃন্দ:</p>
+    <p class="mu">ফজরের জামাত ও মোট ৫ ওয়াক্ত জামাতে উপস্থিতির ভিত্তিতে শীর্ষ মুসল্লিবৃন্দ:</p>
     ${ranking.slice(0, 10).map((t, i) => `
       <div class="row" style="padding:9px 0;border-top:1px solid var(--bd)">
         <b style="font-size:18px;width:28px;color:var(--pr)">#${bn(i + 1)}</b>
@@ -1330,7 +1684,7 @@ function viewAwards() {
           <div>ফজর জামাত: <b style="color:var(--ok)">${bn(t.fj)}/৪০</b></div>
           <div class="mu">মোট জামাত: ${bn(t.j)} ওয়াক্ত</div>
         </div>
-      </div>`).join('') || '<p class="mu">কোনো সদস্যের তথ্য নেই।</p>'}
+      </div>`).join('') || '<p class="mu">কোনো মুসল্লির তথ্য নেই।</p>'}
   </div>
 
   <div class="card">
@@ -1338,7 +1692,7 @@ function viewAwards() {
     ${awardList.map(([id, a]) => `
       <div class="row" style="padding:10px 0;border-top:1px solid var(--bd);justify-content:space-between">
         <div>
-          <div style="font-size:16px">🏅 <b>${esc(a.title)}</b> — <span style="color:var(--pr);font-weight:700">${esc(S.members[a.member]?.name || 'সদস্য')}</span></div>
+          <div style="font-size:16px">🏅 <b>${esc(a.title)}</b> — <span style="color:var(--pr);font-weight:700">${esc(S.members[a.member]?.name || 'মুসল্লি')}</span></div>
           <div class="mu">তারিখ: ${esc(a.date || '—')} ${a.note ? '· ' + esc(a.note) : ''}</div>
         </div>
         ${admin ? `<button class="btn sm d noprint" onclick="delAward('${id}')">মুছুন</button>` : ''}
@@ -1349,7 +1703,7 @@ function viewAwards() {
       <h3>+ নতুন পুরস্কার / অর্জন যোগ করুন</h3>
       <div class="grid-m">
         <div>
-          <label class="mu">সদস্য নির্বাচন করুন</label>
+          <label class="mu">মুসল্লি নির্বাচন করুন</label>
           <select id="am">${Object.entries(S.members).map(([id, u]) => `<option value="${id}">${esc(u.name)} (${esc(M(u.mosque).name)})</option>`).join('')}</select>
         </div>
         <div><label class="mu">পুরস্কার বা অর্জনের শিরোনাম</label><input id="at" placeholder="যেমন: ৪০ দিন ফজর জামাত সম্পন্নকারী"></div>
@@ -1384,20 +1738,20 @@ function renderSingleMemberReportSheet(memberId, periodInfo, isBlank) {
   <div class="rep-box">
     <div class="rep-head">
       <div style="font-family:'Reem Kufi',serif;font-size:28px;color:#0b1f66">رِجَالُ الْفَجْر — রিজালুল ফজর</div>
-      <div style="font-weight:700;font-size:16px">${isBlank ? 'একক সদস্যের ফাঁকা (Blank) সালাত ট্র্যাকিং রিপোর্ট ফর্ম' : 'একক সদস্যের ব্যক্তিগত সালাত রিপোর্ট'}</div>
+      <div style="font-weight:700;font-size:16px">${isBlank ? 'একক মুসল্লির ফাঁকা (Blank) সালাত ট্র্যাকিং রিপোর্ট ফর্ম' : 'একক মুসল্লির ব্যক্তিগত সালাত রিপোর্ট'}</div>
       <div style="font-size:13px">${esc(periodInfo.label)}</div>
     </div>
 
     <div class="rep-meta">
       <div style="flex:1;min-width:220px">
-        <div><b>সদস্যের নাম:</b> ${isBlank ? '________________________________________' : esc(u?.name || '—')}</div>
+        <div><b>মুসল্লির নাম:</b> ${isBlank ? '________________________________________' : esc(u?.name || '—')}</div>
         <div><b>পিতার নাম:</b> ${isBlank ? '________________________________________' : esc(u?.father || '—')}</div>
         <div><b>বাড়ির নাম:</b> ${isBlank ? '________________________________________' : esc(u?.house || '—')}</div>
       </div>
       <div style="flex:1;min-width:220px">
         <div><b>মসজিদের নাম:</b> ${isBlank ? '________________________________________' : esc(mInfo.name)}</div>
         <div><b>ইমাম সাহেবের নাম ও মোবাইল:</b> ${isBlank ? '____________________________' : esc(mInfo.imam + ' (' + mInfo.phone + ')')}</div>
-        <div><b>সদস্যের মোবাইল ও ধরন:</b> ${isBlank ? '____________________ (ছাত্র / ছাত্র নয়)' : esc((u?.phone || '—') + ' · ' + (u?.student ? 'ছাত্র' : 'ছাত্র নয়'))}</div>
+        <div><b>মুসল্লির মোবাইল ও ধরন:</b> ${isBlank ? '____________________ (ছাত্র / ছাত্র নয়)' : esc((u?.phone || '—') + ' · ' + (u?.student ? 'ছাত্র' : 'ছাত্র নয়'))}</div>
       </div>
     </div>
 
@@ -1478,7 +1832,7 @@ function viewReport() {
         <div class="rep-head">
           <div style="font-family:'Reem Kufi',serif;font-size:28px;color:#0b1f66">رِجَالُ الْفَجْر — রিজালুল ফজর</div>
           <div style="font-weight:700;font-size:17px">পুরো চৈনপুর গ্রামের সমন্বিত সালাত রিপোর্ট (৮টি মসজিদ)</div>
-          <div style="font-size:13px">${esc(periodInfo.label)} | মোট সদস্য: ${bn(allMemberEntries.length)} জন</div>
+          <div style="font-size:13px">${esc(periodInfo.label)} | মোট মুসল্লি: ${bn(allMemberEntries.length)} জন</div>
         </div>
       </div>` : '';
 
@@ -1489,7 +1843,7 @@ function viewReport() {
       <div class="rep-box">
         <div class="rep-head">
           <div style="font-weight:700;font-size:17px;color:#0b1f66">মসজিদের নাম: ${esc(info.name)}</div>
-          <div style="font-size:14px"><b>ইমাম সাহেবের নাম ও মোবাইল নম্বর:</b> ${esc(info.imam || '—')} (${esc(info.phone || '—')}) | <b>সদস্য:</b> ${bn(ms.length)} জন</div>
+          <div style="font-size:14px"><b>ইমাম সাহেবের নাম ও মোবাইল নম্বর:</b> ${esc(info.imam || '—')} (${esc(info.phone || '—')}) | <b>মুসল্লি:</b> ${bn(ms.length)} জন</div>
           <div style="font-size:12.5px;color:#333">${esc(periodInfo.label)}</div>
         </div>
         ${registerTable(ms, periodInfo.days, false)}
@@ -1512,7 +1866,7 @@ function viewReport() {
       <label class="mu"><b>১. রিপোর্টের ধরন নির্বাচন করুন:</b></label>
       <div class="row" style="margin-top:4px">
         <button class="btn sm ${repScope === 'all' ? '' : 'g'}" onclick="repScope='all';render()">🏘️ পুরো গ্রামের রিপোর্ট (সব মসজিদ)</button>
-        <button class="btn sm ${repScope === 'member' ? '' : 'g'}" onclick="repScope='member';render()">👤 একক সদস্যের রিপোর্ট</button>
+        <button class="btn sm ${repScope === 'member' ? '' : 'g'}" onclick="repScope='member';render()">👤 একক মুসল্লির রিপোর্ট</button>
         <button class="btn sm ${repScope === 'blank' ? '' : 'g'}" onclick="repScope='blank';render()">📝 ব্ল্যাঙ্ক (Blank) রিপোর্ট PDF</button>
       </div>
     </div>
@@ -1526,7 +1880,7 @@ function viewReport() {
 
     ${repScope === 'member' ? `
     <div style="margin-top:10px;max-width:420px">
-      <label class="mu"><b>সদস্যের নাম নির্বাচন করুন (রিপোর্টের উপরে প্রদর্শিত হবে):</b></label>
+      <label class="mu"><b>মুসল্লির নাম নির্বাচন করুন (রিপোর্টের উপরে প্রদর্শিত হবে):</b></label>
       <select onchange="repMemberId=this.value;render()">
         ${allMemberEntries.map(([id, u]) => `<option value="${id}" ${id === repMemberId ? 'selected' : ''}>${esc(u.name)} — ${esc(M(u.mosque).name)}</option>`).join('')}
       </select>
@@ -1636,6 +1990,17 @@ function saveGitHubSettings() {
   else pullFromGitHub(true);
 }
 
+function restoreVerifiedBackupData() {
+  if (!admin) return;
+  if (!confirm('আপনার আসল মুসল্লি ও মসজিদের তথ্য পুনরায় লোড করবেন?')) return;
+  const fresh = defaultData();
+  S = {
+    ...fresh,
+    set: { ...(S.set || {}), pinHash: getEffectivePinHash() }
+  };
+  saveState('✓ আসল তথ্য পুনরায় লোড হয়েছে');
+}
+
 function viewAdmin() {
   if (!admin) return viewLogin();
   const target = getRepoTarget();
@@ -1652,7 +2017,7 @@ function viewAdmin() {
         <label class="mu">কর্মসূচি শুরুর তারিখ:</label>
         <input type="date" id="sd" value="${esc(S.set.start || '')}" onchange="S.set.start=this.value;saveState('✓ তারিখ সংরক্ষিত')">
       </div>
-      <div class="stat"><b>${bn(Object.keys(S.members).length)} জন</b>মোট নিবন্ধিত সদস্য</div>
+      <div class="stat"><b>${bn(Object.keys(S.members).length)} জন</b>মোট নিবন্ধিত মুসল্লি</div>
       <div class="stat"><b style="color:${isConnected ? 'var(--ok)' : 'var(--al)'}">${isConnected ? 'সক্রিয় ✓' : 'অপেক্ষমাণ'}</b>GitHub লাইভ অটো-আপডেট</div>
     </div>
   </div>
@@ -1713,8 +2078,8 @@ function viewAdmin() {
   <div class="card">
     <h3>📄 দ্রুত রিপোর্ট ও PDF জেনারেটর</h3>
     <div class="row">
-      <button class="btn" onclick="repScope='all';go('report')">🏘️ সকল মসজিদ ও সকল সদস্য রিপোর্ট</button>
-      <button class="btn g" onclick="repScope='member';go('report')">👤 প্রত্যেক সদস্যের আলাদা রিপোর্ট</button>
+      <button class="btn" onclick="repScope='all';go('report')">🏘️ সকল মসজিদ ও সকল মুসল্লি রিপোর্ট</button>
+      <button class="btn g" onclick="repScope='member';go('report')">👤 প্রত্যেক মুসল্লির আলাদা রিপোর্ট</button>
       <button class="btn g" onclick="repScope='blank';go('report')">📝 ব্ল্যাঙ্ক রিপোর্ট PDF</button>
     </div>
   </div>
@@ -1724,6 +2089,7 @@ function viewAdmin() {
     <div class="row">
       <button class="btn" onclick="exportJson()">ব্যাকআপ ডাউনলোড (JSON)</button>
       <button class="btn g" onclick="importJson()">ব্যাকআপ রিস্টোর করুন</button>
+      <button class="btn g" onclick="restoreVerifiedBackupData()">♻️ আসল ব্যাকআপ ডেটা রিসেট</button>
     </div>
   </div>`;
 }
@@ -1762,14 +2128,14 @@ function addMember(m) { editMember(null, m); }
 function editMember(id, m) {
   if (!admin) return;
   const u = id ? S.members[id] : { mosque: m, student: true };
-  const name = prompt('সদস্যের নাম:', u.name || '');
+  const name = prompt('মুসল্লির নাম:', u.name || '');
   if (!name || !name.trim()) return;
   const father = prompt('পিতার নাম:', u.father || '') ?? '';
   const house = prompt('বাড়ির নাম:', u.house || '') ?? '';
   const phone = prompt('মোবাইল নম্বর:', u.phone || '') ?? '';
   const fb = prompt('ফেসবুক আইডি লিংক (https://...):', u.fb || '') ?? '';
-  const student = confirm('সদস্য কি ছাত্র? (OK = ছাত্র, Cancel = ছাত্র নয়)');
-  const nid = id || ('u' + Date.now().toString(36));
+  const student = confirm('মুসল্লি কি ছাত্র? (OK = ছাত্র, Cancel = ছাত্র নয়)');
+  const nid = id || ('m' + Date.now().toString(36));
   S.members[nid] = {
     ...u,
     name: name.trim(),
@@ -1779,17 +2145,17 @@ function editMember(id, m) {
     fb: fb.trim(),
     student
   };
-  saveState('✓ সদস্যের তথ্য সংরক্ষিত হয়েছে');
+  saveState('✓ মুসল্লির তথ্য সংরক্ষিত হয়েছে');
 }
 
 function delMember(id) {
   if (!admin) return;
-  if (confirm('এই সদস্যকে স্থায়ীভাবে মুছে ফেলবেন?')) {
+  if (confirm('এই মুসল্লিকে স্থায়ীভাবে মুছে ফেলবেন?')) {
     const m = S.members[id]?.mosque || 'home';
     delete S.members[id];
     delete S.att[id];
     if (route.startsWith('u-')) route = m;
-    saveState('✓ সদস্য মুছে ফেলা হয়েছে');
+    saveState('✓ মুসল্লি মুছে ফেলা হয়েছে');
   }
 }
 
@@ -1854,7 +2220,18 @@ function importJson() {
   inp.onchange = async () => {
     try {
       const txt = await inp.files[0].text();
-      S = { ...defaultData(), ...JSON.parse(txt) };
+      const parsed = JSON.parse(txt);
+      const def = defaultData();
+      S = {
+        ...def,
+        ...parsed,
+        mosques: { ...def.mosques, ...(parsed.mosques || {}) },
+        members: parsed.members || def.members,
+        att: parsed.att || {},
+        awards: parsed.awards || {},
+        nasihat: parsed.nasihat || def.nasihat,
+        set: { ...def.set, ...(parsed.set || {}) }
+      };
       saveState('✓ ব্যাকআপ রিস্টোর সম্পন্ন');
     } catch (e) {
       toast('✗ সঠিক JSON ফাইল নির্বাচন করুন');
@@ -1870,6 +2247,7 @@ function render() {
   if (route === 'home') app.innerHTML = viewHome();
   else if (route === 'mosques') app.innerHTML = viewMosquesList();
   else if (route === 'attendance') app.innerHTML = viewAttendance();
+  else if (route === 'nasihat') app.innerHTML = viewNasihat();
   else if (mids.includes(route)) app.innerHTML = viewMosque(route);
   else if (route.startsWith('u-')) app.innerHTML = viewProfile(route.slice(2));
   else if (route === 'awards') app.innerHTML = viewAwards();
@@ -1883,4 +2261,5 @@ render();
 pullFromGitHub(false);
 setInterval(() => pullFromGitHub(false), 30000);
 </script>
-</body></html>
+</body>
+</html>
