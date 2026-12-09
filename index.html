@@ -9,31 +9,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@400;500;600;700&family=Mina:wght@700&family=Noto+Serif+Bengali:wght@700;800;900&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #f2f4f8;
+  --bg: #f1f4f9;
   --card: #ffffff;
-  --tx: #111d3a;
-  --mu: #5c6b8a;
+  --tx: #101c38;
+  --mu: #5a6a8a;
   --pr: #152852;
-  --pr2: #0b1736;
-  --pr3: #1f3b78;
+  --pr2: #0a1634;
+  --pr3: #1e3b78;
   --gold: #d9a83c;
   --gold2: #f4cf73;
-  --ok: #169c5c;
-  --al: #d48c0a;
-  --no: #d63e3e;
-  --bd: #dde3ef;
-  --soft: #f7f9fc;
+  --ok: #159957;
+  --al: #d48806;
+  --no: #d63b3b;
+  --bd: #dce3f0;
+  --soft: #f6f8fc;
 }
 
-* {
-  box-sizing: border-box;
-}
-
-html, body {
-  max-width: 100%;
-  overflow-x: hidden;
-}
-
+* { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: hidden; }
 body {
   margin: 0;
   background: var(--bg);
@@ -45,18 +38,18 @@ body {
 
 /* হিরো হেডার */
 .hero-outer {
-  max-width: 780px;
+  max-width: 820px;
   margin: 0 auto;
   background:
     radial-gradient(circle at 12px 12px, rgba(217,168,60,0.22) 1.5px, transparent 1.5px),
     radial-gradient(circle at 24px 24px, rgba(255,255,255,0.08) 1px, transparent 1px),
     repeating-linear-gradient(45deg, rgba(217,168,60,0.07) 0px, rgba(217,168,60,0.07) 1px, transparent 1px, transparent 14px),
     repeating-linear-gradient(-45deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 1px, transparent 1px, transparent 14px),
-    linear-gradient(180deg, #0b1938 0%, #10244e 100%);
+    linear-gradient(180deg, #091736 0%, #112654 100%);
   background-size: 36px 36px, 36px 36px, 20px 20px, 20px 20px, 100% 100%;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 10px 26px rgba(9,19,46,0.22);
+  box-shadow: 0 10px 28px rgba(9,19,46,0.22);
 }
 
 .hero-mihrab-svg {
@@ -71,7 +64,7 @@ body {
 .hdr-inner {
   position: relative;
   z-index: 2;
-  padding: 14px 16px 22px;
+  padding: 14px 16px 20px;
   color: #fff;
 }
 
@@ -82,11 +75,20 @@ body {
   gap: 8px;
 }
 
+.status-cluster {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  flex: 1;
+}
+
 .icon-btn {
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  background: rgba(11,23,54,0.62);
+  background: rgba(11,23,54,0.68);
   border: 1.5px solid rgba(217,168,60,0.65);
   color: #e8eefc;
   display: inline-flex;
@@ -97,35 +99,34 @@ body {
   flex: none;
 }
 
-.icon-btn:hover {
-  background: rgba(217,168,60,0.24);
-  transform: scale(1.04);
-}
+.icon-btn:hover { background: rgba(217,168,60,0.25); transform: scale(1.04); }
+.icon-btn svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 2; }
 
-.icon-btn svg {
-  width: 20px;
-  height: 20px;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 2;
-}
-
-.sync-pill {
-  background: rgba(11,23,54,0.68);
-  border: 1px solid rgba(217,168,60,0.45);
+.sync-pill, .role-pill {
+  background: rgba(11,23,54,0.72);
+  border: 1px solid rgba(217,168,60,0.48);
   color: #e8eefc;
-  padding: 5px 12px;
+  padding: 4px 11px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   cursor: pointer;
-  max-width: 72%;
-  overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.role-pill.active-super {
+  background: rgba(217,168,60,0.22);
+  border-color: var(--gold2);
+  color: var(--gold2);
+}
+
+.role-pill.active-imam {
+  background: rgba(21,153,87,0.25);
+  border-color: #6ee7b7;
+  color: #a7f3d0;
 }
 
 .sync-dot {
@@ -136,7 +137,6 @@ body {
   display: inline-block;
   flex: none;
 }
-
 .sync-dot.warn { background: #f59e0b; }
 .sync-dot.err { background: #ef4444; }
 
@@ -146,12 +146,11 @@ body {
   justify-content: center;
   gap: 12px;
   margin: 10px 0 14px;
-  text-align: left;
   cursor: pointer;
 }
 
 .callig-svg {
-  height: 58px;
+  height: 56px;
   width: auto;
   flex: none;
   filter: drop-shadow(0 3px 8px rgba(0,0,0,.45));
@@ -159,7 +158,7 @@ body {
 
 .brand-txt h1 {
   margin: 0;
-  font-size: 28px;
+  font-size: 27px;
   font-weight: 700;
   color: #ffffff;
   line-height: 1.15;
@@ -168,7 +167,7 @@ body {
 
 .brand-txt small {
   display: block;
-  font-size: 13px;
+  font-size: 12.8px;
   color: #e6eefc;
   font-weight: 500;
   margin-top: 2px;
@@ -195,10 +194,10 @@ body {
 }
 
 .att-label {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   color: #f2f6ff;
-  margin-bottom: 8px;
+  margin-bottom: 7px;
   text-align: center;
 }
 
@@ -231,14 +230,14 @@ body {
 }
 
 .att-pct {
-  font-size: 22px;
+  font-size: 21px;
   font-weight: 700;
   color: #ffffff;
   line-height: 1;
 }
 
 .h-stat-card {
-  background: rgba(255,255,255,0.055);
+  background: rgba(255,255,255,0.06);
   border: 1px solid rgba(255,255,255,0.16);
   border-radius: 14px;
   padding: 9px 8px;
@@ -252,49 +251,30 @@ body {
 .h-stat-ico {
   width: 22px;
   height: 22px;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
   color: var(--gold);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.h-stat-ico svg {
-  width: 20px;
-  height: 20px;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 1.9;
-}
-
-.h-stat-title {
-  font-size: 12px;
-  color: #dce6fc;
-  line-height: 1.25;
-  margin-bottom: 3px;
-}
-
-.h-stat-val {
-  font-size: 17px;
-  font-weight: 700;
-  color: #ffffff;
-  line-height: 1.2;
-}
-
+.h-stat-ico svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.9; }
+.h-stat-title { font-size: 12px; color: #dce6fc; line-height: 1.25; margin-bottom: 3px; }
+.h-stat-val { font-size: 17px; font-weight: 700; color: #ffffff; line-height: 1.2; }
 .h-plus-badge {
   display: inline-block;
   margin-top: 4px;
   background: #185a4a;
   color: #7cf0be;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   padding: 1px 7px;
   border-radius: 5px;
 }
 
-/* ৫ ওয়াক্ত রিমাইন্ডার লাইভ স্ট্রিপ */
+/* ৫ ওয়াক্ত রিমাইন্ডার লাইভ ব্যানার */
 .waqt-live-banner {
-  max-width: 780px;
+  max-width: 820px;
   margin: 10px auto 0;
   padding: 0 14px;
 }
@@ -314,7 +294,7 @@ body {
 }
 
 main {
-  max-width: 780px;
+  max-width: 820px;
   margin: 0 auto;
   padding: 14px;
 }
@@ -362,9 +342,7 @@ main {
   transition: .15s;
 }
 
-.act-btn-dark:hover, .act-btn-light:hover {
-  transform: translateY(-1px);
-}
+.act-btn-dark:hover, .act-btn-light:hover { transform: translateY(-1px); }
 
 .sec-title {
   font-size: 16.5px;
@@ -388,49 +366,13 @@ main {
   transition: .15s;
 }
 
-.m-prog-card:hover {
-  border-color: var(--gold);
-  transform: translateY(-1px);
-}
-
-.m-prog-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 7px;
-}
-
-.m-prog-name {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--tx);
-}
-
-.m-prog-meta {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--mu);
-  white-space: nowrap;
-}
-
-.m-prog-meta b {
-  color: var(--ok);
-}
-
-.prog-track {
-  height: 8px;
-  border-radius: 999px;
-  background: #e4e9f2;
-  overflow: hidden;
-}
-
-.prog-fill {
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #1a8f58, #22b56f);
-  transition: width .35s ease;
-}
+.m-prog-card:hover { border-color: var(--gold); transform: translateY(-1px); }
+.m-prog-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 7px; }
+.m-prog-name { font-size: 15px; font-weight: 700; color: var(--tx); }
+.m-prog-meta { font-size: 13px; font-weight: 700; color: var(--mu); white-space: nowrap; }
+.m-prog-meta b { color: var(--ok); }
+.prog-track { height: 8px; border-radius: 999px; background: #e4e9f2; overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #1a8f58, #22b56f); transition: width .35s ease; }
 
 .card {
   background: var(--card);
@@ -447,26 +389,11 @@ main {
   border: 1px solid rgba(217,168,60,.5);
 }
 
-h2, h3, h4 {
-  margin: .15em 0 .5em;
-}
+h2, h3, h4 { margin: .15em 0 .5em; }
+.mu { color: var(--mu); font-size: 13.5px; }
 
-.mu {
-  color: var(--mu);
-  font-size: 13.5px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 10px;
-}
-
-.grid-m {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
-  gap: 10px;
-}
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.grid-m { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
 
 .stat {
   text-align: center;
@@ -475,20 +402,14 @@ h2, h3, h4 {
   background: var(--soft);
   border: 1px solid var(--bd);
 }
-
-.stat b {
-  display: block;
-  font-size: 20px;
-  color: var(--pr);
-  line-height: 1.2;
-}
+.stat b { display: block; font-size: 20px; color: var(--pr); line-height: 1.2; }
 
 .btn {
   background: var(--pr);
   color: #fff;
   border: 0;
   border-radius: 10px;
-  padding: 8px 14px;
+  padding: 9px 14px;
   font: inherit;
   font-size: 13.5px;
   font-weight: 600;
@@ -500,37 +421,12 @@ h2, h3, h4 {
   gap: 6px;
   transition: .15s;
 }
-
-.btn:hover {
-  filter: brightness(1.08);
-}
-
-.btn.g {
-  background: var(--soft);
-  color: var(--tx);
-  border: 1px solid var(--bd);
-}
-
-.btn.gold {
-  background: linear-gradient(135deg, #c99724, var(--gold));
-  color: #161205;
-}
-
-.btn.green {
-  background: linear-gradient(135deg, #1b6b3e, #169c5c);
-  color: #fff;
-}
-
-.btn.d {
-  background: var(--no);
-  color: #fff;
-}
-
-.btn.sm {
-  padding: 6px 10px;
-  font-size: 12.5px;
-  border-radius: 8px;
-}
+.btn:hover { filter: brightness(1.08); }
+.btn.g { background: var(--soft); color: var(--tx); border: 1px solid var(--bd); }
+.btn.gold { background: linear-gradient(135deg, #c99724, var(--gold)); color: #161205; }
+.btn.green { background: linear-gradient(135deg, #1b6b3e, #169c5c); color: #fff; }
+.btn.d { background: var(--no); color: #fff; }
+.btn.sm { padding: 6px 10px; font-size: 12.5px; border-radius: 8px; }
 
 input, select, textarea {
   font: inherit;
@@ -543,18 +439,9 @@ input, select, textarea {
   margin: 4px 0;
 }
 
-input[type="checkbox"] {
-  width: auto;
-  margin: 0;
-  accent-color: var(--pr);
-}
+input[type="checkbox"] { width: auto; margin: 0; accent-color: var(--pr); }
 
-.row {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  flex-wrap: wrap;
-}
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
 .av {
   width: 48px;
@@ -571,37 +458,19 @@ input[type="checkbox"] {
   flex: none;
   border: 2px solid var(--gold);
 }
+.av.big { width: 72px; height: 72px; font-size: 26px; }
 
-.av.big {
-  width: 72px;
-  height: 72px;
-  font-size: 26px;
-}
-
-/* ইমাম ও খতিব ফন্ট হাইরার্কি: ইমামের তথ্য বড় ও স্পষ্ট, নিচে খতিবের তথ্য তুলনামূলক ছোট */
-.imam-block-primary {
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--gold2);
-  line-height: 1.35;
-}
-
-.imam-block-sub {
-  font-size: 14.5px;
-  font-weight: 600;
-  color: #ffffff;
-  line-height: 1.35;
-}
-
+/* ইমাম ও খতিব ফন্ট হাইরার্কি: ইমাম বড় ফন্টে, খতিব নিচে অপেক্ষাকৃত ছোট ফন্টে */
+.imam-block-primary { font-size: 17px; font-weight: 700; color: var(--gold2); line-height: 1.35; }
+.imam-block-sub { font-size: 14.5px; font-weight: 600; color: #ffffff; line-height: 1.35; }
 .khatib-block-wrap {
   margin-top: 8px;
   padding-top: 8px;
-  border-top: 1px dashed rgba(255, 255, 255, 0.24);
+  border-top: 1px dashed rgba(255, 255, 255, 0.25);
   font-size: 12px;
   color: #d7e2f8;
   line-height: 1.35;
 }
-
 .khatib-block-light {
   margin-top: 6px;
   padding-top: 6px;
@@ -633,97 +502,45 @@ input[type="checkbox"] {
   cursor: pointer;
   transition: .14s;
 }
-
-.m-pill.active {
-  background: var(--pr2);
-  color: #fff;
-  border-color: var(--gold);
-}
+.m-pill.active { background: var(--pr2); color: #fff; border-color: var(--gold); }
 
 .quick-att-chip {
   border: 1px solid var(--bd);
   background: var(--soft);
   color: var(--tx);
   border-radius: 8px;
-  padding: 5px 9px;
+  padding: 6px 10px;
   font: inherit;
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
   transition: .12s;
 }
+.quick-att-chip.on-J { background: var(--ok); color: #fff; border-color: var(--ok); }
+.quick-att-chip.on-M { background: var(--no); color: #fff; border-color: var(--no); }
+.quick-att-chip.on-A { background: var(--gold); color: #161205; border-color: var(--gold); }
 
-.quick-att-chip.on-J {
-  background: var(--ok);
-  color: #fff;
-  border-color: var(--ok);
-}
-
-.quick-att-chip.on-M {
-  background: var(--no);
-  color: #fff;
-  border-color: var(--no);
-}
-
-.quick-att-chip.on-A {
-  background: var(--gold);
-  color: #161205;
-  border-color: var(--gold);
-}
-
-.wrap {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-table {
-  border-collapse: collapse;
-  width: 100%;
-  font-size: 12.5px;
-  background: var(--card);
-}
-
-th, td {
-  border: 1px solid var(--bd);
-  padding: 6px;
-  text-align: center;
-}
-
-th {
-  background: var(--pr2);
-  color: #fff;
-  font-weight: 600;
-  white-space: nowrap;
-}
+.wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { border-collapse: collapse; width: 100%; font-size: 12.5px; background: var(--card); }
+th, td { border: 1px solid var(--bd); padding: 6px; text-align: center; }
+th { background: var(--pr2); color: #fff; font-weight: 600; white-space: nowrap; }
 
 .s {
   display: inline-block;
   min-width: 26px;
   border-radius: 6px;
-  padding: 3px 6px;
+  padding: 3px 7px;
   font-size: 12px;
   font-weight: 600;
   background: var(--soft);
   border: 1px solid var(--bd);
 }
-
 .s.J { background: var(--ok); color: #fff; border-color: var(--ok); }
 .s.A { background: var(--gold); color: #1d1604; border-color: var(--gold); }
 .s.M { background: var(--no); color: #fff; border-color: var(--no); }
 
-.bar {
-  height: 10px;
-  border-radius: 8px;
-  background: var(--bd);
-  overflow: hidden;
-  margin-bottom: 8px;
-}
-
-.bar i {
-  display: block;
-  height: 100%;
-  background: linear-gradient(90deg, var(--pr), var(--gold));
-}
+.bar { height: 10px; border-radius: 8px; background: var(--bd); overflow: hidden; margin-bottom: 8px; }
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--pr), var(--gold)); }
 
 .nasihat-img {
   width: 100%;
@@ -750,31 +567,10 @@ th {
   flex-wrap: wrap;
 }
 
-.perm-item {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.tab-pills {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-bottom: 12px;
-}
-
-.log-row {
-  padding: 8px 10px;
-  border-bottom: 1px solid var(--bd);
-  font-size: 13px;
-}
-
-.log-row:last-child {
-  border-bottom: 0;
-}
+.perm-item { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.tab-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.log-row { padding: 8px 10px; border-bottom: 1px solid var(--bd); font-size: 13px; }
+.log-row:last-child { border-bottom: 0; }
 
 .waqt-time-pill {
   display: flex;
@@ -790,7 +586,7 @@ th {
 
 /* শুধুমাত্র পেজের একদম নিচে ফুটার সৌজন্যে ব্যানার */
 .site-footer {
-  max-width: 780px;
+  max-width: 820px;
   margin: 8px auto 0;
   padding: 6px 14px 18px;
 }
@@ -803,17 +599,8 @@ th {
   box-shadow: 0 4px 14px rgba(24, 56, 14, 0.07);
 }
 
-.sn-footer-svg-wrap {
-  width: 100%;
-  margin: 0 auto;
-  display: block;
-}
-
-.sn-footer-svg-wrap svg {
-  width: 100%;
-  height: auto;
-  display: block;
-}
+.sn-footer-svg-wrap { width: 100%; margin: 0 auto; display: block; }
+.sn-footer-svg-wrap svg { width: 100%; height: auto; display: block; }
 
 .bottom-nav {
   position: fixed;
@@ -845,29 +632,15 @@ th {
   padding: 3px 0;
   min-width: 0;
 }
-
-.b-item svg {
-  width: 20px;
-  height: 20px;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 2;
-}
-
-.b-item.on {
-  color: var(--gold);
-  font-weight: 700;
-}
-
-.b-item.on span {
-  color: var(--pr2);
-}
+.b-item svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; }
+.b-item.on { color: var(--gold); font-weight: 700; }
+.b-item.on span { color: var(--pr2); }
 
 @media (max-width: 480px) {
-  .brand-txt h1 { font-size: 24px; }
-  .callig-svg { height: 50px; }
+  .brand-txt h1 { font-size: 23px; }
+  .callig-svg { height: 48px; }
   .att-pct { font-size: 19px; }
-  .h-stat-val { font-size: 16px; }
+  .h-stat-val { font-size: 15.5px; }
   .b-item { font-size: 10.5px; }
 }
 </style>
@@ -894,38 +667,28 @@ const BN = '০১২৩৪৫৬৭৮৯';
 const bn = n => String(n ?? '').replace(/\d/g, d => BN[d]);
 const PR = ['ফজর', 'জোহর', 'আসর', 'মাগরিব', 'এশা'];
 const WAQT_KEYS = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
-const WAQT_LABELS = {
-  fajr: 'ফজর',
-  dhuhr: 'জোহর',
-  asr: 'আসর',
-  maghrib: 'মাগরিব',
-  isha: 'এশা'
-};
-const DEFAULT_WAQT_TIMES = {
-  fajr: '05:00',
-  dhuhr: '12:15',
-  asr: '15:45',
-  maghrib: '17:15',
-  isha: '19:30'
-};
+const WAQT_LABELS = { fajr: 'ফজর', dhuhr: 'জোহর', asr: 'আসর', maghrib: 'মাগরিব', isha: 'এশা' };
+const DEFAULT_WAQT_TIMES = { fajr: '05:00', dhuhr: '12:15', asr: '15:45', maghrib: '17:15', isha: '19:30' };
 const mids = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8'];
 const days40 = Array.from({ length: 40 }, (_, i) => i + 1);
 
-const STORAGE_KEY = 'rijalul_fajr_v9_preview_data';
-const GH_CFG_KEY = 'rijalul_fajr_gh_cfg_v5';
-const SESSION_KEY = 'rijalul_fajr_session_v5';
+const STORAGE_KEY = 'rijalul_fajr_v10_live_data';
+const GH_CFG_KEY = 'rijalul_fajr_gh_cfg_v6';
+const SESSION_KEY = 'rijalul_fajr_session_v6';
 const DEFAULT_SUPER_PIN = '123456';
 const DEFAULT_IMAM_PIN = '2222';
 
 let route = 'home';
-// session = null | { role: 'super' | 'imam', label: string }
 let session = loadSession();
-let adminTab = 'overview'; // overview | waqt | banner | sync | logs
+let adminTab = 'overview';
 
 let attMosqueFilter = 'm3';
-let attWaqtIndex = 0; // 0..4
+let attWaqtIndex = 0;
+let attDaySelected = 1;
+let attDayInitialized = false;
 let attSearchQuery = '';
 let showPasswordInput = false;
+let showGhTokenInput = false;
 
 let draftNasihatPhoto = '';
 let draftNasihatDocName = '';
@@ -939,17 +702,11 @@ let ghSaveTimer = null;
 let lastRemoteRaw = '';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
-  '&': '&amp;',
-  '<': '&lt;',
-  '>': '&gt;',
-  '"': '&quot;',
-  "'": '&#39;'
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[c]));
 
 function normalizePin(val) {
-  return String(val ?? '')
-    .trim()
-    .replace(/[০-৯]/g, d => String(BN.indexOf(d)));
+  return String(val ?? '').trim().replace(/[০-৯]/g, d => String(BN.indexOf(d)));
 }
 
 async function sha256Hex(text) {
@@ -1029,17 +786,9 @@ function saveSession(nextSession) {
   } catch (e) {}
 }
 
-function isSuperAdmin() {
-  return Boolean(session && session.role === 'super');
-}
-
-function isImamAdmin() {
-  return Boolean(session && session.role === 'imam');
-}
-
-function isAnyAdmin() {
-  return isSuperAdmin() || isImamAdmin();
-}
+function isSuperAdmin() { return Boolean(session && session.role === 'super'); }
+function isImamAdmin() { return Boolean(session && session.role === 'imam'); }
+function isAnyAdmin() { return isSuperAdmin() || isImamAdmin(); }
 
 function canDo(permKey) {
   if (isSuperAdmin()) return true;
@@ -1173,10 +922,17 @@ function defaultData() {
     ['u9', 'm3', 'মোঃ মিলহাদ হাসান তামিম', 'রফিক মিয়া', 'আহম্মদ বাড়ী', '01845661471', true],
     ['u10', 'm3', 'ইমরান মিয়া', 'রফিক মিয়া', 'আহম্মদ বাড়ী', '01845661471', false],
     ['u11', 'm3', 'মোঃ ইয়ামিন', 'কামাল হোসেন', 'আহম্মদ বাড়ী', '01869191182', true],
-    ['u12', 'm4', 'মোঃ হোসাইন', 'জামাল হোসেন', 'উত্তরপাড়া', '01887303639', true],
-    ['u13', 'm5', 'মোঃ সিয়াম', 'মোঃ জাহাঙ্গীর আলম', 'দক্ষিণপাড়া', '01863421862', true],
-    ['u14', 'm6', 'মোঃ আব্দুর রহমান', 'মোঃ শাহীন মোল্লা', 'মোল্লা বাড়ী', '01875182297', true],
-    ['u15', 'm7', 'মোঃ নাজমুল হাসান', 'আব্দুল মান্নান', 'খিলপাড়া', '01755001144', true]
+    ['u12', 'm3', 'মোঃ তানভীর আহমেদ', 'আব্দুর রহমান', 'পশ্চিমপাড়া', '01712340001', true],
+    ['u13', 'm3', 'মোঃ সাকিবুল হাসান', 'মোঃ হানিফ', 'পশ্চিমপাড়া', '01712340002', true],
+    ['u14', 'm3', 'মোঃ নাজমুল হুদা', 'আব্দুল মতিন', 'পশ্চিমপাড়া', '01712340003', false],
+    ['u15', 'm3', 'মোঃ ফাহিম শাহরিয়ার', 'মোঃ ফারুক', 'পশ্চিমপাড়া', '01712340004', true],
+    ['u16', 'm3', 'মোঃ রাশেদুল ইসলাম', 'আবুল কালাম', 'পশ্চিমপাড়া', '01712340005', true],
+    ['u17', 'm3', 'মোঃ সাজ্জাদ হোসেন', 'মোঃ ইব্রাহিম', 'পশ্চিমপাড়া', '01712340006', true],
+    ['u18', 'm4', 'মোঃ হোসাইন', 'জামাল হোসেন', 'উত্তরপাড়া', '01887303639', true],
+    ['u19', 'm5', 'মোঃ সিয়াম', 'মোঃ জাহাঙ্গীর আলম', 'দক্ষিণপাড়া', '01863421862', true],
+    ['u20', 'm6', 'মোঃ আব্দুর রহমান', 'মোঃ শাহীন মোল্লা', 'মোল্লা বাড়ী', '01875182297', true],
+    ['u21', 'm7', 'মোঃ নাজমুল হাসান', 'আব্দুল মান্নান', 'খিলপাড়া', '01755001144', true],
+    ['u22', 'm8', 'মোঃ কামরুল ইসলাম', 'আব্দুল হালিম', 'রহমানিয়া পাড়া', '01766001155', false]
   ];
 
   const members = {};
@@ -1184,7 +940,7 @@ function defaultData() {
   sampleRows.forEach(([id, mosque, name, father, house, phone, student], idx) => {
     members[id] = { mosque, name, father, house, phone, student, fb: '', photo: '' };
     const d = {};
-    for (let day = 1; day <= 5; day++) {
+    for (let day = 1; day <= 6; day++) {
       if (idx % 2 === 0) d[day] = 'JJJJJ';
       else d[day] = day % 2 === 0 ? 'JJJJA' : 'MJJAA';
     }
@@ -1197,10 +953,10 @@ function defaultData() {
       role: 'ইমাম, চৈনপুর পশ্চিমপাড়া জামে মসজিদ',
       title: 'ফজরের জামাতের বরকত ও ৪০ দিনের নিয়মিত আমল',
       body: 'ফজরের সালাত জামাতে আদায় করা মুমিনের ঈমানি দৃঢ়তা ও সারাদিনের বরকতের মাধ্যম। আসুন আমরা সবাই নিয়মিত ফজরের জামাতে শরিক হওয়ার দৃঢ় সংকল্প করি।',
-      date: '2026-12-09',
+      date: '2026-12-10',
       photo: '',
       docName: 'ফজরের_জামাত_নির্দেশিকা.pdf',
-      docUrl: ''
+      docUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf'
     }
   };
 
@@ -1338,6 +1094,40 @@ function formatGitHubError(status) {
   return 'HTTP ' + status;
 }
 
+async function testGitHubConnection() {
+  const target = getRepoTarget();
+  const token = (GH.token || '').trim();
+  if (!target.owner || !target.repo) {
+    return toast('✗ GitHub Owner এবং Repo নাম লিখুন');
+  }
+  const repoApi = `https://api.github.com/repos/${encodeURIComponent(target.owner)}/${encodeURIComponent(target.repo)}`;
+  const headers = { 'Accept': 'application/vnd.github+json' };
+  if (token) headers['Authorization'] = 'Bearer ' + token;
+
+  try {
+    setSyncStatus('warn', 'কানেকশন যাচাই হচ্ছে...');
+    const res = await fetch(repoApi, { headers, cache: 'no-store' });
+    if (!res.ok) {
+      throw new Error(formatGitHubError(res.status));
+    }
+    const repoInfo = await res.json();
+    const canPush = Boolean(repoInfo.permissions && repoInfo.permissions.push);
+    if (token && !canPush && repoInfo.permissions) {
+      setSyncStatus('warn', 'শুধু Read অনুমতি আছে (Push নেই)');
+      toast('! টোকেনে শুধু Read অনুমতি আছে — Contents: Read & Write দিন');
+    } else if (token) {
+      setSyncStatus('ok', 'GitHub সংযোগ ও Write সক্রিয় ✓');
+      toast('✓ GitHub সংযোগ ও Write অনুমতি সফলভাবে যাচাই হয়েছে');
+    } else {
+      setSyncStatus('warn', 'Read-only সংযোগ (টোকেন নেই)');
+      toast('✓ রিপোজিটরি পাওয়া গেছে (লাইভ পুশের জন্য টোকেন দিন)');
+    }
+  } catch (err) {
+    setSyncStatus('err', err.message || 'সংযোগ ব্যর্থ');
+    toast('✗ ' + (err.message || 'GitHub সংযোগ ব্যর্থ'));
+  }
+}
+
 async function pushToGitHub(retry = true) {
   const target = getRepoTarget();
   const token = (GH.token || '').trim();
@@ -1352,7 +1142,7 @@ async function pushToGitHub(retry = true) {
     'Content-Type': 'application/json'
   };
   try {
-    setSyncStatus('warn', 'GitHub-এ সেভ হচ্ছে...');
+    setSyncStatus('warn', 'GitHub-এ লাইভ আপডেট হচ্ছে...');
     if (!ghSha) {
       const getRes = await fetch(`${api}?ref=${encodeURIComponent(target.branch)}&t=${Date.now()}`, { headers, cache: 'no-store' });
       if (getRes.ok) {
@@ -1370,7 +1160,7 @@ async function pushToGitHub(retry = true) {
     }, null, 2);
 
     const body = {
-      message: 'Update Rijalul Fajr data',
+      message: `Live update by ${isSuperAdmin() ? 'Super Admin' : 'Imam'}`,
       branch: target.branch,
       content: utf8ToB64(payload)
     };
@@ -1388,8 +1178,8 @@ async function pushToGitHub(retry = true) {
     ghSha = out.content?.sha || ghSha;
     ghDirty = false;
     lastRemoteRaw = payload;
-    setSyncStatus('ok', 'লাইভ আপডেট সক্রিয়');
-    toast('✓ লোকাল ও GitHub-এ সফলভাবে সংরক্ষিত হয়েছে');
+    setSyncStatus('ok', 'সব ডিভাইসে লাইভ আপডেট ✓');
+    toast('✓ লোকাল ও GitHub-এ লাইভ আপডেট সম্পন্ন হয়েছে');
   } catch (err) {
     setSyncStatus('err', err.message || 'সিঙ্ক ত্রুটি');
     toast('✗ লোকাল সেভ ঠিক আছে, কিন্তু ' + (err.message || 'GitHub ত্রুটি'));
@@ -1425,7 +1215,7 @@ async function pullFromGitHub(manual = false) {
       const rawUrl = `https://raw.githubusercontent.com/${encodeURIComponent(target.owner)}/${encodeURIComponent(target.repo)}/${encodeURIComponent(target.branch)}/${target.file}?t=${ts}`;
       const res = await fetch(rawUrl, { cache: 'no-store' });
       if (!res.ok) {
-        if (manual) toast('✗ সার্ভার থেকে ডেটা আনা যায়নি');
+        if (manual) toast('✗ সার্ভার থেকে ডেটা পাওয়া যায়নি');
         return;
       }
       text = await res.text();
@@ -1433,7 +1223,7 @@ async function pullFromGitHub(manual = false) {
 
     if (!text || text === lastRemoteRaw) {
       if (manual) toast('✓ সর্বশেষ তথ্যই লোড করা আছে');
-      setSyncStatus('ok', 'লোকাল ও সিঙ্ক প্রস্তুত');
+      setSyncStatus('ok', token ? 'লাইভ সিঙ্ক সক্রিয়' : 'লাইভ রিড সিঙ্ক চালু');
       return;
     }
 
@@ -1448,7 +1238,7 @@ async function pullFromGitHub(manual = false) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(S));
       } catch (e) {}
-      setSyncStatus('ok', 'লাইভ ডেটা আপডেট হয়েছে');
+      setSyncStatus('ok', 'নতুন ডেটা আপডেট হয়েছে ✓');
       render();
       if (manual) toast('✓ সার্ভার থেকে সর্বশেষ ডেটা আপডেট হয়েছে');
     }
@@ -1457,9 +1247,7 @@ async function pullFromGitHub(manual = false) {
   }
 }
 
-function syncNow() {
-  pullFromGitHub(true);
-}
+function syncNow() { pullFromGitHub(true); }
 
 function saveState(msg, logNote = '') {
   if (logNote && isAnyAdmin()) {
@@ -1476,7 +1264,7 @@ function saveState(msg, logNote = '') {
   if (isAnyAdmin() && (GH.token || '').trim()) {
     ghDirty = true;
     clearTimeout(ghSaveTimer);
-    ghSaveTimer = setTimeout(() => { pushToGitHub(true); }, 650);
+    ghSaveTimer = setTimeout(() => { pushToGitHub(true); }, 600);
   }
 }
 
@@ -1638,11 +1426,8 @@ async function requestNotificationPermission() {
   }
   try {
     const perm = await Notification.requestPermission();
-    if (perm === 'granted') {
-      toast('✓ নোটিফিকেশন অনুমতি সক্রিয় হয়েছে');
-    } else {
-      toast('! অনুমতি দেওয়া হয়নি (ইন-অ্যাপ রিমাইন্ডার সক্রিয় থাকবে)');
-    }
+    if (perm === 'granted') toast('✓ নোটিফিকেশন অনুমতি সক্রিয় হয়েছে');
+    else toast('! অনুমতি দেওয়া হয়নি (ইন-অ্যাপ রিমাইন্ডার সক্রিয় থাকবে)');
     render();
   } catch (e) {
     toast('✗ অনুমতি অনুরোধে সমস্যা হয়েছে');
@@ -1657,9 +1442,7 @@ function triggerWaqtNotification(waqtKey, timeStr, isTest = false) {
   const body = `রিজালুল ফজর: ${label} (${bn(timeStr)}) ওয়াক্তের সালাত হাজিরা ও ট্র্যাকিং এন্ট্রি সম্পন্ন করুন।`;
 
   activeWaqtBanner = { waqtKey, label, timeStr, title, body, isTest };
-  if (S.waqtReminder && S.waqtReminder.soundEnabled !== false) {
-    playReminderChime();
-  }
+  if (S.waqtReminder && S.waqtReminder.soundEnabled !== false) playReminderChime();
 
   if ('Notification' in window && Notification.permission === 'granted') {
     try {
@@ -1792,7 +1575,9 @@ function renderHeader() {
   });
   const todayPct = totalMembers ? Math.round((todayFajrPresent / totalMembers) * 100) : 0;
   const cls = syncState === 'ok' ? '' : syncState === 'warn' ? 'warn' : 'err';
-  const statusPillText = isAnyAdmin() ? `${session.label} · ${syncLabel}` : syncLabel;
+
+  const roleBadgeClass = isSuperAdmin() ? 'active-super' : isImamAdmin() ? 'active-imam' : '';
+  const roleBadgeText = isSuperAdmin() ? '👑 সুপার অ্যাডমিন' : isImamAdmin() ? '🕌 ইমাম অ্যাক্সেস' : '🔓 লগইন';
 
   document.getElementById('hdr').innerHTML = `
   <div class="hero-outer">
@@ -1805,13 +1590,16 @@ function renderHeader() {
 
     <div class="hdr-inner">
       <div class="top-bar">
-        <button class="icon-btn" onclick="syncNow()" title="সার্ভার থেকে সর্বশেষ ডেটা রিফ্রেশ করুন">
+        <button class="icon-btn" onclick="syncNow()" title="GitHub থেকে সর্বশেষ ডেটা রিফ্রেশ করুন">
           <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
         </button>
 
-        <span class="sync-pill" id="syncPill" onclick="go(isAnyAdmin() ? 'admin' : 'login')"><span class="sync-dot ${cls}"></span>${esc(statusPillText)}</span>
+        <div class="status-cluster">
+          <span class="sync-pill" id="syncPill" onclick="syncNow()" title="ক্লিক করে লাইভ সিঙ্ক করুন"><span class="sync-dot ${cls}"></span>${esc(syncLabel)}</span>
+          <span class="role-pill ${roleBadgeClass}" onclick="go('profile')">${roleBadgeText}</span>
+        </div>
 
-        <button class="icon-btn" onclick="go(isAnyAdmin() ? 'admin' : 'login')" title="${isAnyAdmin() ? 'অ্যাডমিন প্যানেল' : 'অ্যাডমিন লগইন'}">
+        <button class="icon-btn" onclick="go('profile')" title="${isAnyAdmin() ? 'প্রোফাইল ও GitHub সেটিংস' : 'অ্যাডমিন / ইমাম লগইন'}">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5.5 19.5c1.5-3.2 4-4.7 6.5-4.7s5 1.5 6.5 4.7"/><circle cx="12" cy="12" r="10"/></svg>
         </button>
       </div>
@@ -1881,22 +1669,11 @@ function renderBottomNav() {
   `).join('');
 }
 
-/* ৫ ওয়াক্ত সময় আপডেট (হোম থেকে অ্যাডমিন বা ইমাম এডিট করতে পারবেন) */
-function saveInlineWaqtTime(k, val) {
-  if (!canDo('editMosque')) return toast('✗ সময় পরিবর্তন করতে লগইন করুন');
-  const cleanVal = (val || '').trim();
-  if (!cleanVal) return;
-  S.waqtReminder = S.waqtReminder || { enabled: true, soundEnabled: true, times: { ...DEFAULT_WAQT_TIMES } };
-  S.waqtReminder.times = { ...(S.waqtReminder.times || DEFAULT_WAQT_TIMES), [k]: cleanVal };
-  saveState(`✓ ${WAQT_LABELS[k]} নামাজের সময় (${bn(cleanVal)}) সংরক্ষিত হয়েছে`, `${WAQT_LABELS[k]} ওয়াক্তের সময় ${cleanVal} করেছেন`);
-}
-
 /* ১. হোম পেজ */
 function viewHome() {
   const d = todayD();
   const waqtCfg = S.waqtReminder || defaultData().waqtReminder;
   const permStatus = ('Notification' in window) ? Notification.permission : 'unsupported';
-  const canEditTimes = canDo('editMosque');
 
   const mosqueCards = mids.map(m => {
     const info = M(m);
@@ -1929,29 +1706,21 @@ function viewHome() {
     <div class="row" style="justify-content:space-between">
       <div>
         <h3 style="margin-bottom:2px">🕌 দৈনিক ৫ ওয়াক্ত নামাজের সময়সূচি ও রিমাইন্ডার</h3>
-        <div class="mu">
-          অটো নোটিফিকেশন: ${waqtCfg.enabled ? '<b style="color:var(--ok)">চালু</b>' : '<b style="color:var(--no)">বন্ধ</b>'}
-          · ব্রাউজার অনুমতি: <b>${esc(permStatus)}</b>
-          ${canEditTimes ? ' · <span style="color:var(--pr)">সময় পরিবর্তন করলে সাথে সাথে সেভ হয়</span>' : ''}
-        </div>
+        <div class="mu">অটো নোটিফিকেশন: ${waqtCfg.enabled ? '<b style="color:var(--ok)">চালু</b>' : '<b style="color:var(--no)">বন্ধ</b>'} · ব্রাউজার অনুমতি: <b>${esc(permStatus)}</b></div>
       </div>
       <div class="row">
-        <button class="btn sm gold" onclick="requestNotificationPermission()">🔔 রিমাইন্ডার চালু করুন</button>
+        <button class="btn sm gold" onclick="requestNotificationPermission()">🔔 রিমাইন্ডার অনুমতি</button>
         <button class="btn sm g" onclick="triggerWaqtNotification('fajr', (S.waqtReminder && S.waqtReminder.times && S.waqtReminder.times.fajr) || '05:00', true)">▶ টেস্ট</button>
       </div>
     </div>
 
     <div class="grid-m" style="margin-top:10px">
-      ${WAQT_KEYS.map(k => {
-        const tVal = (waqtCfg.times && waqtCfg.times[k]) || DEFAULT_WAQT_TIMES[k];
-        return `
+      ${WAQT_KEYS.map(k => `
         <div class="waqt-time-pill">
           <span>${WAQT_LABELS[k]}</span>
-          ${canEditTimes
-            ? `<input type="time" style="width:auto;margin:0;padding:4px 7px;font-size:13px" value="${esc(tVal)}" onchange="saveInlineWaqtTime('${k}', this.value)">`
-            : `<b>${bn(tVal)}</b>`}
-        </div>`;
-      }).join('')}
+          <b>${bn((waqtCfg.times && waqtCfg.times[k]) || DEFAULT_WAQT_TIMES[k])}</b>
+        </div>
+      `).join('')}
     </div>
   </div>
 
@@ -1973,7 +1742,7 @@ function viewMosquesList() {
         <h2>🕌 চৈনপুরের ৮টি নিবন্ধিত মসজিদ</h2>
         <p class="mu">যেকোনো মসজিদে ক্লিক করে ইমাম ও খতিব সাহেবের তথ্য এবং মুসল্লি তালিকা দেখুন বা আপডেট করুন।</p>
       </div>
-      ${canDo('addMusolli') ? `<button class="btn green sm" onclick="attMosqueFilter='m3';go('mosques')">+ মুসল্লি অ্যাড</button>` : ''}
+      ${!isAnyAdmin() ? `<button class="btn gold sm" onclick="go('profile')">🔐 ইমাম/অ্যাডমিন লগইন</button>` : ''}
     </div>
     <div class="grid-m" style="margin-top:8px">
       ${mids.map((m, idx) => {
@@ -2068,7 +1837,7 @@ function viewMosque(m) {
     </div>
 
     <div class="row" style="margin-top:10px">
-      <button class="btn" onclick="saveMosque('${m}')">✓ তথ্য সংরক্ষণ করুন</button>
+      <button class="btn" onclick="saveMosque('${m}')">✓ তথ্য সংরক্ষণ ও লাইভ আপডেট</button>
     </div>
   </div>` : ''}
 
@@ -2194,11 +1963,8 @@ function viewProfileDetail(id) {
 }
 
 /* ৩. দ্রুত ও স্মুথ হাজিরা সিস্টেম + মসজিদভিত্তিক একসাথে উপস্থিতি বাটন */
-function bulkMarkMosqueAttendance(mosqueId, statusChar = 'J', waqtIdx = attWaqtIndex) {
-  if (!canDo('updateAttendance')) {
-    return toast('✗ হাজিরা দিতে লগইন করুন');
-  }
-  const d = todayD();
+function bulkMarkMosqueAttendance(mosqueId, statusChar = 'J', waqtIdx = attWaqtIndex, dayNum = attDaySelected) {
+  if (!canDo('updateAttendance')) return toast('✗ হাজিরা দিতে লগইন করুন');
   const q = attSearchQuery.trim().toLowerCase();
   const targets = memByMosque(mosqueId).filter(u => !q || (u.name || '').toLowerCase().includes(q) || (u.house || '').toLowerCase().includes(q));
   if (!targets.length) return toast('✗ এই মসজিদে কোনো মুসল্লি পাওয়া যায়নি');
@@ -2206,24 +1972,22 @@ function bulkMarkMosqueAttendance(mosqueId, statusChar = 'J', waqtIdx = attWaqtI
   targets.forEach(u => {
     const a = S.att[u.id] || { d: {}, note: '' };
     const dd = { ...(a.d || {}) };
-    const arr = [...(dd[d] || '-----')];
+    const arr = [...(dd[dayNum] || '-----')];
     arr[waqtIdx] = statusChar;
-    dd[d] = arr.join('');
+    dd[dayNum] = arr.join('');
     S.att[u.id] = { ...a, d: dd };
   });
 
-  const stLabel = statusChar === 'J' ? 'উপস্থিত' : statusChar === 'M' ? 'অনুপস্থিত' : statusChar === 'A' ? 'কাজা/একা' : 'রিসেট';
+  const stLabel = statusChar === 'J' ? 'উপস্থিত' : statusChar === 'M' ? 'অনুপস্থিত' : statusChar === 'A' ? 'কাজা' : 'রিসেট';
   saveState(
-    `✓ ${M(mosqueId).name}-এর ${bn(targets.length)} জনকে ${PR[waqtIdx]} ওয়াক্তে ${stLabel} দেওয়া হয়েছে`,
-    `${M(mosqueId).name}-এর ${targets.length} জনকে দিন ${bn(d)} (${PR[waqtIdx]}) একসাথে ${stLabel} দিয়েছেন`
+    `✓ ${M(mosqueId).name}-এর ${bn(targets.length)} জনকে দিন ${bn(dayNum)} (${PR[waqtIdx]}) ${stLabel} দেওয়া হয়েছে`,
+    `${M(mosqueId).name}-এর ${targets.length} জনকে দিন ${bn(dayNum)} (${PR[waqtIdx]}) একসাথে ${stLabel} দিয়েছেন`
   );
 }
 
 function quickSetSinglePrayer(id, d, k, v) {
   const u = S.members[id];
-  if (!u || !canDo('updateAttendance')) {
-    return toast('✗ হাজিরা দিতে লগইন করুন');
-  }
+  if (!u || !canDo('updateAttendance')) return toast('✗ হাজিরা দিতে লগইন করুন');
   const a = S.att[id] || { d: {}, note: '' };
   const dd = { ...(a.d || {}) };
   const arr = [...(dd[d] || '-----')];
@@ -2234,7 +1998,11 @@ function quickSetSinglePrayer(id, d, k, v) {
 }
 
 function viewAttendance() {
-  const d = todayD();
+  if (!attDayInitialized) {
+    attDaySelected = todayD();
+    attDayInitialized = true;
+  }
+  const d = attDaySelected;
   const allMosqueList = memByMosque(attMosqueFilter);
   const q = attSearchQuery.trim().toLowerCase();
   const list = q
@@ -2253,7 +2021,7 @@ function viewAttendance() {
     <div class="row" style="justify-content:space-between;align-items:flex-start">
       <div>
         <h2>✅ দ্রুত সালাত হাজিরা (দিন ${bn(d)})</h2>
-        <p class="mu">মসজিদ ও ওয়াক্ত নির্বাচন করে এক ট্যাপে হাজিরা দিন অথবা একসাথে সকলের উপস্থিতি দিন।</p>
+        <p class="mu">মসজিদ, দিন ও ওয়াক্ত নির্বাচন করে এক ট্যাপে হাজিরা দিন অথবা একসাথে সকলের উপস্থিতি দিন।</p>
       </div>
       ${!isAnyAdmin() ? `<button class="btn gold sm" onclick="go('profile')">🔐 লগইন করুন</button>` : ''}
     </div>
@@ -2266,10 +2034,17 @@ function viewAttendance() {
       `).join('')}
     </div>
 
-    <div class="row" style="margin-bottom:8px">
-      ${PR.map((pName, idx) => `
-        <button class="btn sm ${attWaqtIndex === idx ? '' : 'g'}" onclick="attWaqtIndex=${idx};render()">${pName}</button>
-      `).join('')}
+    <div class="row" style="justify-content:space-between;margin-bottom:8px">
+      <div class="row">
+        ${PR.map((pName, idx) => `
+          <button class="btn sm ${attWaqtIndex === idx ? '' : 'g'}" onclick="attWaqtIndex=${idx};render()">${pName}</button>
+        `).join('')}
+      </div>
+      <div style="min-width:125px">
+        <select style="margin:0;padding:6px 8px;font-size:13px" onchange="attDaySelected=Number(this.value)||1;render()">
+          ${days40.map(dayNum => `<option value="${dayNum}" ${d === dayNum ? 'selected' : ''}>দিন ${bn(dayNum)} ${dayNum === todayD() ? '(আজ)' : ''}</option>`).join('')}
+        </select>
+      </div>
     </div>
 
     <div class="grid-m" style="margin-bottom:10px">
@@ -2283,10 +2058,10 @@ function viewAttendance() {
 
     ${canEdit ? `
     <div class="row" style="background:var(--soft);border:1px solid var(--bd);border-radius:12px;padding:10px;margin-bottom:12px;justify-content:space-between">
-      <div style="font-size:13px;font-weight:700;color:var(--pr2)">⚡ ${esc(M(attMosqueFilter).name)} — ${PR[attWaqtIndex]}:</div>
+      <div style="font-size:13px;font-weight:700;color:var(--pr2)">⚡ ${esc(M(attMosqueFilter).name)} — দিন ${bn(d)} (${PR[attWaqtIndex]}):</div>
       <div class="row">
-        <button class="btn sm green" onclick="bulkMarkMosqueAttendance('${attMosqueFilter}','J',${attWaqtIndex})">✓ সবাইকে উপস্থিত দিন</button>
-        <button class="btn sm g" onclick="bulkMarkMosqueAttendance('${attMosqueFilter}','-',${attWaqtIndex})">↺ রিসেট</button>
+        <button class="btn sm green" onclick="bulkMarkMosqueAttendance('${attMosqueFilter}','J',${attWaqtIndex},${d})">✓ সবাইকে উপস্থিত দিন</button>
+        <button class="btn sm g" onclick="bulkMarkMosqueAttendance('${attMosqueFilter}','-',${attWaqtIndex},${d})">↺ রিসেট</button>
       </div>
     </div>` : ''}
 
@@ -2312,9 +2087,9 @@ function viewAttendance() {
                   <div class="row" style="justify-content:center;gap:5px">
                     <button class="quick-att-chip ${activeChar === 'J' ? 'on-J' : ''}" onclick="quickSetSinglePrayer('${u.id}',${d},${attWaqtIndex},'J')">উপস্থিত</button>
                     <button class="quick-att-chip ${activeChar === 'M' ? 'on-M' : ''}" onclick="quickSetSinglePrayer('${u.id}',${d},${attWaqtIndex},'M')">অনুপস্থিত</button>
-                    <button class="quick-att-chip ${activeChar === 'A' ? 'on-A' : ''}" onclick="quickSetSinglePrayer('${u.id}',${d},${attWaqtIndex},'A')">কাজা/অন্যান্য</button>
+                    <button class="quick-att-chip ${activeChar === 'A' ? 'on-A' : ''}" onclick="quickSetSinglePrayer('${u.id}',${d},${attWaqtIndex},'A')">কাজা</button>
                   </div>
-                ` : `<span class="s ${activeChar === '-' ? '' : activeChar}">${activeChar === 'J' ? '✓ উপস্থিত' : activeChar === 'M' ? '✗ অনুপস্থিত' : activeChar === 'A' ? 'কাজা/অন্যান্য' : '·'}</span>`}
+                ` : `<span class="s ${activeChar === '-' ? '' : activeChar}">${activeChar === 'J' ? '✓ উপস্থিত' : activeChar === 'M' ? '✗ অনুপস্থিত' : activeChar === 'A' ? 'কাজা' : '·'}</span>`}
               </td>
             </tr>`;
           }).join('') || `<tr><td colspan="2" class="mu">কোনো মুসল্লি পাওয়া যায়নি</td></tr>`}
@@ -2346,10 +2121,7 @@ function handleNasihatPhoto(input) {
 function handleNasihatDocFile(input) {
   const f = input.files && input.files[0];
   if (!f) return;
-  if (f.size > 1500000) {
-    toast('✗ ফাইল ১.৫ MB-এর কম হতে হবে');
-    return;
-  }
+  if (f.size > 1500000) return toast('✗ ফাইল ১.৫ MB-এর কম হতে হবে');
   const reader = new FileReader();
   reader.onload = () => {
     draftNasihatDocName = f.name;
@@ -2361,9 +2133,7 @@ function handleNasihatDocFile(input) {
 }
 
 function addNasihatPost() {
-  if (!canDo('postNasihat')) {
-    return toast('✗ নসিহত পোস্ট করতে লগইন করুন');
-  }
+  if (!canDo('postNasihat')) return toast('✗ নসিহত পোস্ট করতে লগইন করুন');
   const defaultAuthor = isSuperAdmin() ? 'সুপার অ্যাডমিন' : 'ইমাম সাহেব';
   const author = ((document.getElementById('nhAuthor')?.value || '').trim()) || defaultAuthor;
   const role = (document.getElementById('nhRole')?.value || '').trim();
@@ -2518,7 +2288,45 @@ function viewAwards() {
   </div>`;
 }
 
-/* ৬. প্রোফাইল ও সিঙ্গেল-ইনপুট অটো-ডিটেক্ট লগইন */
+/* ৬. প্রোফাইল ও সিঙ্গেল-ইনপুট অটো-ডিটেক্ট লগইন + উভয় রোলের জন্য GitHub টোকেন কার্ড */
+function renderGitHubSyncCard() {
+  const target = getRepoTarget();
+  const hasToken = Boolean((GH.token || '').trim());
+  return `
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <div>
+        <h3 style="margin-bottom:2px">🌐 GitHub লাইভ সিঙ্ক ও টোকেন সেটিংস</h3>
+        <div class="mu">এখানে GitHub টোকেন ও রিপোজিটরি সেভ করলে যেকোনো ফোন থেকে আপডেট দিলে <b>সবার ডিভাইসে লাইভ আপডেট</b> হয়ে যাবে।</div>
+      </div>
+      <span style="padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:${hasToken ? '#dcfce7' : '#fef3c7'};color:${hasToken ? '#166534' : '#92400e'}">
+        ${hasToken ? '✓ টোকেন সংযুক্ত' : '! টোকেন দেওয়া নেই'}
+      </span>
+    </div>
+
+    <div class="grid-m" style="margin-top:8px">
+      <div><label class="mu">GitHub Owner (ইউজারনেম)</label><input id="ghOwner" value="${esc(GH.owner || target.owner)}" placeholder="mdfaruk6420"></div>
+      <div><label class="mu">GitHub Repo (রিপোজিটরি)</label><input id="ghRepo" value="${esc(GH.repo || target.repo)}" placeholder="Rijalul-Fajar"></div>
+      <div><label class="mu">Branch (ব্রাঞ্চ)</label><input id="ghBranch" value="${esc(GH.branch || 'main')}" placeholder="main"></div>
+      <div><label class="mu">Data File Path</label><input id="ghFile" value="${esc(GH.file || 'data.json')}" placeholder="data.json"></div>
+    </div>
+
+    <div style="margin-top:6px">
+      <label class="mu"><b>GitHub Personal Access Token (Contents: Read &amp; Write):</b></label>
+      <div class="row" style="gap:6px">
+        <input id="ghToken" type="${showGhTokenInput ? 'text' : 'password'}" value="${esc(GH.token)}" placeholder="github_pat_... অথবা ghp_..." style="flex:1">
+        <button class="btn g sm" type="button" onclick="showGhTokenInput=!showGhTokenInput;render()">${showGhTokenInput ? 'লুকান' : 'দেখুন'}</button>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:10px">
+      <button class="btn green" onclick="saveGitHubSettings()">💾 সেভ ও কানেকশন টেস্ট</button>
+      <button class="btn" onclick="pushToGitHub(true)">☁️ Push Now (সার্ভারে পাঠান)</button>
+      <button class="btn g" onclick="pullFromGitHub(true)">⬇ Pull Now (সার্ভার থেকে আনুন)</button>
+    </div>
+  </div>`;
+}
+
 function viewLoginCard(compact = false) {
   return `
   <div class="card" style="${compact ? '' : 'max-width:460px;margin:12px auto'}">
@@ -2612,12 +2420,14 @@ function viewProfile() {
       <div class="row" style="justify-content:space-between">
         <div>
           <span style="background:rgba(255,255,255,.15);padding:2px 9px;border-radius:999px;font-size:12px;color:var(--gold2)">ইমাম অ্যাক্সেস</span>
-          <h2 style="margin-top:4px;color:var(--gold2)">ইমাম প্রোফাইল ও কন্ট্রোল</h2>
-          <div style="font-size:13.5px;opacity:.92">আপনি যেকোনো মসজিদের ইমাম/খতিব তথ্য, মুসল্লি অ্যাড, হাজিরা ও নসিহত আপডেট করতে পারবেন।</div>
+          <h2 style="margin-top:4px;color:var(--gold2)">ইমাম প্রোফাইল ও লাইভ কন্ট্রোল</h2>
+          <div style="font-size:13.5px;opacity:.92">আপনি যেকোনো মসজিদের ইমাম/খতিব তথ্য, মুসল্লি অ্যাড, হাজিরা ও নসিহত আপডেট করলে তা সবার ডিভাইসে লাইভ আপডেট হবে।</div>
         </div>
         <button class="btn sm d" onclick="doLogout()">লগআউট</button>
       </div>
     </div>
+
+    ${renderGitHubSyncCard()}
 
     <div class="card">
       <h3>দ্রুত কার্যক্রম</h3>
@@ -2629,7 +2439,6 @@ function viewProfile() {
     </div>`;
   }
 
-  const target = getRepoTarget();
   const waqtCfg = S.waqtReminder || defaultData().waqtReminder;
   const bannerCfg = S.footerBanner || defaultData().footerBanner;
   const permStatus = ('Notification' in window) ? Notification.permission : 'unsupported';
@@ -2648,9 +2457,9 @@ function viewProfile() {
 
   <div class="tab-pills">
     <button class="btn sm ${adminTab === 'overview' ? '' : 'g'}" onclick="adminTab='overview';render()">পাসওয়ার্ড ও তারিখ</button>
+    <button class="btn sm ${adminTab === 'sync' ? '' : 'g'}" onclick="adminTab='sync';render()">GitHub লাইভ সিঙ্ক</button>
     <button class="btn sm ${adminTab === 'waqt' ? '' : 'g'}" onclick="adminTab='waqt';render()">৫ ওয়াক্ত নোটিফিকেশন</button>
     <button class="btn sm ${adminTab === 'banner' ? '' : 'g'}" onclick="adminTab='banner';render()">ফুটার সৌজন্যে এডিট</button>
-    <button class="btn sm ${adminTab === 'sync' ? '' : 'g'}" onclick="adminTab='sync';render()">GitHub সিঙ্ক</button>
     <button class="btn sm ${adminTab === 'logs' ? '' : 'g'}" onclick="adminTab='logs';render()">কার্যক্রম লগ (${bn((S.activityLogs || []).length)})</button>
   </div>
 
@@ -2677,6 +2486,8 @@ function viewProfile() {
     </div>
   </div>` : ''}
 
+  ${adminTab === 'sync' ? renderGitHubSyncCard() : ''}
+
   ${adminTab === 'waqt' ? `
   <div class="card">
     <h3>🔔 প্রতিদিন ৫ ওয়াক্ত নামাজের সময় অটো নোটিফিকেশন</h3>
@@ -2702,7 +2513,7 @@ function viewProfile() {
 
   ${adminTab === 'banner' ? `
   <div class="card">
-    <h3>🎨 নিচের ফুটার “সৌজন্যে” ব্যানার সম্পাদনা (শুধুমাত্র অ্যাডমিন)</h3>
+    <h3>🎨 নিচের ফুটার “সৌজন্যে” ব্যানার সম্পাদনা (শুধুমাত্র সুপার অ্যাডমিন)</h3>
     <p class="mu">এই ব্যানারটি শুধুমাত্র পেজের একদম নিচে ফুটারে দেখানো হয়। এখান থেকে লেখা বা ঠিকানা পরিবর্তন করতে পারবেন।</p>
     <div class="row" style="margin-bottom:8px">
       <label class="perm-item"><input type="checkbox" id="fb_en" ${bannerCfg.enabled !== false ? 'checked' : ''}> ফুটার ব্যানার দেখান</label>
@@ -2719,27 +2530,6 @@ function viewProfile() {
     </div>
     <div class="row" style="margin-top:10px">
       <button class="btn green" onclick="saveFooterBannerConfig()">✓ ফুটার ব্যানার সংরক্ষণ করুন</button>
-    </div>
-  </div>` : ''}
-
-  ${adminTab === 'sync' ? `
-  <div class="card">
-    <h3>🌐 GitHub লাইভ সিঙ্ক সেটিংস</h3>
-    <p class="mu">সঠিক Owner, Repo, Branch এবং Contents Read &amp; Write স্কোপসহ Personal Access Token দিলে আপডেট GitHub-এ যাবে; টোকেন না থাকলে লোকাল স্টোরেজে সব কাজ নির্বিঘ্নে চলবে।</p>
-    <div class="grid-m">
-      <div><label class="mu">GitHub Owner</label><input id="ghOwner" value="${esc(GH.owner || target.owner)}"></div>
-      <div><label class="mu">GitHub Repo</label><input id="ghRepo" value="${esc(GH.repo || target.repo)}"></div>
-      <div><label class="mu">Branch</label><input id="ghBranch" value="${esc(GH.branch || 'main')}"></div>
-      <div><label class="mu">Data File</label><input id="ghFile" value="${esc(GH.file || 'data.json')}"></div>
-    </div>
-    <div style="margin-top:6px">
-      <label class="mu">GitHub Personal Access Token</label>
-      <input id="ghToken" type="password" value="${esc(GH.token)}" placeholder="github_pat_... অথবা ghp_...">
-    </div>
-    <div class="row" style="margin-top:10px">
-      <button class="btn" onclick="saveGitHubSettings()">💾 সেভ ও সিঙ্ক করুন</button>
-      <button class="btn g" onclick="pushToGitHub(true)">☁️ এখনই পুশ করুন</button>
-      <button class="btn g" onclick="pullFromGitHub(true)">⬇ সার্ভার থেকে আনুন</button>
     </div>
   </div>` : ''}
 
@@ -2803,8 +2593,8 @@ function saveFooterBannerConfig() {
   saveState('✓ ফুটার সৌজন্যে ব্যানার আপডেট হয়েছে', 'ফুটার সৌজন্যে ব্যানার সম্পাদনা করেছেন');
 }
 
-function saveGitHubSettings() {
-  if (!isSuperAdmin()) return;
+async function saveGitHubSettings() {
+  if (!isAnyAdmin()) return toast('✗ লগইন করুন');
   const owner = (document.getElementById('ghOwner')?.value || '').trim();
   const repo = (document.getElementById('ghRepo')?.value || '').trim();
   const branch = (document.getElementById('ghBranch')?.value || 'main').trim() || 'main';
@@ -2812,9 +2602,8 @@ function saveGitHubSettings() {
   const token = (document.getElementById('ghToken')?.value || '').trim();
   saveGhCfg({ owner, repo, branch, file, token });
   ghSha = null;
-  toast('✓ GitHub সেটিংস সংরক্ষিত হয়েছে');
-  if (token) pushToGitHub(true);
-  else pullFromGitHub(true);
+  render();
+  await testGitHubConnection();
 }
 
 function saveMosque(m) {
@@ -2911,9 +2700,13 @@ function render() {
 function bootApp() {
   render();
   checkFiveWaqtAutoNotifications();
-  if ((GH.token || '').trim()) {
+  const target = getRepoTarget();
+  if (target.owner && target.repo) {
     pullFromGitHub(false);
-    setInterval(() => pullFromGitHub(false), 30000);
+    setInterval(() => pullFromGitHub(false), 25000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') pullFromGitHub(false);
+    });
   } else {
     setSyncStatus('ok', 'লোকাল মোড সক্রিয়');
   }
