@@ -332,6 +332,16 @@
       "student": true,
       "fb": "",
       "photo": ""
+    },
+    "mmxgswvzd5dv": {
+      "mosque": "m1",
+      "name": "সামিউন বাসীর",
+      "father": "নজরুল ইসলাম",
+      "house": "মতি উল্লাহ সরকার বাড়ি",
+      "phone": "01825890880",
+      "student": true,
+      "fb": "",
+      "photo": ""
     }
   },
   "att": {
@@ -435,6 +445,10 @@
     "mmxgsw5q2cbz": {
       "d": {},
       "note": ""
+    },
+    "mmxgswvzd5dv": {
+      "d": {},
+      "note": ""
     }
   },
   "awards": {
@@ -464,6 +478,13 @@
   },
   "imamSharedPin": "4578",
   "activityLogs": [
+    {
+      "id": "log_mxgswvzd_m3o5",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "নতুন মুসল্লি যোগ করেছেন: সামিউন বাসীর (চৈনপুর পূর্বপাড়া জামে মসজিদ)",
+      "time": "১০/১২/২০২৬, ৬:১০:৪৯ AM"
+    },
     {
       "id": "log_mxgsw5q2_x5ue",
       "actor": "ইমাম অ্যাক্সেস",
@@ -747,5 +768,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-10T00:10:16.287Z"
+  "updatedAt": "2026-12-10T00:10:50.328Z"
 }
