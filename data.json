@@ -474,7 +474,7 @@
     },
     "mmxgsmh8v9d9": {
       "d": {
-        "1": "M----"
+        "1": "A----"
       },
       "note": ""
     },
@@ -602,6 +602,13 @@
   },
   "imamSharedPin": "4578",
   "activityLogs": [
+    {
+      "id": "log_mxgtbsgu_9phv",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "সাব্বির আহমেদ-এর দিন ১ (ফজর) হাজিরা আপডেট করেছেন",
+      "time": "১০/১২/২০২৬, ৬:২২:২৪ AM"
+    },
     {
       "id": "log_mxgtbrro_eqym",
       "actor": "ইমাম অ্যাক্সেস",
@@ -969,5 +976,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-10T00:22:24.705Z"
+  "updatedAt": "2026-12-10T00:22:29.093Z"
 }
