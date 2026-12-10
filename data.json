@@ -212,6 +212,16 @@
       "student": true,
       "fb": "",
       "photo": ""
+    },
+    "mmxgsj784z5t": {
+      "mosque": "m1",
+      "name": "আবরার হোসাইন আবুর",
+      "father": "মোঃ কবির হোসেন",
+      "house": "সাহেব আলী খলিফা বাড়ি",
+      "phone": "01952168622",
+      "student": true,
+      "fb": "",
+      "photo": ""
     }
   },
   "att": {
@@ -267,6 +277,10 @@
     "mmxgrqjl4riv": {
       "d": {},
       "note": ""
+    },
+    "mmxgsj784z5t": {
+      "d": {},
+      "note": ""
     }
   },
   "awards": {
@@ -296,6 +310,13 @@
   },
   "imamSharedPin": "4578",
   "activityLogs": [
+    {
+      "id": "log_mxgsj784_tvn5",
+      "actor": "সুপার অ্যাডমিন",
+      "role": "super",
+      "text": "নতুন মুসল্লি যোগ করেছেন: আবরার হোসাইন আবুর (চৈনপুর পূর্বপাড়া জামে মসজিদ)",
+      "time": "১০/১২/২০২৬, ৬:০০:১১ AM"
+    },
     {
       "id": "log_mxgrvck8_d11e",
       "actor": "সুপার অ্যাডমিন",
@@ -474,5 +495,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-09T23:41:40.474Z"
+  "updatedAt": "2026-12-10T00:00:11.712Z"
 }
