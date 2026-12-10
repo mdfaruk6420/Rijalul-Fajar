@@ -302,6 +302,16 @@
       "student": true,
       "fb": "",
       "photo": ""
+    },
+    "mmxgsu3cbw71": {
+      "mosque": "m1",
+      "name": "ফাহাদ",
+      "father": "জামান",
+      "house": "আফসুদ্দিন বাড়ি",
+      "phone": "",
+      "student": true,
+      "fb": "",
+      "photo": ""
     }
   },
   "att": {
@@ -393,6 +403,10 @@
     "mmxgst753ji2": {
       "d": {},
       "note": ""
+    },
+    "mmxgsu3cbw71": {
+      "d": {},
+      "note": ""
     }
   },
   "awards": {
@@ -422,6 +436,13 @@
   },
   "imamSharedPin": "4578",
   "activityLogs": [
+    {
+      "id": "log_mxgsu3cb_gn8b",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "নতুন মুসল্লি যোগ করেছেন: ফাহাদ (চৈনপুর পূর্বপাড়া জামে মসজিদ)",
+      "time": "১০/১২/২০২৬, ৬:০৮:৩৯ AM"
+    },
     {
       "id": "log_mxgst753_702v",
       "actor": "ইমাম অ্যাক্সেস",
@@ -677,5 +698,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-10T00:07:58.156Z"
+  "updatedAt": "2026-12-10T00:08:39.923Z"
 }
