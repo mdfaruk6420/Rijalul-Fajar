@@ -623,7 +623,7 @@
     },
     "mmxgyj7rkdov": {
       "d": {
-        "1": "J----"
+        "1": "JJJ--"
       },
       "note": ""
     }
@@ -655,6 +655,20 @@
   },
   "imamSharedPin": "4578",
   "activityLogs": [
+    {
+      "id": "log_mxgyk26w_bfwz",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "বসজদবভ-এর দিন ১ (আসর) হাজিরা আপডেট করেছেন",
+      "time": "১০/১২/২০২৬, ৮:৪৮:৪৮ AM"
+    },
+    {
+      "id": "log_mxgyk0n2_squu",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "বসজদবভ-এর দিন ১ (জোহর) হাজিরা আপডেট করেছেন",
+      "time": "১০/১২/২০২৬, ৮:৪৮:৪৬ AM"
+    },
     {
       "id": "log_mxgyjz3w_3rc2",
       "actor": "ইমাম অ্যাক্সেস",
@@ -1372,5 +1386,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-10T02:48:45.544Z"
+  "updatedAt": "2026-12-10T02:48:50.883Z"
 }
