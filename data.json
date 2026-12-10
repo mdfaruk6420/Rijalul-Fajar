@@ -282,6 +282,16 @@
       "student": true,
       "fb": "",
       "photo": ""
+    },
+    "mmxgssrxexdm": {
+      "mosque": "m1",
+      "name": "আব্দুল্লাহ",
+      "father": "বিল্লাল",
+      "house": "মতি উল্লাহ সরকার বাড়ি",
+      "phone": "01720359128",
+      "student": true,
+      "fb": "",
+      "photo": ""
     }
   },
   "att": {
@@ -365,6 +375,10 @@
     "mmxgsrzrc8p4": {
       "d": {},
       "note": ""
+    },
+    "mmxgssrxexdm": {
+      "d": {},
+      "note": ""
     }
   },
   "awards": {
@@ -394,6 +408,13 @@
   },
   "imamSharedPin": "4578",
   "activityLogs": [
+    {
+      "id": "log_mxgssrxe_5cq3",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "নতুন মুসল্লি যোগ করেছেন: আব্দুল্লাহ (চৈনপুর পূর্বপাড়া জামে মসজিদ)",
+      "time": "১০/১২/২০২৬, ৬:০৭:৩৭ AM"
+    },
     {
       "id": "log_mxgsrzrc_kkac",
       "actor": "ইমাম অ্যাক্সেস",
@@ -635,5 +656,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-10T00:07:01.933Z"
+  "updatedAt": "2026-12-10T00:07:38.442Z"
 }
