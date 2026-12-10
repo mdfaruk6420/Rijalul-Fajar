@@ -212,6 +212,16 @@
       "student": true,
       "fb": "",
       "photo": ""
+    },
+    "mmxgskznhlt1": {
+      "mosque": "m1",
+      "name": "আব্দুল্লাহ",
+      "father": "জয়নাল আবেদীন",
+      "house": "মতি উল্লাহ দরকার বাড়ি",
+      "phone": "01774898807",
+      "student": true,
+      "fb": "",
+      "photo": ""
     }
   },
   "att": {
@@ -267,6 +277,10 @@
     "mmxgsj784z5t": {
       "d": {},
       "note": ""
+    },
+    "mmxgskznhlt1": {
+      "d": {},
+      "note": ""
     }
   },
   "awards": {
@@ -296,6 +310,13 @@
   },
   "imamSharedPin": "4578",
   "activityLogs": [
+    {
+      "id": "log_mxgskznh_2pu3",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "নতুন মুসল্লি যোগ করেছেন: আব্দুল্লাহ (চৈনপুর পূর্বপাড়া জামে মসজিদ)",
+      "time": "১০/১২/২০২৬, ৬:০১:৩৪ AM"
+    },
     {
       "id": "log_mxgsj8t6_z2f2",
       "actor": "সুপার অ্যাডমিন",
@@ -488,5 +509,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-10T00:00:16.115Z"
+  "updatedAt": "2026-12-10T00:01:36.409Z"
 }
