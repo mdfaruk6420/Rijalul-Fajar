@@ -205,7 +205,7 @@
     },
     "mmxgsj784z5t": {
       "mosque": "m1",
-      "name": "আবরার হোসাইন আবুর",
+      "name": "আবরার হোসাইন আবির",
       "father": "মোঃ কবির হোসেন",
       "house": "সাহেব আলী খলিফা বাড়ি",
       "phone": "01952168622",
@@ -563,6 +563,13 @@
   "imamSharedPin": "4578",
   "activityLogs": [
     {
+      "id": "log_mxgt3cmv_zy7t",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "মুসল্লির তথ্য আপডেট করেছেন: আবরার হোসাইন আবির",
+      "time": "১০/১২/২০২৬, ৬:১৫:৫১ AM"
+    },
+    {
       "id": "log_mxgt2s5z_n5kq",
       "actor": "ইমাম অ্যাক্সেস",
       "role": "imam",
@@ -901,5 +908,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-10T00:15:25.316Z"
+  "updatedAt": "2026-12-10T00:15:51.844Z"
 }
