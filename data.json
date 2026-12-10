@@ -604,7 +604,7 @@
     },
     "umxfhmdd1": {
       "d": {
-        "1": "M----"
+        "1": "-----"
       },
       "note": ""
     }
@@ -636,6 +636,13 @@
   },
   "imamSharedPin": "4578",
   "activityLogs": [
+    {
+      "id": "log_mxgxrdaa_feho",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "চৈনপুর পশ্চিমপাড়া জামে মসজিদ-এর 10 জনকে দিন ১ (ফজর) একসাথে রিসেট দিয়েছেন",
+      "time": "১০/১২/২০২৬, ৮:২৬:৩০ AM"
+    },
     {
       "id": "log_mxgxrbql_wdff",
       "actor": "ইমাম অ্যাক্সেস",
@@ -1220,5 +1227,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-10T02:26:29.199Z"
+  "updatedAt": "2026-12-10T02:26:35.744Z"
 }
