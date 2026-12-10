@@ -382,6 +382,16 @@
       "student": false,
       "fb": "",
       "photo": ""
+    },
+    "mmxgt29r1619": {
+      "mosque": "m1",
+      "name": "মোঃ ইমরান",
+      "father": "খুরশীদ আলম",
+      "house": "সুরত আলী মুন্সী বাড়ি",
+      "phone": "01785730356",
+      "student": false,
+      "fb": "",
+      "photo": ""
     }
   },
   "att": {
@@ -505,6 +515,10 @@
     "mmxgt1b5ghb0": {
       "d": {},
       "note": ""
+    },
+    "mmxgt29r1619": {
+      "d": {},
+      "note": ""
     }
   },
   "awards": {
@@ -534,6 +548,13 @@
   },
   "imamSharedPin": "4578",
   "activityLogs": [
+    {
+      "id": "log_mxgt29r1_fwku",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "নতুন মুসল্লি যোগ করেছেন: মোঃ ইমরান (চৈনপুর পূর্বপাড়া জামে মসজিদ)",
+      "time": "১০/১২/২০২৬, ৬:১৫:০০ AM"
+    },
     {
       "id": "log_mxgt1b5g_b3m0",
       "actor": "ইমাম অ্যাক্সেস",
@@ -859,5 +880,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-10T00:14:16.607Z"
+  "updatedAt": "2026-12-10T00:15:01.445Z"
 }
