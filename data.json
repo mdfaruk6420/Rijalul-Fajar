@@ -362,6 +362,16 @@
       "student": true,
       "fb": "",
       "photo": ""
+    },
+    "mmxgt00rd6i6": {
+      "mosque": "m1",
+      "name": "আরাফাত",
+      "father": "মোঃ জামান",
+      "house": "অফসুদ্দীন সরকার বাড়ি",
+      "phone": "01600899683",
+      "student": true,
+      "fb": "",
+      "photo": ""
     }
   },
   "att": {
@@ -477,6 +487,10 @@
     "mmxgsz4dqc0p": {
       "d": {},
       "note": ""
+    },
+    "mmxgt00rd6i6": {
+      "d": {},
+      "note": ""
     }
   },
   "awards": {
@@ -506,6 +520,13 @@
   },
   "imamSharedPin": "4578",
   "activityLogs": [
+    {
+      "id": "log_mxgt00rd_8rp2",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "নতুন মুসল্লি যোগ করেছেন: আরাফাত (চৈনপুর পূর্বপাড়া জামে মসজিদ)",
+      "time": "১০/১২/২০২৬, ৬:১৩:১৫ AM"
+    },
     {
       "id": "log_mxgsz4dq_kqsj",
       "actor": "ইমাম অ্যাক্সেস",
@@ -810,5 +831,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-10T00:12:34.519Z"
+  "updatedAt": "2026-12-10T00:13:16.480Z"
 }
