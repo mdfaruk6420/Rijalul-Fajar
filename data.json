@@ -473,6 +473,17 @@
       "age": "",
       "fb": "",
       "photo": ""
+    },
+    "mmxgzxmm6ool": {
+      "mosque": "m5",
+      "name": "সাইফুল ইসলাম",
+      "father": "শরীফ মিয়া",
+      "house": "চৈনপুর দক্ষিণপাড়া",
+      "phone": "01955674067",
+      "student": true,
+      "age": 10,
+      "fb": "",
+      "photo": ""
     }
   },
   "att": {
@@ -700,6 +711,10 @@
         "1": "-----"
       },
       "note": ""
+    },
+    "mmxgzxmm6ool": {
+      "d": {},
+      "note": ""
     }
   },
   "awards": {
@@ -729,6 +744,13 @@
   },
   "imamSharedPin": "4578",
   "activityLogs": [
+    {
+      "id": "log_mxgzxmm7_w7vl",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "নতুন মুসল্লি যোগ করেছেন: সাইফুল ইসলাম (চৈনপুর দক্ষিণপাড়া জামে মসজিদ)",
+      "time": "১০/১২/২০২৬, ৯:২৭:২১ AM"
+    },
     {
       "id": "log_mxgzr64s_slzb",
       "actor": "ইমাম অ্যাক্সেস",
@@ -1579,5 +1601,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-10T03:22:50.954Z"
+  "updatedAt": "2026-12-10T03:27:25.094Z"
 }
