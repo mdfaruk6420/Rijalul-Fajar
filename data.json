@@ -222,6 +222,16 @@
       "student": true,
       "fb": "",
       "photo": ""
+    },
+    "mmxgslpcop36": {
+      "mosque": "m1",
+      "name": "আবিদ",
+      "father": "মোঃ কবির হোসেন",
+      "house": "সাহেব আলী খলিফা বাড়ি",
+      "phone": "01952168622",
+      "student": true,
+      "fb": "",
+      "photo": ""
     }
   },
   "att": {
@@ -281,6 +291,10 @@
     "mmxgskznhlt1": {
       "d": {},
       "note": ""
+    },
+    "mmxgslpcop36": {
+      "d": {},
+      "note": ""
     }
   },
   "awards": {
@@ -310,6 +324,13 @@
   },
   "imamSharedPin": "4578",
   "activityLogs": [
+    {
+      "id": "log_mxgslpcp_38nx",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "নতুন মুসল্লি যোগ করেছেন: আবিদ (চৈনপুর পূর্বপাড়া জামে মসজিদ)",
+      "time": "১০/১২/২০২৬, ৬:০২:০৭ AM"
+    },
     {
       "id": "log_mxgskznh_2pu3",
       "actor": "ইমাম অ্যাক্সেস",
@@ -509,5 +530,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-10T00:01:36.409Z"
+  "updatedAt": "2026-12-10T00:02:08.512Z"
 }
