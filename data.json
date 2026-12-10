@@ -406,17 +406,6 @@
       "student": true,
       "fb": "",
       "photo": ""
-    },
-    "mmxgxsjzmn24": {
-      "mosque": "m7",
-      "name": "Fjfb",
-      "father": "Hdhh",
-      "house": "",
-      "phone": "",
-      "student": true,
-      "age": "",
-      "fb": "",
-      "photo": ""
     }
   },
   "att": {
@@ -618,10 +607,6 @@
         "1": "-----"
       },
       "note": ""
-    },
-    "mmxgxsjzmn24": {
-      "d": {},
-      "note": ""
     }
   },
   "awards": {
@@ -651,6 +636,13 @@
   },
   "imamSharedPin": "4578",
   "activityLogs": [
+    {
+      "id": "log_mxgxtkm7_pila",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "মুসল্লি মুছেছেন: Fjfb",
+      "time": "১০/১২/২০২৬, ৮:২৮:১৩ AM"
+    },
     {
       "id": "log_mxgxsjzn_x1b3",
       "actor": "ইমাম অ্যাক্সেস",
@@ -1249,5 +1241,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-10T02:27:26.254Z"
+  "updatedAt": "2026-12-10T02:28:13.714Z"
 }
