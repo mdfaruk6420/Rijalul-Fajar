@@ -352,6 +352,16 @@
       "student": true,
       "fb": "",
       "photo": ""
+    },
+    "mmxgsz4dqc0p": {
+      "mosque": "m1",
+      "name": "মোঃ ইমরান মিয়া",
+      "father": "ইসমাইল মিয়া",
+      "house": "অফসুদ্দিন সরকার বাড়ি",
+      "phone": "01752148041",
+      "student": true,
+      "fb": "",
+      "photo": ""
     }
   },
   "att": {
@@ -463,6 +473,10 @@
     "mmxgsy7th3p5": {
       "d": {},
       "note": ""
+    },
+    "mmxgsz4dqc0p": {
+      "d": {},
+      "note": ""
     }
   },
   "awards": {
@@ -492,6 +506,13 @@
   },
   "imamSharedPin": "4578",
   "activityLogs": [
+    {
+      "id": "log_mxgsz4dq_kqsj",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "নতুন মুসল্লি যোগ করেছেন: মোঃ ইমরান মিয়া (চৈনপুর পূর্বপাড়া জামে মসজিদ)",
+      "time": "১০/১২/২০২৬, ৬:১২:৩৩ AM"
+    },
     {
       "id": "log_mxgsy7th_3i0w",
       "actor": "ইমাম অ্যাক্সেস",
@@ -789,5 +810,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-10T00:11:52.313Z"
+  "updatedAt": "2026-12-10T00:12:34.519Z"
 }
