@@ -529,17 +529,6 @@
       "age": 10,
       "fb": "",
       "photo": ""
-    },
-    "mmxh0dkdx2o2": {
-      "mosque": "m5",
-      "name": "আবু রায়হান",
-      "father": "কুরশেদ আলম",
-      "house": "চৈনপুর দক্ষিণপাড়া",
-      "phone": "01746438418",
-      "student": true,
-      "age": 13,
-      "fb": "",
-      "photo": ""
     }
   },
   "att": {
@@ -787,10 +776,6 @@
     "mmxh0bmxpc7u": {
       "d": {},
       "note": ""
-    },
-    "mmxh0dkdx2o2": {
-      "d": {},
-      "note": ""
     }
   },
   "awards": {
@@ -816,16 +801,26 @@
       "date": "2026-12-09",
       "photo": "",
       "doc": null
+    },
+    "nmxh0dmh7": {
+      "author": "হদকব্দভদব",
+      "role": "",
+      "title": "জস্নবস",
+      "body": "জদন্নেক্সবভক্সবেব",
+      "date": "2026-12-10",
+      "photo": "",
+      "docName": "",
+      "docUrl": ""
     }
   },
   "imamSharedPin": "4578",
   "activityLogs": [
     {
-      "id": "log_mxh0dkdy_fpc3",
+      "id": "log_mxh0dmh7_b2fe",
       "actor": "ইমাম অ্যাক্সেস",
       "role": "imam",
-      "text": "নতুন মুসল্লি যোগ করেছেন: আবু রায়হান (চৈনপুর দক্ষিণপাড়া জামে মসজিদ)",
-      "time": "১০/১২/২০২৬, ৯:৩৯:৪৫ AM"
+      "text": "নসিহত পোস্ট করেছেন (হদকব্দভদব): জস্নবস",
+      "time": "১০/১২/২০২৬, ৯:৩৯:৪৭ AM"
     },
     {
       "id": "log_mxh0bmxq_ui1d",
@@ -1684,5 +1679,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-10T03:39:45.766Z"
+  "updatedAt": "2026-12-10T03:39:50.033Z"
 }
