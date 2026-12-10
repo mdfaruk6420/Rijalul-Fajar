@@ -203,16 +203,6 @@
       "phone": "",
       "fb": ""
     },
-    "mmxgrqjl4riv": {
-      "mosque": "m1",
-      "name": "Ksbhbb",
-      "father": "Hskknx",
-      "house": "",
-      "phone": "",
-      "student": true,
-      "fb": "",
-      "photo": ""
-    },
     "mmxgsj784z5t": {
       "mosque": "m1",
       "name": "আবরার হোসাইন আবুর",
@@ -274,10 +264,6 @@
       },
       "note": ""
     },
-    "mmxgrqjl4riv": {
-      "d": {},
-      "note": ""
-    },
     "mmxgsj784z5t": {
       "d": {},
       "note": ""
@@ -310,6 +296,13 @@
   },
   "imamSharedPin": "4578",
   "activityLogs": [
+    {
+      "id": "log_mxgsj8t6_z2f2",
+      "actor": "সুপার অ্যাডমিন",
+      "role": "super",
+      "text": "মুসল্লি মুছেছেন: Ksbhbb",
+      "time": "১০/১২/২০২৬, ৬:০০:১৩ AM"
+    },
     {
       "id": "log_mxgsj784_tvn5",
       "actor": "সুপার অ্যাডমিন",
@@ -495,5 +488,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-10T00:00:11.712Z"
+  "updatedAt": "2026-12-10T00:00:16.115Z"
 }
