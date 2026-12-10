@@ -801,20 +801,17 @@
       "date": "2026-12-09",
       "photo": "",
       "doc": null
-    },
-    "nmxh0dmh7": {
-      "author": "হদকব্দভদব",
-      "role": "",
-      "title": "জস্নবস",
-      "body": "জদন্নেক্সবভক্সবেব",
-      "date": "2026-12-10",
-      "photo": "",
-      "docName": "",
-      "docUrl": ""
     }
   },
   "imamSharedPin": "4578",
   "activityLogs": [
+    {
+      "id": "log_mxh0ehyy_jsfr",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "নসিহত মুছেছেন: জস্নবস",
+      "time": "১০/১২/২০২৬, ৯:৪০:২৮ AM"
+    },
     {
       "id": "log_mxh0dmh7_b2fe",
       "actor": "ইমাম অ্যাক্সেস",
@@ -1647,13 +1644,6 @@
       "role": "super",
       "text": "মোঃ সিয়াম-এর দিন ১ (জোহর) হাজিরা আপডেট করেছেন",
       "time": "৯/১২/২০২৬, ১১:৪১:৪৯ PM"
-    },
-    {
-      "id": "log_mxgf0lr6_8gya",
-      "actor": "সুপার অ্যাডমিন",
-      "role": "super",
-      "text": "মোঃ সিয়াম-এর দিন ১ (জোহর) হাজিরা আপডেট করেছেন",
-      "time": "৯/১২/২০২৬, ১১:৪১:৪৮ PM"
     }
   ],
   "footerBanner": {
@@ -1679,5 +1669,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-10T03:39:50.033Z"
+  "updatedAt": "2026-12-10T03:40:29.303Z"
 }
