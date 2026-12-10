@@ -419,6 +419,17 @@
       "age": "",
       "fb": "",
       "photo": ""
+    },
+    "mmxgyp5ooj1y": {
+      "mosque": "m5",
+      "name": "মোঃ বিল্লাল  হোসেন",
+      "father": "",
+      "house": "",
+      "phone": "",
+      "student": true,
+      "age": "",
+      "fb": "",
+      "photo": ""
     }
   },
   "att": {
@@ -626,6 +637,10 @@
         "1": "-----"
       },
       "note": ""
+    },
+    "mmxgyp5ooj1y": {
+      "d": {},
+      "note": ""
     }
   },
   "awards": {
@@ -655,6 +670,13 @@
   },
   "imamSharedPin": "4578",
   "activityLogs": [
+    {
+      "id": "log_mxgyp5oo_g4hq",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "নতুন মুসল্লি যোগ করেছেন: মোঃ বিল্লাল  হোসেন (চৈনপুর দক্ষিণপাড়া জামে মসজিদ)",
+      "time": "১০/১২/২০২৬, ৮:৫২:৪৬ AM"
+    },
     {
       "id": "log_mxgylfy4_ph7s",
       "actor": "ইমাম অ্যাক্সেস",
@@ -1421,5 +1443,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-10T02:49:54.020Z"
+  "updatedAt": "2026-12-10T02:52:48.464Z"
 }
