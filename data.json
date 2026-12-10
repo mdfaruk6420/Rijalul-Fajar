@@ -406,6 +406,17 @@
       "student": true,
       "fb": "",
       "photo": ""
+    },
+    "mmxgxsjzmn24": {
+      "mosque": "m7",
+      "name": "Fjfb",
+      "father": "Hdhh",
+      "house": "",
+      "phone": "",
+      "student": true,
+      "age": "",
+      "fb": "",
+      "photo": ""
     }
   },
   "att": {
@@ -607,6 +618,10 @@
         "1": "-----"
       },
       "note": ""
+    },
+    "mmxgxsjzmn24": {
+      "d": {},
+      "note": ""
     }
   },
   "awards": {
@@ -636,6 +651,13 @@
   },
   "imamSharedPin": "4578",
   "activityLogs": [
+    {
+      "id": "log_mxgxsjzn_x1b3",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "নতুন মুসল্লি যোগ করেছেন: Fjfb (চৈনপুর খিলপাড়া (আদর্শগ্রাম) জামে মসজিদ)",
+      "time": "১০/১২/২০২৬, ৮:২৭:২৫ AM"
+    },
     {
       "id": "log_mxgxrdaa_feho",
       "actor": "ইমাম অ্যাক্সেস",
@@ -1227,5 +1249,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-10T02:26:35.744Z"
+  "updatedAt": "2026-12-10T02:27:26.254Z"
 }
