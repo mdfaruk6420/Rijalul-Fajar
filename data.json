@@ -322,6 +322,16 @@
       "student": true,
       "fb": "",
       "photo": ""
+    },
+    "mmxgsw5q2cbz": {
+      "mosque": "m1",
+      "name": "সায়েম",
+      "father": "সালাউদ্দিন",
+      "house": "মতিউল্লাহ সরকার বাড়ি",
+      "phone": "",
+      "student": true,
+      "fb": "",
+      "photo": ""
     }
   },
   "att": {
@@ -421,6 +431,10 @@
     "mmxgsve10s1f": {
       "d": {},
       "note": ""
+    },
+    "mmxgsw5q2cbz": {
+      "d": {},
+      "note": ""
     }
   },
   "awards": {
@@ -450,6 +464,13 @@
   },
   "imamSharedPin": "4578",
   "activityLogs": [
+    {
+      "id": "log_mxgsw5q2_x5ue",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "নতুন মুসল্লি যোগ করেছেন: সায়েম (চৈনপুর পূর্বপাড়া জামে মসজিদ)",
+      "time": "১০/১২/২০২৬, ৬:১০:১৫ AM"
+    },
     {
       "id": "log_mxgsve10_o5yx",
       "actor": "ইমাম অ্যাক্সেস",
@@ -726,5 +747,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-10T00:09:40.403Z"
+  "updatedAt": "2026-12-10T00:10:16.287Z"
 }
