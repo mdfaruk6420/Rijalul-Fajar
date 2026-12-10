@@ -43,8 +43,7 @@
       "imamPhoto": "",
       "khatib": "",
       "khatibPhone": "",
-      "khatibPhoto": "",
-      "responsibles": []
+      "khatibPhoto": ""
     },
     "m6": {
       "name": "চৈনপুর ভূইয়াবাড়ি জামে মসজিদ",
@@ -408,42 +407,31 @@
       "student": true,
       "fb": "",
       "photo": ""
-    },
-    "mmxgyvveautd": {
-      "mosque": "m5",
-      "name": "মো:আরমান ফারসি",
-      "father": "মো: ফারুক মিয়া",
-      "house": "চৈনপুর দক্ষিণ পাড়া",
-      "phone": "01725675015",
-      "student": true,
-      "age": 7,
-      "fb": "",
-      "photo": "data:image/jpeg;base64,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"
     }
   },
   "att": {
     "umxep4uue": {
       "d": {
-        "1": "J----",
+        "1": "-----",
         "2": "-----"
       },
       "note": ""
     },
     "umxep6482": {
       "d": {
-        "1": "J----"
+        "1": "-----"
       },
       "note": ""
     },
     "umxep7tvg": {
       "d": {
-        "1": "J----"
+        "1": "-----"
       },
       "note": ""
     },
     "umxepbhw2": {
       "d": {
-        "1": "J----"
+        "1": "-----"
       },
       "note": ""
     },
@@ -455,13 +443,13 @@
     },
     "umxg3rugg": {
       "d": {
-        "1": "J----"
+        "1": "-----"
       },
       "note": ""
     },
     "umxg3qvjc": {
       "d": {
-        "1": "J----"
+        "1": "-----"
       },
       "note": ""
     },
@@ -599,30 +587,26 @@
     },
     "umxepuw4n": {
       "d": {
-        "1": "J----"
+        "1": "-----"
       },
       "note": ""
     },
     "umxfhe2h2": {
       "d": {
-        "1": "J----"
+        "1": "-----"
       },
       "note": ""
     },
     "umxfhf6do": {
       "d": {
-        "1": "J----"
+        "1": "-----"
       },
       "note": ""
     },
     "umxfhmdd1": {
       "d": {
-        "1": "J----"
+        "1": "-----"
       },
-      "note": ""
-    },
-    "mmxgyvveautd": {
-      "d": {},
       "note": ""
     }
   },
@@ -654,95 +638,18 @@
   "imamSharedPin": "4578",
   "activityLogs": [
     {
-      "id": "log_mxgyvvec_urw3",
-      "actor": "ইমাম অ্যাক্সেস",
-      "role": "imam",
-      "text": "নতুন মুসল্লি যোগ করেছেন: মো:আরমান ফারসি (চৈনপুর দক্ষিণপাড়া জামে মসজিদ)",
-      "time": "১০/১২/২০২৬, ৮:৫৭:৫৯ AM"
+      "id": "log_mxgygoai_fs1s",
+      "actor": "সুপার অ্যাডমিন",
+      "role": "super",
+      "text": "চৈনপুর পশ্চিমপাড়া জামে মসজিদ-এর 10 জনকে দিন ১ (ফজর) একসাথে রিসেট দিয়েছেন",
+      "time": "১০/১২/২০২৬, ৮:৪৬:১০ AM"
     },
     {
-      "id": "log_mxgyn9dx_jnd3",
-      "actor": "ইমাম অ্যাক্সেস",
-      "role": "imam",
-      "text": "মুসল্লি মুছেছেন: বসজদবভ",
-      "time": "১০/১২/২০২৬, ৮:৫১:১৮ AM"
-    },
-    {
-      "id": "log_mxgylfy4_ph7s",
-      "actor": "ইমাম অ্যাক্সেস",
-      "role": "imam",
-      "text": "চৈনপুর দক্ষিণপাড়া জামে মসজিদ-এর 1 জনকে দিন ১ (ফজর) একসাথে রিসেট দিয়েছেন",
-      "time": "১০/১২/২০২৬, ৮:৪৯:৫৩ AM"
-    },
-    {
-      "id": "log_mxgylafz_uva2",
-      "actor": "ইমাম অ্যাক্সেস",
-      "role": "imam",
-      "text": "চৈনপুর উত্তরপাড়া জামে মসজিদ-এর 1 জনকে দিন ১ (ফজর) একসাথে রিসেট দিয়েছেন",
-      "time": "১০/১২/২০২৬, ৮:৪৯:৪৬ AM"
-    },
-    {
-      "id": "log_mxgyk6mp_nlln",
-      "actor": "ইমাম অ্যাক্সেস",
-      "role": "imam",
-      "text": "চৈনপুর দক্ষিণপাড়া জামে মসজিদ-এর 1 জনকে দিন ১ (ফজর) একসাথে রিসেট দিয়েছেন",
-      "time": "১০/১২/২০২৬, ৮:৪৮:৫৪ AM"
-    },
-    {
-      "id": "log_mxgyk5os_bg4e",
-      "actor": "ইমাম অ্যাক্সেস",
-      "role": "imam",
-      "text": "চৈনপুর দক্ষিণপাড়া জামে মসজিদ-এর 1 জনকে দিন ১ (জোহর) একসাথে রিসেট দিয়েছেন",
-      "time": "১০/১২/২০২৬, ৮:৪৮:৫৩ AM"
-    },
-    {
-      "id": "log_mxgyk4nu_2fjg",
-      "actor": "ইমাম অ্যাক্সেস",
-      "role": "imam",
-      "text": "চৈনপুর দক্ষিণপাড়া জামে মসজিদ-এর 1 জনকে দিন ১ (আসর) একসাথে রিসেট দিয়েছেন",
-      "time": "১০/১২/২০২৬, ৮:৪৮:৫২ AM"
-    },
-    {
-      "id": "log_mxgyk26w_bfwz",
-      "actor": "ইমাম অ্যাক্সেস",
-      "role": "imam",
-      "text": "বসজদবভ-এর দিন ১ (আসর) হাজিরা আপডেট করেছেন",
-      "time": "১০/১২/২০২৬, ৮:৪৮:৪৮ AM"
-    },
-    {
-      "id": "log_mxgyk0n2_squu",
-      "actor": "ইমাম অ্যাক্সেস",
-      "role": "imam",
-      "text": "বসজদবভ-এর দিন ১ (জোহর) হাজিরা আপডেট করেছেন",
-      "time": "১০/১২/২০২৬, ৮:৪৮:৪৬ AM"
-    },
-    {
-      "id": "log_mxgyjz3w_3rc2",
-      "actor": "ইমাম অ্যাক্সেস",
-      "role": "imam",
-      "text": "বসজদবভ-এর দিন ১ (ফজর) হাজিরা আপডেট করেছেন",
-      "time": "১০/১২/২০২৬, ৮:৪৮:৪৪ AM"
-    },
-    {
-      "id": "log_mxgyj7rk_fkj6",
-      "actor": "ইমাম অ্যাক্সেস",
-      "role": "imam",
-      "text": "নতুন মুসল্লি যোগ করেছেন: বসজদবভ (চৈনপুর দক্ষিণপাড়া জামে মসজিদ)",
-      "time": "১০/১২/২০২৬, ৮:৪৮:০৯ AM"
-    },
-    {
-      "id": "log_mxgyi99l_m49k",
-      "actor": "ইমাম অ্যাক্সেস",
-      "role": "imam",
-      "text": "চৈনপুর দক্ষিণপাড়া জামে মসজিদ-এর ইমাম ও খতিবের তথ্য আপডেট করেছেন",
-      "time": "১০/১২/২০২৬, ৮:৪৭:২৪ AM"
-    },
-    {
-      "id": "log_mxgyi95s_dri2",
-      "actor": "ইমাম অ্যাক্সেস",
-      "role": "imam",
-      "text": "চৈনপুর দক্ষিণপাড়া জামে মসজিদ-এর ইমাম ও খতিবের তথ্য আপডেট করেছেন",
-      "time": "১০/১২/২০২৬, ৮:৪৭:২৪ AM"
+      "id": "log_mxgygl2j_prxr",
+      "actor": "সুপার অ্যাডমিন",
+      "role": "super",
+      "text": "চৈনপুর পশ্চিমপাড়া জামে মসজিদ-এর 10 জনকে দিন ১ (জোহর) একসাথে রিসেট দিয়েছেন",
+      "time": "১০/১২/২০২৬, ৮:৪৬:০৬ AM"
     },
     {
       "id": "log_mxgyeuma_yo3h",
@@ -1433,5 +1340,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-10T02:58:00.626Z"
+  "updatedAt": "2026-12-10T02:58:30.652Z"
 }
