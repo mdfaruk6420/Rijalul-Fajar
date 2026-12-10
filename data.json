@@ -431,7 +431,7 @@
     },
     "umxepbhw2": {
       "d": {
-        "1": "JJ---"
+        "1": "JA---"
       },
       "note": ""
     },
@@ -637,6 +637,13 @@
   },
   "imamSharedPin": "4578",
   "activityLogs": [
+    {
+      "id": "log_mxgyeobi_rptv",
+      "actor": "সুপার অ্যাডমিন",
+      "role": "super",
+      "text": "সরফরাজ আহমেদ রাফি-এর দিন ১ (জোহর) হাজিরা আপডেট করেছেন",
+      "time": "১০/১২/২০২৬, ৮:৪৪:৩৭ AM"
+    },
     {
       "id": "log_mxgyen3i_plcc",
       "actor": "সুপার অ্যাডমিন",
@@ -1305,5 +1312,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-10T02:44:37.615Z"
+  "updatedAt": "2026-12-10T02:44:42.173Z"
 }
