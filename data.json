@@ -312,6 +312,16 @@
       "student": true,
       "fb": "",
       "photo": ""
+    },
+    "mmxgsve10s1f": {
+      "mosque": "m1",
+      "name": "শরিফুল ইসলাম",
+      "father": "মাইনুদ্দিন",
+      "house": "আফসুদ্দীন সরকার বাড়ি",
+      "phone": "01332309160",
+      "student": true,
+      "fb": "",
+      "photo": ""
     }
   },
   "att": {
@@ -407,6 +417,10 @@
     "mmxgsu3cbw71": {
       "d": {},
       "note": ""
+    },
+    "mmxgsve10s1f": {
+      "d": {},
+      "note": ""
     }
   },
   "awards": {
@@ -436,6 +450,13 @@
   },
   "imamSharedPin": "4578",
   "activityLogs": [
+    {
+      "id": "log_mxgsve10_o5yx",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "নতুন মুসল্লি যোগ করেছেন: শরিফুল ইসলাম (চৈনপুর পূর্বপাড়া জামে মসজিদ)",
+      "time": "১০/১২/২০২৬, ৬:০৯:৩৯ AM"
+    },
     {
       "id": "log_mxgsujgm_gw7b",
       "actor": "ইমাম অ্যাক্সেস",
@@ -705,5 +726,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-10T00:09:00.791Z"
+  "updatedAt": "2026-12-10T00:09:40.403Z"
 }
