@@ -573,6 +573,12 @@
         "1": "-----"
       },
       "note": ""
+    },
+    "umxg3owr5": {
+      "d": {
+        "1": "--J--"
+      },
+      "note": ""
     }
   },
   "awards": {
@@ -602,6 +608,13 @@
   },
   "imamSharedPin": "4578",
   "activityLogs": [
+    {
+      "id": "log_mxgtd3j0_phnk",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "মোঃ হোসাইন-এর দিন ১ (আসর) হাজিরা আপডেট করেছেন",
+      "time": "১০/১২/২০২৬, ৬:২৩:২৫ AM"
+    },
     {
       "id": "log_mxgtc5mu_nont",
       "actor": "ইমাম অ্যাক্সেস",
@@ -1011,5 +1024,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-10T00:22:45.727Z"
+  "updatedAt": "2026-12-10T00:23:26.601Z"
 }
