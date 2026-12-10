@@ -342,6 +342,16 @@
       "student": true,
       "fb": "",
       "photo": ""
+    },
+    "mmxgsy7th3p5": {
+      "mosque": "m1",
+      "name": "ইয়াসিন",
+      "father": "বাবুল",
+      "house": "মতি উল্লাহ সরকার বাড়ি",
+      "phone": "01756587936",
+      "student": true,
+      "fb": "",
+      "photo": ""
     }
   },
   "att": {
@@ -449,6 +459,10 @@
     "mmxgswvzd5dv": {
       "d": {},
       "note": ""
+    },
+    "mmxgsy7th3p5": {
+      "d": {},
+      "note": ""
     }
   },
   "awards": {
@@ -478,6 +492,13 @@
   },
   "imamSharedPin": "4578",
   "activityLogs": [
+    {
+      "id": "log_mxgsy7th_3i0w",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "নতুন মুসল্লি যোগ করেছেন: ইয়াসিন (চৈনপুর পূর্বপাড়া জামে মসজিদ)",
+      "time": "১০/১২/২০২৬, ৬:১১:৫১ AM"
+    },
     {
       "id": "log_mxgswvzd_m3o5",
       "actor": "ইমাম অ্যাক্সেস",
@@ -768,5 +789,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-10T00:10:50.328Z"
+  "updatedAt": "2026-12-10T00:11:52.313Z"
 }
