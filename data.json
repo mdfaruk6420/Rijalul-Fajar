@@ -521,6 +521,13 @@
   "imamSharedPin": "4578",
   "activityLogs": [
     {
+      "id": "log_mxgt09kc_plgy",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "মুসল্লির তথ্য আপডেট করেছেন: আরাফাত",
+      "time": "১০/১২/২০২৬, ৬:১৩:২৭ AM"
+    },
+    {
       "id": "log_mxgt00rd_8rp2",
       "actor": "ইমাম অ্যাক্সেস",
       "role": "imam",
@@ -831,5 +838,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-10T00:13:16.480Z"
+  "updatedAt": "2026-12-10T00:13:27.904Z"
 }
