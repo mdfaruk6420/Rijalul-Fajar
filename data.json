@@ -1259,6 +1259,13 @@
   "imamSharedPin": "4578",
   "activityLogs": [
     {
+      "id": "log_mxipc9nx_j31f",
+      "actor": "সুপার অ্যাডমিন",
+      "role": "super",
+      "text": "ফুটার সৌজন্যে ব্যানার সম্পাদনা করেছেন",
+      "time": "১১/১২/২০২৬, ২:০৬:২১ PM"
+    },
+    {
       "id": "log_mxip9853_yq7k",
       "actor": "সুপার অ্যাডমিন",
       "role": "super",
@@ -2090,22 +2097,15 @@
       "role": "super",
       "text": "আব্দুল্লাহ-এর দিন ১ (ফজর) হাজিরা আপডেট করেছেন",
       "time": "১০/১২/২০২৬, ৭:৪৮:১৪ AM"
-    },
-    {
-      "id": "log_mxgwe5c1_pk9m",
-      "actor": "সুপার অ্যাডমিন",
-      "role": "super",
-      "text": "আব্দুল্লাহ-এর দিন ১ (ফজর) হাজিরা আপডেট করেছেন",
-      "time": "১০/১২/২০২৬, ৭:৪৮:১৩ AM"
     }
   ],
   "footerBanner": {
     "enabled": true,
+    "showAddress": true,
     "badgeText": "আইটি সার্ভিস সৌজন্যে:",
     "tagline": "রাসূল (সাঃ) এর পথের অনুসারী",
-    "orgTitle": "সিরাতুন নূর সংগঠন",
-    "address": "চৈনপুর, টনকী-৩৫৪২, বাঙ্গরা, কুমিল্লা।",
-    "showAddress": true
+    "orgTitle": "সীরাতুন নূর সংগঠন",
+    "address": "চৈনপুর, টনকী-৩৫৪২, বাঙ্গরা, কুমিল্লা।"
   },
   "waqtReminder": {
     "enabled": true,
@@ -2122,5 +2122,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-11T08:04:01.478Z"
+  "updatedAt": "2026-12-11T08:06:21.782Z"
 }
