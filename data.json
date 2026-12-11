@@ -80,7 +80,8 @@
       "imamPhoto": "",
       "khatib": "",
       "khatibPhone": "",
-      "khatibPhoto": ""
+      "khatibPhoto": "",
+      "responsibles": []
     }
   },
   "members": {
@@ -1298,6 +1299,13 @@
   "imamSharedPin": "4578",
   "activityLogs": [
     {
+      "id": "log_mxj2zjx5_jcmi",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "চৈনপুর রহমানিয়া খানকাহ্ শরীফ-এর ইমাম ও খতিবের তথ্য আপডেট করেছেন",
+      "time": "১১/১২/২০২৬, ৮:২৮:২২ PM"
+    },
+    {
       "id": "log_mxj2ymqi_0q0y",
       "actor": "ইমাম অ্যাক্সেস",
       "role": "imam",
@@ -2129,13 +2137,6 @@
       "role": "imam",
       "text": "চৈনপুর খিলপাড়া (আদর্শগ্রাম) জামে মসজিদ-এর ইমামের ছবি আপডেট করেছেন",
       "time": "১০/১২/২০২৬, ৮:৪৩:০০ AM"
-    },
-    {
-      "id": "log_mxgxtkm7_pila",
-      "actor": "ইমাম অ্যাক্সেস",
-      "role": "imam",
-      "text": "মুসল্লি মুছেছেন: Fjfb",
-      "time": "১০/১২/২০২৬, ৮:২৮:১৩ AM"
     }
   ],
   "footerBanner": {
@@ -2161,5 +2162,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-11T14:27:44.032Z"
+  "updatedAt": "2026-12-11T14:28:25.350Z"
 }
