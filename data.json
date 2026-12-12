@@ -858,6 +858,17 @@
       "age": 7,
       "fb": "",
       "photo": ""
+    },
+    "mmxk9ji9kqri": {
+      "mosque": "m7",
+      "name": "Abdullah",
+      "father": "Azad Miah",
+      "house": "Khilpara",
+      "phone": "",
+      "student": true,
+      "age": 12,
+      "fb": "",
+      "photo": ""
     }
   },
   "att": {
@@ -1322,6 +1333,10 @@
         "2": "J----"
       },
       "note": ""
+    },
+    "mmxk9ji9kqri": {
+      "d": {},
+      "note": ""
     }
   },
   "awards": {
@@ -1372,6 +1387,13 @@
   },
   "imamSharedPin": "4578",
   "activityLogs": [
+    {
+      "id": "log_mxk9ji9l_r5va",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "নতুন মুসল্লি যোগ করেছেন: Abdullah (চৈনপুর খিলপাড়া (আদর্শগ্রাম) জামে মসজিদ)",
+      "time": "১২/১২/২০২৬, ৪:১৯:৩৭ PM"
+    },
     {
       "id": "log_mxjzzvqs_mzj7",
       "actor": "ইমাম অ্যাক্সেস",
@@ -2204,13 +2226,6 @@
       "role": "imam",
       "text": "রডযযডররড-এর দিন ১ (ফজর) হাজিরা আপডেট করেছেন",
       "time": "১০/১২/২০২৬, ৯:১৯:৩৩ AM"
-    },
-    {
-      "id": "log_mxgznkhu_0mz9",
-      "actor": "ইমাম অ্যাক্সেস",
-      "role": "imam",
-      "text": "রডযযডররড-এর দিন ১ (ফজর) হাজিরা আপডেট করেছেন",
-      "time": "১০/১২/২০২৬, ৯:১৯:৩২ AM"
     }
   ],
   "footerBanner": {
@@ -2236,5 +2251,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-12T05:52:32.265Z"
+  "updatedAt": "2026-12-12T10:19:40.795Z"
 }
