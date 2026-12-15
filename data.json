@@ -1602,6 +1602,13 @@
   "imamSharedPin": "4578",
   "activityLogs": [
     {
+      "id": "log_mxpcydta_3jyd",
+      "actor": "সুপার অ্যাডমিন",
+      "role": "super",
+      "text": "৫ ওয়াক্ত নামাজের নোটিফিকেশন সময়সূচি আপডেট করেছেন",
+      "time": "১৬/১২/২০২৬, ৫:৫৪:০১ AM"
+    },
+    {
       "id": "log_mxpctzjq_wx4w",
       "actor": "ইমাম অ্যাক্সেস",
       "role": "imam",
@@ -2433,13 +2440,6 @@
       "role": "imam",
       "text": "শরীফ ইসলাম-এর দিন ৫ (ফজর) হাজিরা আপডেট করেছেন",
       "time": "১৫/১২/২০২৬, ৬:০৫:২৬ AM"
-    },
-    {
-      "id": "log_mxnxx4jx_wrex",
-      "actor": "ইমাম অ্যাক্সেস",
-      "role": "imam",
-      "text": "মোহাম্মদ অহিদুল ইসলাম-এর দিন ৫ (ফজর) হাজিরা আপডেট করেছেন",
-      "time": "১৫/১২/২০২৬, ৬:০৫:২২ AM"
     }
   ],
   "footerBanner": {
@@ -2454,16 +2454,16 @@
     "enabled": true,
     "soundEnabled": true,
     "times": {
-      "fajr": "05:30",
-      "dhuhr": "12:45",
-      "asr": "15:45",
-      "maghrib": "17:15",
-      "isha": "19:30"
+      "fajr": "05:40",
+      "dhuhr": "13:30",
+      "asr": "16:00",
+      "maghrib": "17:20",
+      "isha": "19:00"
     }
   },
   "set": {
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-15T23:51:04.634Z"
+  "updatedAt": "2026-12-15T23:54:04.142Z"
 }
