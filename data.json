@@ -903,6 +903,17 @@
       "age": 12,
       "fb": "",
       "photo": "data:image/jpeg;base64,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"
+    },
+    "mmxu3wecn4y8": {
+      "mosque": "m1",
+      "name": "মোঃ ছাকিব",
+      "father": "মোঃ জামাল",
+      "house": "",
+      "phone": "01333135985",
+      "student": true,
+      "age": 8,
+      "fb": "",
+      "photo": ""
     }
   },
   "att": {
@@ -1114,7 +1125,8 @@
         "1": "-----",
         "4": "J----",
         "5": "J----",
-        "6": "J----"
+        "6": "J----",
+        "9": "J----"
       },
       "note": ""
     },
@@ -1123,7 +1135,8 @@
         "1": "-----",
         "4": "J----",
         "5": "J----",
-        "6": "J----"
+        "6": "J----",
+        "9": "M----"
       },
       "note": ""
     },
@@ -1132,7 +1145,8 @@
         "1": "-----",
         "4": "M----",
         "5": "M----",
-        "6": "M----"
+        "6": "M----",
+        "9": "M----"
       },
       "note": ""
     },
@@ -1141,7 +1155,8 @@
         "1": "-----",
         "4": "J----",
         "5": "J----",
-        "6": "J----"
+        "6": "J----",
+        "9": "J----"
       },
       "note": ""
     },
@@ -1150,7 +1165,8 @@
         "1": "-----",
         "4": "J----",
         "5": "J----",
-        "6": "J----"
+        "6": "J----",
+        "9": "J----"
       },
       "note": ""
     },
@@ -1637,7 +1653,8 @@
       "d": {
         "4": "J----",
         "5": "J----",
-        "6": "J----"
+        "6": "J----",
+        "9": "J----"
       },
       "note": ""
     },
@@ -1645,7 +1662,8 @@
       "d": {
         "4": "J----",
         "5": "J----",
-        "6": "J----"
+        "6": "J----",
+        "9": "J----"
       },
       "note": ""
     },
@@ -1653,7 +1671,8 @@
       "d": {
         "4": "J----",
         "5": "M----",
-        "6": "J----"
+        "6": "J----",
+        "9": "M----"
       },
       "note": ""
     },
@@ -1670,8 +1689,13 @@
     },
     "mmxpdd27x8a1": {
       "d": {
-        "6": "J----"
+        "6": "J----",
+        "9": "J----"
       },
+      "note": ""
+    },
+    "mmxu3wecn4y8": {
+      "d": {},
       "note": ""
     }
   },
@@ -1753,6 +1777,90 @@
   },
   "imamSharedPin": "4578",
   "activityLogs": [
+    {
+      "id": "log_mxu3wecn_gnnt",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "নতুন মুসল্লি যোগ করেছেন: মোঃ ছাকিব (চৈনপুর পূর্বপাড়া জামে মসজিদ)",
+      "time": "১৯/১২/২০২৬, ১:৩৯:২২ PM"
+    },
+    {
+      "id": "log_mxu3tgdf_ig73",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "ফাহাদ-এর দিন ৯ (ফজর) হাজিরা আপডেট করেছেন",
+      "time": "১৯/১২/২০২৬, ১:৩৭:০৫ PM"
+    },
+    {
+      "id": "log_mxu3tej2_45gv",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "ফাহাদ-এর দিন ৯ (ফজর) হাজিরা আপডেট করেছেন",
+      "time": "১৯/১২/২০২৬, ১:৩৭:০৩ PM"
+    },
+    {
+      "id": "log_mxu3su3b_keov",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "মোঃ সামিউল-এর দিন ৯ (ফজর) হাজিরা আপডেট করেছেন",
+      "time": "১৯/১২/২০২৬, ১:৩৬:৩৬ PM"
+    },
+    {
+      "id": "log_mxu3st5q_m71b",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "মোঃ: ইয়াসিন-এর দিন ৯ (ফজর) হাজিরা আপডেট করেছেন",
+      "time": "১৯/১২/২০২৬, ১:৩৬:৩৫ PM"
+    },
+    {
+      "id": "log_mxu3sr5f_firg",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "মোঃ: সিফাত-এর দিন ৯ (ফজর) হাজিরা আপডেট করেছেন",
+      "time": "১৯/১২/২০২৬, ১:৩৬:৩২ PM"
+    },
+    {
+      "id": "log_mxu3spxv_9sdo",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "নাহিদ হাসান-এর দিন ৯ (ফজর) হাজিরা আপডেট করেছেন",
+      "time": "১৯/১২/২০২৬, ১:৩৬:৩১ PM"
+    },
+    {
+      "id": "log_mxu3sp2d_eqii",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "মোঃ শিহাব-এর দিন ৯ (ফজর) হাজিরা আপডেট করেছেন",
+      "time": "১৯/১২/২০২৬, ১:৩৬:৩০ PM"
+    },
+    {
+      "id": "log_mxu3so75_6bk0",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "মোঃ ইয়াছিন-এর দিন ৯ (ফজর) হাজিরা আপডেট করেছেন",
+      "time": "১৯/১২/২০২৬, ১:৩৬:২৯ PM"
+    },
+    {
+      "id": "log_mxu3sncm_upet",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "আরাফাত-এর দিন ৯ (ফজর) হাজিরা আপডেট করেছেন",
+      "time": "১৯/১২/২০২৬, ১:৩৬:২৭ PM"
+    },
+    {
+      "id": "log_mxu3slyo_cuku",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "মোঃ ইমরান মিয়া-এর দিন ৯ (ফজর) হাজিরা আপডেট করেছেন",
+      "time": "১৯/১২/২০২৬, ১:৩৬:২৬ PM"
+    },
+    {
+      "id": "log_mxu3skjy_1lbl",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "ইয়াসিন-এর দিন ৯ (ফজর) হাজিরা আপডেট করেছেন",
+      "time": "১৯/১২/২০২৬, ১:৩৬:২৪ PM"
+    },
     {
       "id": "log_mxu3sjqq_b8e0",
       "actor": "ইমাম অ্যাক্সেস",
@@ -2508,90 +2616,6 @@
       "role": "imam",
       "text": "মোহাম্মদ তানভীর হাসান-এর দিন ৮ (ফজর) হাজিরা আপডেট করেছেন",
       "time": "১৮/১২/২০২৬, ৪:১১:২৫ PM"
-    },
-    {
-      "id": "log_mxstw1qy_zc5x",
-      "actor": "ইমাম অ্যাক্সেস",
-      "role": "imam",
-      "text": "মোহাম্মদ হোসাইন-এর দিন ৮ (ফজর) হাজিরা আপডেট করেছেন",
-      "time": "১৮/১২/২০২৬, ৪:১১:২৪ PM"
-    },
-    {
-      "id": "log_mxstw0ze_k2cc",
-      "actor": "ইমাম অ্যাক্সেস",
-      "role": "imam",
-      "text": "মোঃ মাহিন আহমেদ-এর দিন ৮ (ফজর) হাজিরা আপডেট করেছেন",
-      "time": "১৮/১২/২০২৬, ৪:১১:২৩ PM"
-    },
-    {
-      "id": "log_mxstw08i_5kua",
-      "actor": "ইমাম অ্যাক্সেস",
-      "role": "imam",
-      "text": "মোহাম্মদ আরিফ-এর দিন ৮ (ফজর) হাজিরা আপডেট করেছেন",
-      "time": "১৮/১২/২০২৬, ৪:১১:২২ PM"
-    },
-    {
-      "id": "log_mxstvz98_fsjx",
-      "actor": "ইমাম অ্যাক্সেস",
-      "role": "imam",
-      "text": "মোহাম্মদ মাহমুদুর রহমান-এর দিন ৮ (ফজর) হাজিরা আপডেট করেছেন",
-      "time": "১৮/১২/২০২৬, ৪:১১:২১ PM"
-    },
-    {
-      "id": "log_mxstvoa7_9ic5",
-      "actor": "ইমাম অ্যাক্সেস",
-      "role": "imam",
-      "text": "মাহিন আহমেদ-এর দিন ৮ (ফজর) হাজিরা আপডেট করেছেন",
-      "time": "১৮/১২/২০২৬, ৪:১১:০৬ PM"
-    },
-    {
-      "id": "log_mxshjyi0_qk00",
-      "actor": "ইমাম অ্যাক্সেস",
-      "role": "imam",
-      "text": "মাহিন আহমেদ-এর দিন ৮ (ফজর) হাজিরা আপডেট করেছেন",
-      "time": "১৮/১২/২০২৬, ১০:২৬:০৪ AM"
-    },
-    {
-      "id": "log_mxsa0dal_n9jy",
-      "actor": "সুপার অ্যাডমিন",
-      "role": "super",
-      "text": "নসিহত পোস্ট করেছেন (সুপার অ্যাডমিন): আজকের খুদে মুসল্লিদের উপস্থিতি (পূর্বপাড়া)",
-      "time": "১৮/১২/২০২৬, ৬:৫৪:৫৩ AM"
-    },
-    {
-      "id": "log_mxrqte2f_ohp3",
-      "actor": "ইমাম অ্যাক্সেস",
-      "role": "imam",
-      "text": "মুসল্লি মুছেছেন: মোঃ ছাকিবুল",
-      "time": "১৭/১২/২০২৬, ৯:৫৭:৩৫ PM"
-    },
-    {
-      "id": "log_mxrqt4lp_csc1",
-      "actor": "ইমাম অ্যাক্সেস",
-      "role": "imam",
-      "text": "মুসল্লি মুছেছেন: মোঃ ইমরান",
-      "time": "১৭/১২/২০২৬, ৯:৫৭:২২ PM"
-    },
-    {
-      "id": "log_mxrlcoxk_1dyh",
-      "actor": "ইমাম অ্যাক্সেস",
-      "role": "imam",
-      "text": "মোহাম্মদ মাহমুদুর রহমান-এর দিন ৭ (মাগরিব) হাজিরা আপডেট করেছেন",
-      "time": "১৭/১২/২০২৬, ৭:২৪:৩৮ PM"
-    },
-    {
-      "id": "log_mxrlan8y_t8pw",
-      "actor": "ইমাম অ্যাক্সেস",
-      "role": "imam",
-      "text": "মোহাম্মদ আব্দুল্লাহ-এর দিন ৭ (এশা) হাজিরা আপডেট করেছেন",
-      "time": "১৭/১২/২০২৬, ৭:২৩:০২ PM"
-    },
-    {
-      "id": "log_mxrlaldl_sm7w",
-      "actor": "ইমাম অ্যাক্সেস",
-      "role": "imam",
-      "text": "মোহাম্মদ আলী হোসেন-এর দিন ৭ (এশা) হাজিরা আপডেট করেছেন",
-      "time": "১৭/১২/২০২৬, ৭:২৩:০০ PM"
     }
   ],
   "footerBanner": {
@@ -2617,5 +2641,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-19T07:36:23.949Z"
+  "updatedAt": "2026-12-19T07:39:23.594Z"
 }
