@@ -1063,6 +1063,17 @@
       "age": "",
       "fb": "",
       "photo": ""
+    },
+    "mmyauazts2c0": {
+      "mosque": "m2",
+      "name": "আবু বকর",
+      "father": "আজিজ",
+      "house": "",
+      "phone": "",
+      "student": true,
+      "age": "",
+      "fb": "",
+      "photo": ""
     }
   },
   "att": {
@@ -2417,6 +2428,10 @@
     "mmyaua7hu89x": {
       "d": {},
       "note": ""
+    },
+    "mmyauazts2c0": {
+      "d": {},
+      "note": ""
     }
   },
   "awards": {
@@ -2507,6 +2522,13 @@
   },
   "imamSharedPin": "4578",
   "activityLogs": [
+    {
+      "id": "log_myauaztt_jr75",
+      "actor": "ইমাম অ্যাক্সেস",
+      "role": "imam",
+      "text": "নতুন মুসল্লি যোগ করেছেন: আবু বকর (চৈনপুর কেন্দ্রীয় বড় জামে মসজিদ)",
+      "time": "31/12/2026, 6:42:52 AM"
+    },
     {
       "id": "log_myaua7hv_uod6",
       "actor": "ইমাম অ্যাক্সেস",
@@ -3339,13 +3361,6 @@
       "role": "imam",
       "text": "মোঃ মাহিন আহমেদ-এর দিন ২০ (ফজর) হাজিরা আপডেট করেছেন",
       "time": "৩০/১২/২০২৬, ৬:০২:০০ AM"
-    },
-    {
-      "id": "log_my9ddwhg_yeee",
-      "actor": "ইমাম অ্যাক্সেস",
-      "role": "imam",
-      "text": "ইয়াসিন আহমেদ-এর দিন ২০ (ফজর) হাজিরা আপডেট করেছেন",
-      "time": "৩০/১২/২০২৬, ৬:০১:২৮ AM"
     }
   ],
   "footerBanner": {
@@ -3371,5 +3386,5 @@
     "start": "2026-12-11",
     "pinHash": "5ff3285132e2bf7df2148f1d1fa51e54af13deaddfbaf24b095cfb94f1d4e75b"
   },
-  "updatedAt": "2026-12-31T00:42:16.697Z"
+  "updatedAt": "2026-12-31T00:42:53.391Z"
 }
